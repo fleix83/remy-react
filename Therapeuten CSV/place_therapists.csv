@@ -1,0 +1,6 @@
+canton,city,form_of_address,first_name,last_name,designation,short_designation,institution,services,description,languages,gender
+ZH,Zürich,Dr. med.,Mona,Beispiel,Psychiatrie und Psychotherapie FMH,,,Einzeltherapie und Paartherapie bei Angststörungen Depression und Burnout,Schwerpunkt kognitive Verhaltenstherapie und Achtsamkeit,"Deutsch, Englisch",weiblich
+BE,Bern,Dipl. Psych.,Mono,Muster,Fachpsychologe für Psychotherapie FSP,,,Begleitung in Lebenskrisen und bei beruflicher Neuorientierung,Systemische Therapie und Coaching,Deutsch,männlich
+BS,Basel,Dr. phil.,Mona,Platzhalter,Psychologin FSP,,Universitäre Psychiatrische Kliniken Basel,Diagnostik und Behandlung von Traumafolgestörungen,EMDR und traumafokussierte Verfahren,"Deutsch, Französisch",weiblich
+LU,Luzern,MSc.,Mono,Testfall,,,,Beratung von Jugendlichen und jungen Erwachsenen,Entwicklungspsychologie und Familientherapie,Deutsch,männlich
+SO,Solothurn,Lic. Phil.,Mona,Dummy,Notfallpsychologin FH SBAP,,,Krisenintervention und Stabilisierung nach belastenden Ereignissen,Notfallpsychologie und Stressbewältigung,"Deutsch, Italienisch",weiblich
