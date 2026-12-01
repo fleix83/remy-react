@@ -3,6 +3,9 @@ import { useLandingContent, useFooterContent } from '../../hooks/useSiteContent'
 
 interface LandingFooterProps {
   className?: string
+  /** `sunflower`: the landing page's yellow footer (blue type + logo), with
+   *  the "Made by" credit on its own white strip underneath. */
+  variant?: 'default' | 'sunflower'
 }
 
 /**
@@ -12,14 +15,17 @@ interface LandingFooterProps {
  * .landing-footer-* (App.css); the claim is the landing's third "about"
  * paragraph. The ref lets Layout measure it for the sidebar scroll-push.
  */
-const LandingFooter = forwardRef<HTMLElement, LandingFooterProps>(({ className = '' }, ref) => {
+const LandingFooter = forwardRef<HTMLElement, LandingFooterProps>(({ className = '', variant = 'default' }, ref) => {
   const { content: landing } = useLandingContent()
   const { content: footer } = useFooterContent()
+  const sunflower = variant === 'sunflower'
+  const madeBy = `${footer.madeByPrefix} ${footer.madeByName}`
 
   return (
+    <>
     <footer
       ref={ref}
-      className={`${className} landing-footer flex h-auto flex-shrink-0 items-start px-[50px] pt-[62px] pb-[43px] md:h-[350px] md:items-center md:px-0 md:py-0`}
+      className={`${className} landing-footer${sunflower ? ' landing-footer--sunflower' : ''} flex h-auto flex-shrink-0 items-start px-[50px] pt-[62px] pb-[43px] md:h-[350px] md:items-center md:px-0 md:py-0`}
       style={{ background: 'linear-gradient(#f6f6f6 0%, rgb(225 225 225) 100%)' }}
     >
       {/* Mobile stacks everything left-aligned per the mockup — logo, claim,
@@ -61,18 +67,27 @@ const LandingFooter = forwardRef<HTMLElement, LandingFooterProps>(({ className =
             </div>
             {/* Below the links at every width. On desktop it takes no height
                 (h-0 + relative offset) so the text block's bottom is the
-                claim's last line, which the brand row aligns with the logo. */}
-            <span
-              className="landing-footer-made text-[#959595] md:relative md:top-6 md:col-start-2 md:h-0 md:overflow-visible md:whitespace-nowrap md:text-[17px]"
-              style={{ fontFamily: '"Nunito", sans-serif' }}
-            >
-              {footer.madeByPrefix} {footer.madeByName}
-            </span>
+                claim's last line, which the brand row aligns with the logo.
+                The sunflower variant moves it below the footer instead. */}
+            {!sunflower && (
+              <span
+                className="landing-footer-made text-[#959595] md:relative md:top-6 md:col-start-2 md:h-0 md:overflow-visible md:whitespace-nowrap md:text-[17px]"
+                style={{ fontFamily: '"Nunito", sans-serif' }}
+              >
+                {madeBy}
+              </span>
+            )}
           </div>
         </div>
 
       </div>
     </footer>
+    {sunflower && (
+      <div className="sf-madeby">
+        <span>{madeBy}</span>
+      </div>
+    )}
+    </>
   )
 })
 

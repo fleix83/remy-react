@@ -97,11 +97,11 @@ export const DEFAULT_LANDING_CONTENT: LandingContent = {
     taglineMobile: 'Du machst eine\nPsycho­therapie?',
     taglineWords: ['Du', 'machst', 'eine', 'Psycho­therapie?'],
     subtitle: 'Tausche dich mit anderen\nanonym aus',
-    ctaLabel: 'Austauschen',
+    ctaLabel: 'Austauschen?',
     registerPrompt: 'Melde dich anonym und sicher an.',
     registerSubmit: 'Registrieren',
     loginLinkPrefix: 'Schon registriert? Zum ',
-    loginLinkLabel: 'Login.',
+    loginLinkLabel: 'Login',
   },
   registrationComplete: {
     title: 'Registrierung erfolgreich!',
@@ -128,8 +128,8 @@ export const DEFAULT_LANDING_CONTENT: LandingContent = {
   about: {
     title: 'Um was es geht',
     paragraphs: [
-      'Über 400’000 Men­schen in der Schweiz machen eine Psycho­therapie. Aber wenige reden darüber, ver­ständ­licher­weise. Therapie ist oft kompli­ziert, lang­wierig und kann ver­unsichern.',
-      '==Remy ist der Ort, an dem du dich anonym aus­tauschen kannst.== Über das, was dich be­schäftigt. Über Therapeut:innen. Über den Weg, den du gehst.',
+      'Über 400’000 Men­schen in der Schweiz machen eine Psycho­therapie. Aber wenige reden darüber, ver­ständ­licher­weise.',
+      'Therapie ist kompli­ziert und kann ver­unsichern. Remy ist der Ort, an dem du dich anonym aus­tauschen kannst. Über das, was dich be­schäftigt. Über Therapeut:innen. Über den Weg, den du gehst.',
       'Remy ist eine un­ab­hängige Patienten­initiative für die Schweiz.',
     ],
     checklist: [
@@ -139,14 +139,14 @@ export const DEFAULT_LANDING_CONTENT: LandingContent = {
     ],
     notes: [
       'Remy ist für die Schweiz kon­zipiert. User aus anderen Ländern sind auch herzlich willkommen.',
-      '==Ich bin eine Fach­person.== Darf ich auch rein­schauen?\n\nSelbst­ver­ständ­lich! Bitte mache dich aber durch die Regis­trierung als Fach­person kenntlich, wenn du Beiträge verfasst.',
+      'Ich bin eine ==Fach­person.==\nDarf ich auch rein­schauen?\n\nJa, gerne! Bitte mache dich aber durch die Regis­trierung als Fach­person erkenntlich, wenn du Beiträge verfasst.',
     ],
     story: {
       title: 'Wer steht hinter Remy?',
       text: 'Mit richtigem Namen heisse ich anders. Aber nennt mich Remy. Ich bin in frühem Erwachsenen­alter psychisch erkrankt und seither immer wieder bei unterschiedlichen Therapeut:innen in Therapie gewesen, auch in Kliniken. Die Erfahrungen waren von Person zu Person derart unterschiedlich, dass ich mich dazu entschlossen habe, dieses Forum ins Leben zu rufen, um ein wenig mehr Transparenz in die Therapie­landschaft zu bringen. Es soll allen Beteiligten und Interessierten helfen, sich besser zu orientieren.',
     },
     cta: {
-      text: 'Interessiert? Einfach anonym registrieren und reinschauen.',
+      text: 'Interessiert?\nDann registriere dich hier und schaue dich im Forum um.',
       button: 'Registrieren',
     },
   },
@@ -164,5 +164,5 @@ export const DEFAULT_FOOTER_CONTENT: FooterContent = {
   datenschutzLabel: 'Datenschutz',
   datenschutzHref: '/datenschutz',
   madeByPrefix: 'Made by',
-  madeByName: 'Studio LUMINELLI',
+  madeByName: 'Studio Luminelli',
 }

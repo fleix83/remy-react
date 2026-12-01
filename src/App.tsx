@@ -14,7 +14,6 @@ import PostView from './components/forum/PostView'
 import { useTranslation } from 'react-i18next'
 import { useLandingContent } from './hooks/useSiteContent'
 import LandingFooter from './components/layout/LandingFooter'
-import { useMediaQuery } from './hooks/useMediaQuery'
 import { useActiveLanguage } from './hooks/useActiveLanguage'
 import { renderLandingText } from './utils/renderRemy'
 import SeoHead from './components/seo/SeoHead'
@@ -39,62 +38,7 @@ const PublicProfile = lazy(() => import('./components/user/PublicProfile'))
 // the signup trigger re-checks the address server-side before verifying.
 export const HIN_PERSONAL_EMAIL_RE = /^[a-z]+(-[a-z]+)*(\.[a-z]+(-[a-z]+)*)+@hin\.ch$/i
 
-// Checklist row icons (mask / flag / Swiss cross), drawn in the same
-// confetti squares as the hero and the submarine. All three share the mask's
-// 88px width (heights follow each artwork: 272×122, 232×242, 204×204) so they
-// fill the 88px .landing-check-icon column edge to edge, one per row in CMS
-// order.
-const CHECKLIST_ICONS = [
-  { src: '/assets/sq-mask.svg', w: 88, h: 39 },
-  { src: '/assets/sq-flag.svg', w: 88, h: 92 },
-  { src: '/assets/sq-swiss.svg', w: 88, h: 88 },
-]
 
-// Searchlight of the deep-sea submarine (mobile CTA band): #fff399 confetti
-// squares scattered in a cone that opens leftwards from the nose (apex at the
-// right edge, x=160 y=50 of a 160×100 box), bigger near the sub, smaller and
-// slightly fainter with distance (opacity stays ≥ 0.45 so the yellow never
-// muddies to grey on the blue). Rendered by .landing-sub-beam (App.css).
-const SUB_BEAM_SQUARES = [
-  { x: 5.3, y: 4.9, s: 3.0, o: 0.45, r: 18 },
-  { x: 5.6, y: 81.9, s: 3.8, o: 0.45, r: 2 },
-  { x: 7.2, y: 14.3, s: 2.9, o: 0.46, r: 16 },
-  { x: 7.6, y: 64.5, s: 3.9, o: 0.46, r: -10 },
-  { x: 9.9, y: 73.6, s: 3.0, o: 0.47, r: -3 },
-  { x: 15.8, y: 28.5, s: 2.9, o: 0.49, r: 1 },
-  { x: 18.5, y: 82.1, s: 3.6, o: 0.5, r: -17 },
-  { x: 25.1, y: 59.5, s: 3.5, o: 0.52, r: -5 },
-  { x: 28.0, y: 40.5, s: 4.0, o: 0.53, r: 2 },
-  { x: 33.2, y: 82.5, s: 3.8, o: 0.55, r: 12 },
-  { x: 37.0, y: 42.4, s: 4.7, o: 0.57, r: 6 },
-  { x: 38.1, y: 51.0, s: 3.4, o: 0.57, r: 18 },
-  { x: 38.6, y: 27.5, s: 3.7, o: 0.57, r: -4 },
-  { x: 43.9, y: 74.7, s: 4.5, o: 0.59, r: 2 },
-  { x: 44.6, y: 82.3, s: 3.9, o: 0.6, r: -8 },
-  { x: 45.2, y: 15.0, s: 4.2, o: 0.6, r: 13 },
-  { x: 47.0, y: 47.0, s: 4.3, o: 0.6, r: 16 },
-  { x: 49.7, y: 38.8, s: 4.1, o: 0.61, r: -18 },
-  { x: 57.0, y: 71.5, s: 3.8, o: 0.64, r: -16 },
-  { x: 60.9, y: 43.5, s: 4.5, o: 0.66, r: -8 },
-  { x: 64.2, y: 27.6, s: 4.5, o: 0.67, r: 10 },
-  { x: 72.8, y: 36.3, s: 5.2, o: 0.7, r: 7 },
-  { x: 81.4, y: 43.2, s: 4.3, o: 0.73, r: -10 },
-  { x: 81.5, y: 53.1, s: 5.7, o: 0.73, r: 11 },
-  { x: 81.6, y: 68.1, s: 4.5, o: 0.73, r: 14 },
-  { x: 82.4, y: 31.9, s: 5.1, o: 0.73, r: -16 },
-  { x: 91.3, y: 30.6, s: 4.8, o: 0.77, r: -3 },
-  { x: 91.9, y: 53.8, s: 5.4, o: 0.77, r: -13 },
-  { x: 100.3, y: 53.7, s: 4.9, o: 0.8, r: -4 },
-  { x: 102.6, y: 39.3, s: 5.6, o: 0.81, r: -6 },
-  { x: 102.9, y: 61.4, s: 4.7, o: 0.81, r: -10 },
-  { x: 112.1, y: 34.6, s: 5.3, o: 0.84, r: 15 },
-  { x: 118.2, y: 62.6, s: 5.7, o: 0.87, r: 7 },
-  { x: 121.3, y: 42.6, s: 5.1, o: 0.88, r: 11 },
-  { x: 123.3, y: 51.6, s: 5.8, o: 0.88, r: -6 },
-  { x: 136.1, y: 60.1, s: 5.7, o: 0.93, r: -2 },
-  { x: 141.9, y: 41.6, s: 6.5, o: 0.95, r: -5 },
-  { x: 154.8, y: 53.7, s: 7.3, o: 1.0, r: 1 },
-]
 
 // Confetti rain above the desktop login/register screens (design canvas
 // option C, 90 squares, seed 22): theme-colour squares in a 1440×300 band,
@@ -304,24 +248,25 @@ function App() {
   )
 }
 
-// Desktop intro row: two equal columns. The second CMS paragraph's lead-in
-// (everything before its ==highlighted== sentence, e.g. "Therapie ist
-// kompliziert und kann verunsichern.") moves to the end of the first column
-// so both columns carry about the same amount of text. Without a highlight
-// the paragraphs stay as they are.
-function balanceIntroColumns(first: string, second: string): [string, string] {
-  const mark = second.indexOf('==')
-  if (mark <= 0) return [first, second]
-  const leadIn = second.slice(0, mark).trim()
-  return [`${first} ${leadIn}`.trim(), second.slice(mark).trim()]
-}
-
-// Desktop landing feature row — the mobile checklist's confetti icons
-// (CHECKLIST_ICONS) with a title + lead each, in CMS order.
-const LANDING_FEATURES = [
-  { key: 'anonym', icon: CHECKLIST_ICONS[0], title: 'Anonym', lead: 'Auf Remy schreibst du anonym' },
-  { key: 'moderiert', icon: CHECKLIST_ICONS[1], title: 'Moderiert', lead: 'Remy ist moderiert' },
-  { key: 'schweiz', icon: CHECKLIST_ICONS[2], title: 'Schweiz', lead: 'Remy ist eine Schweizer Plattform' },
+// The three promises under the intro (CMS about.checklist, in order): a blue
+// line icon on its own hand-painted yellow blob. Sizes are the artwork's
+// rendered size on the 430px mockup (the blobs are 1.4x PNGs).
+const SF_FEATURES = [
+  {
+    key: 'anonym',
+    bg: { src: '/images/sunflower/anonym_bg.png', w: 96, h: 93 },
+    icon: { src: '/assets/icon-masks.svg', w: 47, h: 54 },
+  },
+  {
+    key: 'moderiert',
+    bg: { src: '/images/sunflower/moderiert_bg.png', w: 89, h: 98 },
+    icon: { src: '/assets/icon-flag.svg', w: 46, h: 49 },
+  },
+  {
+    key: 'schweiz',
+    bg: { src: '/images/sunflower/schweiz_bg.png', w: 85, h: 93 },
+    icon: { src: '/assets/icon-bookmark.svg', w: 34, h: 53 },
+  },
 ] as const
 
 function AuthForm() {
@@ -337,7 +282,7 @@ function AuthForm() {
   const [isTherapist, setIsTherapist] = useState(false)
   const [registrationComplete, setRegistrationComplete] = useState(false)
   const formRef = useRef<HTMLFormElement>(null)
-  const taglineRef = useRef<HTMLDivElement>(null)
+  const taglineRef = useRef<HTMLHeadingElement>(null)
   // Right inset (px from viewport's right edge) that lines the CTA's right edge
   // up with the tagline's rendered right edge. Measured at runtime because the
   // Gaegu tagline renders at different widths per device/font-load — a fixed
@@ -359,33 +304,6 @@ function AuthForm() {
   // "Check your inbox" screen after a successful sign-up — replaces the hero
   // (logo, tagline, figures) entirely, like the register screen does.
   const registeredScreen = showRegisterForm && registrationComplete
-  const isDesktop = useMediaQuery('(min-width: 768px)')
-  // Deep-sea closer (confetti submarine + yellow searchlight), shown at the
-  // bottom of the mobile CTA band and in its own band above the desktop footer.
-  const deepSea = (
-    <div className="landing-deepsea" aria-hidden="true">
-      <div className="landing-sub">
-        <svg className="landing-sub-beam" viewBox="0 0 160 100">
-          {SUB_BEAM_SQUARES.map((q, i) => (
-            <rect
-              key={i}
-              x={q.x - q.s / 2}
-              y={q.y - q.s / 2}
-              width={q.s}
-              height={q.s}
-              fill="#fff399"
-              opacity={q.o}
-              transform={`rotate(${q.r} ${q.x} ${q.y})`}
-            />
-          ))}
-        </svg>
-        <img src="/assets/submarine_v3.svg" alt="" width={340} height={316} loading="lazy" decoding="async" />
-      </div>
-    </div>
-  )
-  // Older CMS rows still carry the retired leading "Austausch" feature (4
-  // entries); keep only the last three so they line up with LANDING_FEATURES.
-  const desktopFeatures = landing.features.slice(-LANDING_FEATURES.length)
 
   // Per-language tagline tuning so the two `\n` lines never wrap further on
   // mobile. Font size is untouched; only tracking/word-spacing is eased, and
@@ -402,18 +320,6 @@ function AuthForm() {
       ? landing.hero.taglineMobile.replace(/ ([?!:;»])/g, ' $1')
       : landing.hero.taglineMobile
 
-  // Shared style for the About copy blocks (desktop values; mobile overrides
-  // in CSS). Reused so the closing paragraph below the checklist matches.
-  const aboutBodyStyle: React.CSSProperties = {
-    fontFamily: '"Nunito Sans", sans-serif',
-    textTransform: 'uppercase',
-    fontWeight: 700,
-    fontSize: '22px',
-    lineHeight: '1.4',
-    color: 'rgb(71, 132, 255)',
-    letterSpacing: '0.09em',
-    textAlign: 'left',
-  }
 
   useLayoutEffect(() => {
     const el = taglineRef.current
@@ -508,40 +414,44 @@ function AuthForm() {
     setMessage(''); setIsError(false)
   }
 
+  // Welcome state: no login / register / "check your inbox" screen open.
+  const welcomeScreen = !showLoginForm && !registerScreen && !registeredScreen
+  // Mobile: the measured tagline edge both CTA buttons line up with (see the
+  // layout effect above); set on the root so the hero and the about CTA share it.
+  const rootStyle: React.CSSProperties = {
+    height: '100vh',
+    overflowY: 'auto',
+    overflowX: 'hidden',
+    /* Containing block for the mobile lang switcher (absolute), so it
+       scrolls away with the hero instead of pinning to the viewport. */
+    position: 'relative',
+    ...(ctaInset != null ? ({ ['--cta-inset']: `${ctaInset}px` } as React.CSSProperties) : null),
+  }
+  const proNote = landing.about.notes?.[1]
+  const swissNote = landing.about.notes?.[0]
+
   return (
-    <div style={{
-      height: '100vh',
-      overflowY: 'auto',
-      overflowX: 'hidden',
-      /* Containing block for the mobile lang switcher (absolute), so it
-         scrolls away with the hero instead of pinning to the viewport. */
-      position: 'relative'
-    }}>
+    <div className="landing-page" style={rootStyle}>
       <SeoHead page="landing" path="/" />
       <OrgJsonLd />
       {/* Language switcher — lets anonymous visitors override browser detection.
-          Positioned via .landing-lang-switcher (desktop top-left, fixed;
+          Positioned via .landing-lang-switcher (desktop top-right, fixed;
           mobile top-right, absolute so it scrolls away with the hero). */}
       <LanguageSwitcher className="landing-lang-switcher" />
 
-      {/* First Section - Landing Page */}
-      <div className="landing-hero" style={{
-        height: '100vh',
-        background: 'linear-gradient(to bottom, #e8f5e9 0%, #c8e6c9 100%)',
-        position: 'relative',
-        overflow: 'hidden',
-        display: 'flex',
-        flexDirection: 'column'
-      }}>
-
+      {/* Hero + about share one continuous blue → white wash (.sf-wash), per
+          design/Landing Sunflower Mobile.png; the Swiss band and the yellow
+          footer follow as flat colour blocks. */}
+      <div className="sf-wash">
+      <div className={`landing-hero${welcomeScreen ? ' landing-hero--welcome' : ''}`}>
 
       {/* Top-right nav - desktop only via CSS */}
-      {!showLoginForm && !showRegisterForm && (
+      {welcomeScreen && (
         <div className="landing-topnav">
           <button
             type="button"
             className="landing-topnav-link"
-            onClick={() => document.querySelector('.landing-about')?.scrollIntoView({ behavior: 'smooth' })}
+            onClick={() => document.querySelector('.sf-about')?.scrollIntoView({ behavior: 'smooth' })}
           >
             Wer oder was ist Remy?
           </button>
@@ -583,24 +493,12 @@ function AuthForm() {
           </svg>
         )}
 
-      <div className="w-full" style={{ position: 'relative', zIndex: 10, display: 'flex', flexDirection: 'column', height: '100%' }}>
-        {/* Welcome Text - Matching mockup exactly (the register screen swaps
-            this whole block — top-bar logo included — for its own screen below) */}
-        {!showLoginForm && !registerScreen && !registeredScreen && (
-          <div className="landing-hero-body" style={{
-            display: 'flex',
-            flexDirection: 'column',
-            height: '100%'
-          }}>
-            {/* Logo: REMY wordmark + claim text - upper left (mobile only; desktop hides it) */}
-            <div className="landing-logo-wrap" style={{
-              display: 'flex',
-              justifyContent: 'flex-start',
-              alignItems: 'center',
-              gap: '12px',
-              paddingTop: '40px',
-              paddingLeft: '40px'
-            }}>
+      <div className="landing-hero-inner">
+        {/* Welcome hero: wordmark, hand-drawn head, tagline, swirl + CTA, login
+            link. Mobile stacks them; desktop pairs the head with the copy. */}
+        {welcomeScreen && (
+          <div className="sf-hero">
+            <div className="landing-logo-wrap">
               <img
                 className="landing-logo"
                 src={`/images/remy-wordmark.png`}
@@ -609,10 +507,6 @@ function AuthForm() {
                 height={91}
                 decoding="async"
                 fetchPriority="high"
-                style={{
-                  width: '111px',
-                  height: 'auto'
-                }}
               />
               <div className="landing-logo-claim">
                 {t('brandClaim').split('\n').map((line, i, arr) => (
@@ -621,141 +515,41 @@ function AuthForm() {
               </div>
             </div>
 
+            <div className="sf-hero-main">
+              <img
+                className="sf-head"
+                src="/images/sunflower/hero_head.svg"
+                alt=""
+                width={241}
+                height={304}
+                decoding="async"
+                fetchPriority="high"
+              />
+              <div className="sf-hero-copy">
+                <h1
+                  ref={taglineRef}
+                  className="landing-tagline"
+                  style={{ letterSpacing: taglineSpacing.letterSpacing, wordSpacing: taglineSpacing.wordSpacing }}
+                >
+                  {taglineText.split('\n').map((line, i, arr) => (
+                    <Fragment key={i}>{line}{i < arr.length - 1 ? <br /> : null}</Fragment>
+                  ))}
+                </h1>
 
-            {/* Tagline + swirl/CTA row. On mobile these stack (the wrapper is
-                `display: contents`); on desktop the wrapper becomes the flex
-                row that centres them between the logo and the figures. */}
-            <div className="landing-hero-mid">
-            {!showRegisterForm && (
-              <div ref={taglineRef} className="landing-tagline" style={{
-                fontFamily: '"Gaegu", "Gaegu Accents", cursive',
-                fontWeight: 700,
-                // 40px per the mockup (430px artboard); shrinks fluidly so the two
-                // tagline lines never wrap on narrower phones
-                fontSize: 'min(40px, calc((100vw - 64px) / 8.6))',
-                lineHeight: 1.27,
-                letterSpacing: taglineSpacing.letterSpacing,
-                wordSpacing: taglineSpacing.wordSpacing,
-                textTransform: 'uppercase',
-                color: 'rgb(84, 130, 255)',
-                textAlign: 'left',
-                margin: '53px 0 0',
-                padding: '0 24px 0 40px'
-              }}>
-                {taglineText.split('\n').map((line, i, arr) => (
-                  <Fragment key={i}>{line}{i < arr.length - 1 ? <br /> : null}</Fragment>
-                ))}
-              </div>
-            )}
-
-            {/* Subtitle under the tagline — desktop only (hidden on mobile). */}
-            {!showRegisterForm && landing.hero.subtitle && (
-              <p className="landing-subtitle">
-                {landing.hero.subtitle.split('\n').map((line, i, arr) => (
-                  <Fragment key={i}>{line}{i < arr.length - 1 ? <br /> : null}</Fragment>
-                ))}
-              </p>
-            )}
-
-            {/* Swirl + registration button row (mobile); on desktop the swirl is
-                hidden and .landing-cta-wrap floats bottom-right via CSS */}
-            {!showRegisterForm && (
-              <div
-                className="landing-hero-actions"
-                style={ctaInset != null ? ({ ['--cta-inset']: `${ctaInset}px` } as React.CSSProperties) : undefined}
-              >
-                <img
-                  className="landing-swirl"
-                  src={`/images/swirl.png`}
-                  alt=""
-                  width={212}
-                  height={113}
-                  decoding="async"
-                />
-                <div className="landing-cta-wrap">
-                  <button className="landing-cta" onClick={() => handleRegisterClick()}>
+                {/* Swirl (left) + yellow CTA; on mobile the button's right
+                    edge lands on the tagline's measured right edge. */}
+                <div className="sf-cta-row">
+                  <img className="sf-swirl" src={`/images/swirl.png`} alt="" width={212} height={113} decoding="async" />
+                  <button type="button" className="landing-cta" onClick={() => handleRegisterClick()}>
                     {landing.hero.ctaLabel}
                   </button>
                 </div>
+
+                <p className="sf-login-link">
+                  {landing.hero.loginLinkPrefix}
+                  <button type="button" onClick={handleLoginClick}>{landing.hero.loginLinkLabel}</button>
+                </p>
               </div>
-            )}
-            </div>
-
-            {/* Remy figures, each an animated, self-contained HTML file with a
-                transparent stage. Mobile: the two-figure confetti stage
-                (363×314), full width under the tagline. Desktop: the duo with
-                the moving wall shadow, big in the left column. Rendered per
-                breakpoint so neither device loads the other's file. */}
-            <div className={`landing-duo-wrap${showRegisterForm ? ' landing-duo-wrap--form' : ''}`}>
-              {isDesktop ? (
-                <iframe
-                  className="landing-duo"
-                  src="/figures_duo_desktop.html"
-                  title="Remy Figuren"
-                  scrolling="no"
-                  aria-hidden="true"
-                />
-              ) : (
-                <iframe
-                  className="landing-duo"
-                  src="/figures_animation_mobile.html"
-                  title="Remy Figuren"
-                  loading="lazy"
-                  scrolling="no"
-                  aria-hidden="true"
-                />
-              )}
-            </div>
-
-            {/* Register form + login link - bottom portion */}
-            <div className="landing-cta-area" onClick={() => { if (showRegisterForm) { setShowRegisterForm(false); setMessage(''); setIsError(false) } }} style={{
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              paddingLeft: '24px',
-              paddingRight: '24px',
-              paddingBottom: '3vh'
-            }}>
-              {/* Tagline - desktop scattered word pills */}
-              {!showRegisterForm && (
-                <>
-                  <div className="landing-tag landing-tag-du">{landing.hero.taglineWords[0]}</div>
-                  <div className="landing-tag landing-tag-machst">{landing.hero.taglineWords[1]}</div>
-                  <div className="landing-tag landing-tag-eine">{landing.hero.taglineWords[2]}</div>
-                  <div className="landing-tag landing-tag-psycho">{landing.hero.taglineWords[3]}</div>
-                </>
-              )}
-
-              {/* Login link - hide after registration complete */}
-              {!registrationComplete && (
-                <div className="landing-login-link" style={{ textAlign: 'center', marginTop: '16px', background: 'transparent' }}>
-                  <span style={{
-                    color: '#8a9ab5',
-                    fontFamily: '"Nunito Sans", sans-serif',
-                    fontSize: '15px',
-                    fontWeight: 600,
-                    background: 'transparent'
-                  }}>
-                    {landing.hero.loginLinkPrefix}
-                  </span>
-                  <button
-                    onClick={handleLoginClick}
-                    style={{
-                      background: 'transparent',
-                      border: 'none',
-                      color: '#5482ff',
-                      fontFamily: '"Nunito Sans", sans-serif',
-                      fontSize: '15px',
-                      fontWeight: 700,
-                      textDecoration: 'underline',
-                      cursor: 'pointer',
-                      padding: 0
-                    }}
-                  >
-                    {landing.hero.loginLinkLabel}
-                  </button>
-                </div>
-              )}
             </div>
           </div>
         )}
@@ -1055,146 +849,77 @@ function AuthForm() {
       </div>
     </div>
 
-    {/* Second Section - About */}
-    <div className="landing-about flex flex-col px-6" style={{
-      background: '#cddeff',
-      position: 'relative'
-    }}>
-      {/* Snail illustration — below the fold, lazy load */}
-      <img
-        className="landing-about-snail"
-        src={`/images/snail.png`}
-        alt=""
-        width={590}
-        height={272}
-        loading="lazy"
-        decoding="async"
-        style={{ pointerEvents: 'none' }}
-      />
-
-      {/* Desktop intro row: the two intro paragraphs side by side, balanced
-          (see balanceIntroColumns) — hidden on mobile, which shows them
-          stacked in .landing-about-text below. */}
-      <div className="landing-about-columns">
-        {landing.about.title && <h2 className="landing-about-title">{landing.about.title}</h2>}
-        {balanceIntroColumns(landing.about.paragraphs[0] ?? '', landing.about.paragraphs[1] ?? '').map((text, i) => (
-          <p key={i}>{renderLandingText(text, `about-col-${i}`)}</p>
+    {/* About: intro, the three promises, register CTA, the professionals' note */}
+    <section className="sf-about" aria-label={landing.about.title || undefined}>
+      <div className="sf-intro">
+        {landing.about.paragraphs.slice(0, 2).map((text, i) => (
+          <p key={i}>{renderLandingText(text, `about-${i}`)}</p>
         ))}
       </div>
 
-      {/* Desktop feature row — hidden on mobile */}
-      <div className="landing-features" aria-hidden="true">
-        {LANDING_FEATURES.map((f, i) => (
-          <div className={`landing-feature landing-feature--${f.key}`} key={f.key}>
-            <div className="landing-feature-icon">
-              <img src={f.icon.src} alt="" width={f.icon.w} height={f.icon.h} loading="lazy" decoding="async" />
-            </div>
-            <h3 className="landing-feature-title">{desktopFeatures[i]?.title ?? f.title}</h3>
-            <p className="landing-feature-lead">{desktopFeatures[i]?.lead ?? f.lead}</p>
+      {landing.about.checklist?.length > 0 && (
+        <ul className="sf-features">
+          {landing.about.checklist.map((item, i) => {
+            const f = SF_FEATURES[i % SF_FEATURES.length]
+            return (
+              <li key={i} className={`sf-feature sf-feature--${f.key}`}>
+                <span className="sf-feature-icon" aria-hidden="true">
+                  <img className="sf-feature-bg" src={f.bg.src} alt="" width={f.bg.w} height={f.bg.h} loading="lazy" decoding="async" />
+                  <img className="sf-feature-glyph" src={f.icon.src} alt="" width={f.icon.w} height={f.icon.h} loading="lazy" decoding="async" />
+                </span>
+                <span className="sf-feature-text">{item}</span>
+              </li>
+            )
+          })}
+        </ul>
+      )}
+
+      {landing.about.cta?.text && (
+        <div className="sf-cta">
+          <p className="sf-body">{renderLandingText(landing.about.cta.text, 'about-cta')}</p>
+          <div className="sf-cta-row sf-cta-row--about">
+            <img className="sf-swirl" src={`/images/swirl.png`} alt="" width={212} height={113} loading="lazy" decoding="async" />
+            <button type="button" className="landing-cta" onClick={() => handleRegisterClick()}>
+              {landing.about.cta.button}
+            </button>
           </div>
-        ))}
-      </div>
+        </div>
+      )}
 
-      {/* Desktop: the professionals' note under the features (the mobile
-          notes' second entry — the first, "für die Schweiz konzipiert", is
-          covered by the Schweiz feature here). Hidden on mobile, which shows
-          both notes under its checklist. */}
-      {/* …followed by "Wer steht hinter Remy?" in the right column, stepped
-          down below the note (desktop only). */}
-      <div className="landing-about-pro">
-        {landing.about.notes?.length > 1 && (
-          <div className="landing-about-pro-note">
-            {landing.about.notes.slice(1).map((note, i) => (
-              <p key={i}>{renderLandingText(note, `about-pro-${i}`)}</p>
-            ))}
-            <button className="landing-cta landing-about-pro-cta" onClick={() => handleRegisterClick(true)}>
+      {proNote && (
+        <div className="sf-pro">
+          <img className="sf-niere" src="/images/sunflower/niere.svg" alt="" width={224} height={334} loading="lazy" decoding="async" />
+          <div className="sf-pro-text">
+            <p className="sf-body">{renderLandingText(proNote, 'about-pro')}</p>
+            {/* Desktop only: register with the therapist checkbox pre-ticked. */}
+            <button type="button" className="landing-cta sf-pro-cta" onClick={() => handleRegisterClick(true)}>
               {landing.about.cta?.button || landing.hero.registerSubmit}
             </button>
           </div>
-        )}
-        {landing.about.story?.text && (
-          <div className="landing-about-story">
-            {landing.about.story.title && <h2 className="landing-about-title">{landing.about.story.title}</h2>}
-            <p>{renderLandingText(landing.about.story.text, 'about-story')}</p>
-          </div>
-        )}
-      </div>
-
-      <div className="landing-about-text" style={{
-        width: '100%',
-        paddingLeft: '10px',
-        paddingRight: '10px'
-      }}>
-        {/* Main text (intro + core) */}
-        <div className="landing-about-body landing-about-intro" style={{ ...aboutBodyStyle, marginTop: '20px' }}>
-          <p style={{ marginBottom: '24px' }}>
-            {renderLandingText(landing.about.paragraphs[0] ?? '', 'about-0')}
-          </p>
-          <p style={{ marginBottom: '24px' }}>
-            {renderLandingText(landing.about.paragraphs[1] ?? '', 'about-1')}
-          </p>
         </div>
+      )}
 
-        {landing.about.checklist?.length > 0 && (
-          <ul className="landing-about-checklist">
-            {landing.about.checklist.map((item, i) => {
-              const icon = CHECKLIST_ICONS[i % CHECKLIST_ICONS.length]
-              return (
-                <li key={i}>
-                  <span className="landing-check-icon" aria-hidden="true">
-                    <img src={icon.src} alt="" width={icon.w} height={icon.h} loading="lazy" decoding="async" />
-                  </span>
-                  <span>{item}</span>
-                </li>
-              )
-            })}
-          </ul>
-        )}
-
-        {/* Notes under the checklist (mobile) — same body style as the intro. */}
-        {landing.about.notes?.length > 0 && (
-          <div className="landing-about-body landing-about-note" style={aboutBodyStyle}>
-            {landing.about.notes.map((note, i) => (
-              <p key={i}>{renderLandingText(note, `about-note-${i}`)}</p>
-            ))}
-          </div>
-        )}
-
-        {/* Call-to-action (mobile): copy + swirl + Registrieren button that
-            opens the register form (same elements as the hero). */}
-        {landing.about.cta?.text && (
-          <div className="landing-about-cta">
-            <div className="landing-about-body" style={aboutBodyStyle}>
-              <p>{renderLandingText(landing.about.cta.text, 'about-cta')}</p>
-            </div>
-            <div className="landing-about-cta-row">
-              <img
-                className="landing-swirl"
-                src={`/images/swirl.png`}
-                alt=""
-                width={212}
-                height={113}
-                decoding="async"
-              />
-              <button className="landing-cta landing-about-cta-btn" onClick={() => handleRegisterClick()}>
-                {landing.about.cta.button}
-              </button>
-            </div>
-            {/* Deep-sea closer: the confetti submarine bobbing in the dark end
-                of the fade, its searchlight a cone of yellow squares ahead. */}
-            {deepSea}
-          </div>
-        )}
-      </div>
+      {/* Desktop only: "Wer steht hinter Remy?" */}
+      {landing.about.story?.text && (
+        <div className="sf-story">
+          {landing.about.story.title && <h2 className="sf-story-title">{landing.about.story.title}</h2>}
+          <p className="sf-body">{renderLandingText(landing.about.story.text, 'about-story')}</p>
+        </div>
+      )}
+    </section>
     </div>
 
-    {/* Desktop only: white → footer-blue band carrying the deep-sea closer
-        (mobile shows it inside the CTA band instead). */}
-    <div className="landing-deepsea-band" aria-hidden="true">
-      {deepSea}
-    </div>
+    {/* Swiss band: flat blue, white cross, the "für die Schweiz" note */}
+    {swissNote && (
+      <section className="sf-swiss">
+        <div className="sf-swiss-inner">
+          <img className="sf-kreuz" src="/images/sunflower/kreuz.svg" alt="" width={80} height={80} loading="lazy" decoding="async" />
+          <p className="sf-body">{renderLandingText(swissNote, 'about-swiss')}</p>
+        </div>
+      </section>
+    )}
 
-    <LandingFooter />
+    <LandingFooter variant="sunflower" />
   </div>
   )
 }
