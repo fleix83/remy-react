@@ -3,7 +3,7 @@ import { useLandingContent, useFooterContent } from '../../hooks/useSiteContent'
 
 interface LandingFooterProps {
   className?: string
-  /** `sunflower`: the landing page's yellow footer (blue type + logo), with
+  /** `sunflower`: the landing page's dark blue footer (white type + logo), with
    *  the "Made by" credit on its own white strip underneath. */
   variant?: 'default' | 'sunflower'
 }

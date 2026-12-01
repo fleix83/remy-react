@@ -372,7 +372,7 @@
    every mobile value below is measured off it in CSS px. Desktop has no
    mockup: it keeps the mobile pieces and pairs them up side by side.
    Palette: --sf-blue (#5482ff, type + graphics), --sf-yellow (#ffe799,
-   buttons, blobs, footer). Body copy: Quicksand 700 24px / 32px. ══ */
+   buttons, blobs); footer #2c4486. Body copy: Quicksand 700 24px / 32px. ══ */
 .landing-page {
   --sf-blue: #5482ff;
   --sf-yellow: #ffe799;
@@ -551,11 +551,11 @@
   font-size: inherit !important;
   letter-spacing: inherit !important;
 }
-/* ==marked== words: a flat yellow box behind the type, as in the mockup. */
+/* ==marked== words: a flat white box behind the type. */
 .sf-about .landing-highlight {
-  padding: 4px 7px;
+  padding: 0 7px;
   margin: 0 -2px;
-  background: var(--sf-yellow);
+  background: #ffffff;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
@@ -657,17 +657,17 @@
   color: #ffffff;
 }
 
-/* ── Yellow footer (LandingFooter variant="sunflower") ── */
+/* ── Dark blue footer (LandingFooter variant="sunflower"), white type + logo ── */
 .landing-footer.landing-footer--sunflower {
-  background: var(--sf-yellow) !important;
+  background: #2c4486 !important;
   padding: 71px var(--sf-gutter-low) 116px 53px;
 }
 .landing-footer--sunflower .landing-footer-claim,
 .landing-footer--sunflower .landing-footer-links {
-  color: var(--sf-blue) !important;
+  color: #ffffff !important;
 }
 .landing-footer--sunflower .landing-footer-logo {
-  filter: none !important;
+  filter: brightness(0) invert(1) !important;
   width: 170px;
 }
 .landing-footer--sunflower .landing-footer-brand {
