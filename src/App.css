@@ -501,6 +501,9 @@
   .sf-cta-row--hero .landing-cta {
     padding: 12px 17px;
   }
+  .sf-login-link {
+    font-size: 13px;
+  }
 }
 .landing-cta:active {
   transform: translateY(1px);
