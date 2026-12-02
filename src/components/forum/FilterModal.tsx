@@ -6,7 +6,27 @@ import { getDesignationLabel, therapistDesignationLabel } from '../../utils/desi
 import { getCategoryName } from '../../utils/categoryHelpers'
 import { useActiveLanguage } from '../../hooks/useActiveLanguage'
 import { useTranslation } from 'react-i18next'
+import { DayPicker, type DateRange } from 'react-day-picker'
+import { format, parseISO } from 'date-fns'
+import { dateFnsLocale } from '../../utils/dateFormat'
 import type { Designation, Therapist } from '../../types/database.types'
+
+// Filter pill colours (mobile filter panel).
+const PILL = 'bg-[#4870c0] hover:bg-[#3d62ad] text-white'
+
+// Small ♂ / ♀ glyphs for the gender segments.
+const MaleIcon = () => (
+  <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <circle cx="10" cy="14" r="6" />
+    <path d="M14.5 9.5L20 4M15 4h5v5" />
+  </svg>
+)
+const FemaleIcon = () => (
+  <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <circle cx="12" cy="9" r="6" />
+    <path d="M12 15v7M9 19h6" />
+  </svg>
+)
 
 interface PostFilters {
   category?: number
@@ -77,6 +97,29 @@ const FilterModal: React.FC<FilterModalProps> = ({ isOpen, onClose, filters, onF
   const [showTherapistDropdown, setShowTherapistDropdown] = useState(false)
   const [selectedTherapist, setSelectedTherapist] = useState<Therapist | null>(null)
   const [isTherapistExpanded, setIsTherapistExpanded] = useState(false)
+  const [showDatePicker, setShowDatePicker] = useState(false)
+
+  // One range picker for start + end (same as the desktop sidebar).
+  const dateRange: DateRange | undefined = filters.dateFrom || filters.dateTo
+    ? {
+        from: filters.dateFrom ? parseISO(filters.dateFrom) : undefined,
+        to: filters.dateTo ? parseISO(filters.dateTo) : undefined,
+      }
+    : undefined
+  const handleDateRangeSelect = (range: DateRange | undefined) => {
+    onFiltersChange({
+      ...filters,
+      dateFrom: range?.from ? format(range.from, 'yyyy-MM-dd') : undefined,
+      dateTo: range?.to ? format(range.to, 'yyyy-MM-dd') : undefined,
+    })
+  }
+  const dateLabel = filters.dateFrom && filters.dateTo
+    ? `${format(parseISO(filters.dateFrom), 'dd.MM.yy')} – ${format(parseISO(filters.dateTo), 'dd.MM.yy')}`
+    : filters.dateFrom
+      ? t('dateFrom', { date: format(parseISO(filters.dateFrom), 'dd.MM.yy') })
+      : t('date')
+  // 'both' (desktop: both gender tabs on) reads as "alle" here.
+  const genderValue = filters.gender === 'm' || filters.gender === 'f' ? filters.gender : undefined
 
   // Check if any filters are active
   const hasActiveFilters = Boolean(
@@ -182,6 +225,7 @@ const FilterModal: React.FC<FilterModalProps> = ({ isOpen, onClose, filters, onF
     setSelectedTherapist(null)
     setShowTherapistDropdown(false)
     setIsTherapistExpanded(false)
+    setShowDatePicker(false)
 
     onFiltersChange({}) // Clear filters immediately
     // Don't close modal - let user see results update
@@ -191,7 +235,7 @@ const FilterModal: React.FC<FilterModalProps> = ({ isOpen, onClose, filters, onF
   if (!isOpen) return null
 
   return (
-    <div className="bg-[var(--bg-element)] rounded-lg mb-4 mx-4 md:mx-0" style={{borderRadius: '20px'}}>
+    <div className="bg-[#e4edff] rounded-lg mb-4 mx-4 md:mx-0" style={{borderRadius: '20px'}}>
         {/* Header */}
         <div className="flex items-center justify-between p-6">
           <div className="flex items-center gap-3">
@@ -224,7 +268,7 @@ const FilterModal: React.FC<FilterModalProps> = ({ isOpen, onClose, filters, onF
               <select
                 value={filters.category || ''}
                 onChange={(e) => handleFilterChange('category', e.target.value ? parseInt(e.target.value) : undefined)}
-                className="w-full appearance-none bg-[#ff6467] hover:bg-[#e85a4f] text-white px-3 py-2 rounded-lg font-medium text-center focus:outline-none cursor-pointer text-sm"
+                className={`w-full appearance-none ${PILL} px-3 py-2 rounded-lg font-medium text-center focus:outline-none cursor-pointer text-sm`}
               >
                 <option value="">{t('allCategories')}</option>
                 {categories.map(category => (
@@ -257,7 +301,7 @@ const FilterModal: React.FC<FilterModalProps> = ({ isOpen, onClose, filters, onF
                     const newFilters = { ...filters, cantons: val ? [val] : undefined }
                     onFiltersChange(newFilters)
                   }}
-                  className="w-full appearance-none bg-[#ff6467] hover:bg-[#e85a4f] text-white px-3 py-2 rounded-lg font-medium text-center focus:outline-none cursor-pointer text-sm"
+                  className={`w-full appearance-none ${PILL} px-3 py-2 rounded-lg font-medium text-center focus:outline-none cursor-pointer text-sm`}
                 >
                   <option value="">{t('filterModal.allCantons')}</option>
                   {CANTONS.map(canton => (
@@ -290,7 +334,7 @@ const FilterModal: React.FC<FilterModalProps> = ({ isOpen, onClose, filters, onF
                     setIsTherapistExpanded(false)
                   }, 200)
                 }}
-                className={`w-full bg-[#ff6467] hover:bg-[#e85a4f] text-white px-3 py-2 rounded-lg font-medium text-center placeholder-white placeholder-opacity-90 focus:outline-none focus:text-left focus:placeholder-transparent text-sm transition-all duration-300 ${isTherapistExpanded ? 'shadow-lg' : ''}`}
+                className={`w-full ${PILL} px-3 py-2 rounded-lg font-medium text-center placeholder-white placeholder-opacity-90 focus:outline-none focus:text-left focus:placeholder-transparent text-sm transition-all duration-300 ${isTherapistExpanded ? 'shadow-lg' : ''}`}
               />
               {/* Clear button overlay */}
               {(selectedTherapist || therapistSearch) && (
@@ -298,7 +342,7 @@ const FilterModal: React.FC<FilterModalProps> = ({ isOpen, onClose, filters, onF
                   className="absolute right-0 top-0 bottom-0 rounded-r-lg flex items-center justify-end"
                   style={{
                     width: '100%',
-                    background: 'linear-gradient(to right, rgba(244, 146, 116, 0) 0%, rgb(255 60 0 / 0%) 40%, #ff6467 100%)',
+                    background: 'linear-gradient(to right, rgba(72, 112, 192, 0) 0%, rgba(72, 112, 192, 0) 40%, #4870c0 100%)',
                     paddingRight: '15px'
                   }}
                 >
@@ -331,7 +375,7 @@ const FilterModal: React.FC<FilterModalProps> = ({ isOpen, onClose, filters, onF
               
               {/* Therapist Suggestions Dropdown */}
               {showTherapistDropdown && therapistSuggestions.length > 0 && (
-                <div className="absolute z-40 w-full mt-1 bg-white border border-gray-300 rounded-lg shadow-lg max-h-60 overflow-y-auto">
+                <div className="absolute z-40 w-full mt-1 bg-white border border-gray-300 rounded-lg shadow-lg max-h-60 overflow-y-auto text-left">
                   {therapistSuggestions.map((therapist) => {
                     // Institution-only entries use the institution as their name
                     const personName = therapistsService.formatTherapistName(therapist)
@@ -364,7 +408,7 @@ const FilterModal: React.FC<FilterModalProps> = ({ isOpen, onClose, filters, onF
                   const val = e.target.value
                   onFiltersChange({ ...filters, designations: val ? [parseInt(val)] : undefined })
                 }}
-                className="w-full appearance-none bg-[#ff6467] hover:bg-[#e85a4f] text-white px-3 py-2 rounded-lg font-medium text-center focus:outline-none cursor-pointer text-sm"
+                className={`w-full appearance-none ${PILL} px-3 py-2 rounded-lg font-medium text-center focus:outline-none cursor-pointer text-sm`}
               >
                 <option value="">{t('allDesignations')}</option>
                 {designations.map(designation => (
@@ -375,50 +419,70 @@ const FilterModal: React.FC<FilterModalProps> = ({ isOpen, onClose, filters, onF
               </select>
             </div>
 
-            {/* Geschlecht */}
-            <div className="relative">
-              <select
-                value={filters.gender === 'both' ? '' : (filters.gender || '')}
-                onChange={(e) => onFiltersChange({ ...filters, gender: (e.target.value || undefined) as 'm' | 'f' | undefined })}
-                className="w-full appearance-none bg-[#ff6467] hover:bg-[#e85a4f] text-white px-3 py-2 rounded-lg font-medium text-center focus:outline-none cursor-pointer text-sm"
-              >
-                <option value="">{t('filterModal.allGenders')}</option>
-                <option value="f">{t('women')}</option>
-                <option value="m">{t('men')}</option>
-              </select>
+            {/* Geschlecht: ♂ m / ♀ f / alle */}
+            <div className="flex rounded-lg overflow-hidden text-sm font-medium bg-[#4870c0] text-white" role="group" aria-label={t('filterModal.allGenders')}>
+              {([
+                { value: 'm' as const, label: t('filterModal.maleShort'), aria: t('men'), Icon: MaleIcon },
+                { value: 'f' as const, label: t('filterModal.femaleShort'), aria: t('women'), Icon: FemaleIcon },
+                { value: undefined, label: t('filterModal.allShort'), aria: t('filterModal.allGenders'), Icon: null },
+              ]).map(g => {
+                const active = genderValue === g.value
+                return (
+                  <button
+                    key={g.label}
+                    type="button"
+                    aria-pressed={active}
+                    aria-label={g.aria}
+                    onClick={() => onFiltersChange({ ...filters, gender: g.value })}
+                    className={`flex-1 inline-flex items-center justify-center gap-1 py-2 transition-colors ${
+                      active ? 'bg-white text-[#4870c0]' : 'hover:bg-[#3d62ad]'
+                    } ${g.value !== undefined ? 'border-r border-white/30' : ''}`}
+                  >
+                    {g.Icon && <g.Icon />}
+                    {g.label}
+                  </button>
+                )
+              })}
             </div>
 
-            {/* Date From */}
-            <div className="relative">
-              <input
-                type="date"
-                value={filters.dateFrom || ''}
-                onChange={(e) => handleFilterChange('dateFrom', e.target.value || undefined)}
-                className="w-full bg-[#ff6467] hover:bg-[#e85a4f] text-white px-3 py-2 rounded-lg font-medium text-center focus:outline-none text-sm [color-scheme:dark] [&::-webkit-calendar-picker-indicator]:opacity-0 [&::-webkit-calendar-picker-indicator]:absolute [&::-webkit-calendar-picker-indicator]:inset-0 [&::-webkit-calendar-picker-indicator]:w-full [&::-webkit-calendar-picker-indicator]:h-full [&::-webkit-calendar-picker-indicator]:cursor-pointer"
-                placeholder={t('filterModal.datePlaceholder')}
-              />
-              <div className="absolute right-2 top-1/2 transform -translate-y-1/2 pointer-events-none">
-                <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                </svg>
-              </div>
-            </div>
+            {/* Zeitraum: one button for start + end */}
+            <button
+              type="button"
+              aria-expanded={showDatePicker}
+              onClick={() => setShowDatePicker(v => !v)}
+              className={`w-full ${PILL} inline-flex items-center justify-center gap-2 px-2 py-2 rounded-lg font-medium text-sm whitespace-nowrap overflow-hidden focus:outline-none`}
+            >
+              {/* Icon only while no range is set, so "dd.MM.yy – dd.MM.yy" fits */}
+              {!(filters.dateFrom || filters.dateTo) && <svg className="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2} aria-hidden="true">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                <line x1="16" y1="2" x2="16" y2="6" />
+                <line x1="8" y1="2" x2="8" y2="6" />
+                <line x1="3" y1="10" x2="21" y2="10" />
+              </svg>}
+              {dateLabel}
+            </button>
 
-            {/* Date To */}
-            <div className="relative">
-              <input
-                type="date"
-                value={filters.dateTo || ''}
-                onChange={(e) => handleFilterChange('dateTo', e.target.value || undefined)}
-                className="w-full bg-[#ff6467] hover:bg-[#e85a4f] text-white px-3 py-2 rounded-lg font-medium text-center focus:outline-none text-sm [color-scheme:dark] [&::-webkit-calendar-picker-indicator]:opacity-0 [&::-webkit-calendar-picker-indicator]:absolute [&::-webkit-calendar-picker-indicator]:inset-0 [&::-webkit-calendar-picker-indicator]:w-full [&::-webkit-calendar-picker-indicator]:h-full [&::-webkit-calendar-picker-indicator]:cursor-pointer"
-                placeholder={t('filterModal.datePlaceholder')}
-              />
-              <div className="absolute right-2 top-1/2 transform -translate-y-1/2 pointer-events-none">
-                <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                </svg>
+            {showDatePicker && (
+              <div className="filter-modal-daypicker col-span-2 bg-white rounded-xl p-2 flex flex-col items-center">
+                <DayPicker
+                  mode="range"
+                  selected={dateRange}
+                  onSelect={handleDateRangeSelect}
+                  defaultMonth={dateRange?.from}
+                  locale={dateFnsLocale(lang)}
+                  numberOfMonths={1}
+                />
+                {(filters.dateFrom || filters.dateTo) && (
+                  <button
+                    type="button"
+                    onClick={() => { handleDateRangeSelect(undefined); setShowDatePicker(false) }}
+                    className="text-sm text-[#4870c0] underline hover:opacity-80 mb-1"
+                  >
+                    {t('reset')}
+                  </button>
+                )}
               </div>
-            </div>
+            )}
           </div>
         </div>
     </div>

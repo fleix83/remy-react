@@ -913,6 +913,20 @@
   }
 }
 
+/* Mobile filter panel: inline range calendar in the panel's blue. */
+.filter-modal-daypicker .rdp-root {
+  --rdp-accent-color: #4870c0;
+  --rdp-accent-background-color: #e4edff;
+  --rdp-range_middle-background-color: #e4edff;
+  --rdp-range_start-date-background-color: #4870c0;
+  --rdp-range_end-date-background-color: #4870c0;
+  --rdp-day-height: 40px;
+  --rdp-day-width: 40px;
+  --rdp-day_button-height: 38px;
+  --rdp-day_button-width: 38px;
+  font-size: 0.9rem;
+}
+
 /* Reorder: title above therapist line (all screen sizes) */
 .post-card-body {
   display: flex;

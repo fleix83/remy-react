@@ -93,7 +93,10 @@
     "allGenders": "Alle Geschlechter",
     "therapists": "Therapeuten",
     "onlyCanton": "Nur Kanton «{{canton}}» (inkl. Nachbarkantone)",
-    "datePlaceholder": "tt.mm.jjjj"
+    "datePlaceholder": "tt.mm.jjjj",
+    "maleShort": "m",
+    "femaleShort": "f",
+    "allShort": "alle"
   },
   "categoryPanelEmpty": "Für diese Kategorie wurde noch keine Beschreibung hinterlegt."
 }
