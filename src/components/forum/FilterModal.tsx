@@ -488,7 +488,7 @@ const FilterModal: React.FC<FilterModalProps> = ({ isOpen, onClose, filters, onF
                   <button
                     type="button"
                     onClick={() => setShowDatePicker(false)}
-                    className={`${PILL} text-sm font-medium px-3 py-1 rounded-lg`}
+                    className="bg-[#ffe799] hover:bg-[#fcdf80] text-[#575757] text-sm font-medium px-3 py-1 rounded-lg"
                   >
                     {t('filterModal.apply')}
                   </button>
