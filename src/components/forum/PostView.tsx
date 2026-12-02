@@ -213,12 +213,12 @@ const PostView: React.FC = () => {
         </div>
       </div>
 
-      <div className="max-w-6xl mx-auto md:px-0 relative z-20" style={{ paddingTop: '30px', paddingBottom: '24px' }}>
+      <div className="max-w-6xl mx-auto md:px-0 relative z-20 pt-[30px] md:pt-0 pb-6 md:pb-[200px]">
         {/* Back to forum (desktop only — mobile shows it in the header bar) */}
         <button
           onClick={() => navigate('/')}
-          className="hidden md:inline-flex items-center font-medium hover:opacity-80 transition-opacity mb-4 md:px-0"
-          style={{ color: 'var(--primary)' }}
+          className="hidden md:inline-flex items-center font-medium hover:opacity-80 transition-opacity md:px-0"
+          style={{ color: 'var(--primary)', marginBottom: '70px' }}
         >
           <svg className="w-5 h-5 mr-2" fill="none" viewBox="0 0 24 24" style={{ stroke: 'var(--primary)' }}>
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
@@ -241,9 +241,8 @@ const PostView: React.FC = () => {
             {/* Category Badge and Canton - Positioned relative to this wrapper */}
             <div className="absolute z-10 flex items-center space-x-2" style={{ top: '-53px' }}>
               <span
-                className="inline-flex items-center px-2 py-0.5 font-medium text-black"
+                className="inline-flex items-center px-2 py-0.5 font-medium text-black text-[0.65rem] md:text-[0.9rem]"
                 style={{
-                  fontSize: '0.65rem',
                   backgroundColor: getCategoryColorById(post.category_id, allCategories),
                   borderRadius: '3px'
                 }}
@@ -275,7 +274,7 @@ const PostView: React.FC = () => {
 
           {/* Title - Hidden for Rant posts, auto-generated for others */}
           {post.category_id !== 4 && (
-            <h1 className="text-left" style={{color: '#3a3a3a', fontSize: '24px', fontWeight: 800, lineHeight: '1.25', marginBottom: '24px'}}>
+            <h1 className="text-left text-[24px] md:text-[28px]" style={{color: '#3a3a3a', fontWeight: 800, lineHeight: '1.25', marginBottom: '24px'}}>
               {getPostDisplayTitle(post.title, post.content, post.category_id)}
             </h1>
           )}
