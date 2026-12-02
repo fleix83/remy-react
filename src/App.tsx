@@ -1,4 +1,4 @@
-import { useState, useEffect, useLayoutEffect, Suspense, lazy, useRef, Fragment } from 'react'
+import { useState, useEffect, Suspense, lazy, useRef, Fragment } from 'react'
 import { BrowserRouter as Router, Routes, Route, useNavigate, useSearchParams } from 'react-router-dom'
 import { useAuthStore } from './stores/auth.store'
 import { initializeMessagingAuth } from './stores/messages.store'
@@ -282,12 +282,6 @@ function AuthForm() {
   const [isTherapist, setIsTherapist] = useState(false)
   const [registrationComplete, setRegistrationComplete] = useState(false)
   const formRef = useRef<HTMLFormElement>(null)
-  const taglineRef = useRef<HTMLHeadingElement>(null)
-  // Right inset (px from viewport's right edge) that lines the CTA's right edge
-  // up with the tagline's rendered right edge. Measured at runtime because the
-  // Gaegu tagline renders at different widths per device/font-load — a fixed
-  // formula drifts on real phones. `null` until measured (CSS fallback applies).
-  const [ctaInset, setCtaInset] = useState<number | null>(null)
 
   const { login, register } = useAuthStore()
   const { content: landing } = useLandingContent()
@@ -316,32 +310,6 @@ function AuthForm() {
       : landing.hero.taglineMobile
 
 
-  useLayoutEffect(() => {
-    const el = taglineRef.current
-    if (!el) return
-    const measure = () => {
-      const node = taglineRef.current
-      if (!node) return
-      const range = document.createRange()
-      range.selectNodeContents(node)
-      const rects = range.getClientRects()
-      if (!rects.length) return
-      let right = 0
-      for (const r of rects) right = Math.max(right, r.right)
-      // Below the desktop breakpoint only; desktop uses its own CTA layout.
-      if (window.innerWidth >= 768) { setCtaInset(null); return }
-      setCtaInset(Math.max(16, Math.round(window.innerWidth - right)))
-    }
-    measure()
-    window.addEventListener('resize', measure)
-    const ro = new ResizeObserver(measure)
-    ro.observe(el)
-    document.fonts?.ready.then(measure).catch(() => {})
-    return () => {
-      window.removeEventListener('resize', measure)
-      ro.disconnect()
-    }
-  }, [showLoginForm, showRegisterForm, landing.hero.taglineMobile])
 
   const handleRegister = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -411,8 +379,6 @@ function AuthForm() {
 
   // Welcome state: no login / register / "check your inbox" screen open.
   const welcomeScreen = !showLoginForm && !registerScreen && !registeredScreen
-  // Mobile: the measured tagline edge both CTA buttons line up with (see the
-  // layout effect above); set on the root so the hero and the about CTA share it.
   const rootStyle: React.CSSProperties = {
     height: '100vh',
     overflowY: 'auto',
@@ -420,7 +386,6 @@ function AuthForm() {
     /* Containing block for the mobile lang switcher (absolute), so it
        scrolls away with the hero instead of pinning to the viewport. */
     position: 'relative',
-    ...(ctaInset != null ? ({ ['--cta-inset']: `${ctaInset}px` } as React.CSSProperties) : null),
   }
   const proNote = landing.about.notes?.[1]
   const swissNote = landing.about.notes?.[0]
@@ -522,7 +487,6 @@ function AuthForm() {
               />
               <div className="sf-hero-copy">
                 <h1
-                  ref={taglineRef}
                   className="landing-tagline"
                   style={{ wordSpacing: taglineSpacing.wordSpacing }}
                 >
@@ -531,8 +495,8 @@ function AuthForm() {
                   ))}
                 </h1>
 
-                {/* Swirl (left) + yellow CTA; on mobile the button's right
-                    edge lands on the tagline's measured right edge. */}
+                {/* Swirl + yellow CTA, centred as a pair under the tagline
+                    (mobile); left-aligned beside the head on desktop. */}
                 <div className="sf-cta-row">
                   <img className="sf-swirl" src={`/images/swirl.png`} alt="" width={212} height={113} decoding="async" />
                   <button type="button" className="landing-cta" onClick={() => handleRegisterClick()}>

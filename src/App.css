@@ -377,8 +377,9 @@
   --sf-blue: #5482ff;
   --sf-yellow: #ffe799;
   --sf-yellow-hover: #fcdf80;
-  --sf-gutter: 40px;       /* intro, hero copy */
-  --sf-gutter-low: 54px;   /* CTA, professionals, Swiss band, footer */
+  /* One left axis for all body copy, the feature icons, the about CTA row
+     and the footer. */
+  --sf-gutter: 40px;
 }
 
 /* One continuous blue → white wash behind hero + about; stops sampled down
@@ -436,20 +437,20 @@
 }
 /* Hand-drawn head with heart (283×371 artwork, at the mockup's 1.07 scale
    = 303px). Centred on its ink's centre of mass rather than its box: the
-   heavy blue profile pulls the visual weight 16px right of the box centre,
-   so the mass centre (167px in from the left edge) sits on the page axis. */
+   heavy blue profile pulls the visual weight 16px right of the box centre.
+   Mobile: a fixed 29px left offset. */
 .sf-head {
   display: block;
   width: 303px;
   height: auto;
-  margin: 31px 0 0 calc(50% - 167px);
+  margin: 31px 0 0 29px;
 }
 .sf-hero-copy {
   display: flex;
   flex-direction: column;
 }
 .landing-tagline {
-  margin: 76px 0 0;
+  margin: 23px 0 0;
   padding: 0 24px;
   font-family: 'Gaegu', 'Gaegu Accents', cursive;
   font-weight: 700;
@@ -462,17 +463,15 @@
   color: var(--sf-blue);
 }
 
-/* Swirl (left) + yellow pill (right). Mobile: the pill's right edge sits on
-   the tagline's measured right edge (--cta-inset, set from App.tsx); the
-   max() is the first-paint fallback. */
+/* Swirl + yellow pill as one group. Hero (mobile): centred on the same axis
+   as the centred tagline; the about CTA overrides it to the left text axis. */
 .sf-cta-row {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   gap: 16px;
   margin-top: 12px;
-  /* +4px: the measured edge includes the last glyph's trailing tracking. */
-  padding: 0 calc(var(--cta-inset, max(32px, calc(100vw - 373px))) + 4px) 0 26px;
+  padding: 0 24px;
 }
 .sf-swirl {
   display: block;
@@ -553,11 +552,12 @@
   font-size: inherit !important;
   letter-spacing: inherit !important;
 }
-/* ==marked== words: a flat white box behind the type. */
+/* ==marked== words: a flat white box behind the type, 7px wider on each
+   side. The side extensions are shadows, not padding, so the text itself
+   stays on the left axis (also on wrapped lines, via clone). */
 .sf-about .landing-highlight {
-  padding: 0 7px;
-  margin: 0 -2px;
   background: #ffffff;
+  box-shadow: -7px 0 0 #ffffff, 7px 0 0 #ffffff;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
@@ -573,7 +573,7 @@
 .sf-features {
   list-style: none;
   margin: 70px 0 0;
-  padding: 0 24px 0 31px;
+  padding: 0 24px 0 var(--sf-gutter);
   display: flex;
   flex-direction: column;
 }
@@ -608,14 +608,12 @@
 /* Register CTA */
 .sf-cta {
   margin-top: 80px;
-  padding: 0 16px 0 var(--sf-gutter-low);
+  padding: 0 16px 0 var(--sf-gutter);
 }
 .sf-cta-row--about {
-  margin: 40px 0 0 -1px;
-  padding-left: 0;
-  /* The section is already inset by the gutter; keep the pill on the same
-     measured edge as the hero's. */
-  padding-right: max(0px, calc(var(--cta-inset, 56px) - 16px));
+  justify-content: flex-start;
+  margin: 40px 0 0;
+  padding: 0;
 }
 
 /* Professionals: the blue kidney blob, then the note */
@@ -630,7 +628,7 @@
 }
 .sf-pro-text {
   margin-top: 103px;
-  padding: 0 16px 0 var(--sf-gutter-low);
+  padding: 0 16px 0 var(--sf-gutter);
 }
 .sf-pro-cta,
 .sf-story {
@@ -645,7 +643,7 @@
 .sf-swiss-inner {
   display: flex;
   flex-direction: column;
-  padding: 39px 16px 118px var(--sf-gutter-low);
+  padding: 39px 16px 118px var(--sf-gutter);
 }
 .sf-kreuz {
   display: block;
@@ -662,7 +660,7 @@
 /* ── Dark blue footer (LandingFooter variant="sunflower"), white type + logo ── */
 .landing-footer.landing-footer--sunflower {
   background: #2c4486 !important;
-  padding: 71px var(--sf-gutter-low) 116px 53px;
+  padding: 71px 24px 116px var(--sf-gutter);
 }
 .landing-footer--sunflower .landing-footer-claim,
 .landing-footer--sunflower .landing-footer-links {
@@ -690,7 +688,7 @@
   text-underline-offset: 4px;
 }
 .sf-madeby {
-  padding: 15px 24px 19px 53px;
+  padding: 15px 24px 19px var(--sf-gutter);
   background: #ffffff;
   text-align: left;
   font-family: 'Nunito', sans-serif;
