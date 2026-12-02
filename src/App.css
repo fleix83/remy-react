@@ -1260,17 +1260,15 @@
     background: linear-gradient(180deg, #fffbd2, #f8f6f3);
   }
 
-  /* Post view: the header gradient tints to the current post's category colour
-     at 75% HWB whiteness, cut to 0.3 alpha so the tint stays light over the
-     white page (--postview-cat is set on .page-postview by PostView). */
-  .page-postview nav:not(.pagination-nav) {
-    background: linear-gradient(180deg, hwb(from var(--postview-cat, #e2ecff) h 75% b / 0.3), transparent);
+  /* Post view: same blue header gradient as the forum for every category
+     (the category tint is mobile-only). Body text 20px. */
+  .page-postview .post-view-body {
+    font-size: 20px !important;
   }
 
   /* Lebenskurve line art layered on top of the gradient (gradient stays
      visible through the transparent SVG). Sits behind the logo/avatar. */
-  .page-forum nav .forum-curve,
-  .page-postview nav .forum-curve {
+  .page-forum nav .forum-curve {
     display: block;
     position: absolute;
     left: 50%;
