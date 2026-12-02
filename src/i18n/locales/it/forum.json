@@ -96,7 +96,8 @@
     "datePlaceholder": "gg.mm.aaaa",
     "maleShort": "u",
     "femaleShort": "d",
-    "allShort": "tutti"
+    "allShort": "tutti",
+    "apply": "Applica"
   },
   "categoryPanelEmpty": "Per questa categoria non è ancora stata aggiunta una descrizione."
 }

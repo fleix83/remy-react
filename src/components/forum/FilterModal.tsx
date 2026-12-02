@@ -235,7 +235,9 @@ const FilterModal: React.FC<FilterModalProps> = ({ isOpen, onClose, filters, onF
   if (!isOpen) return null
 
   return (
-    <div className="bg-[#e4edff] rounded-lg mb-4 mx-4 md:mx-0" style={{borderRadius: '20px'}}>
+    // relative + z-10: the panel is pulled up over the mobile life-curve image
+    // (margin-top -61px, right under the toolbar) and must paint above it.
+    <div className="relative z-10 bg-[#e4edff] rounded-lg mb-4 mx-4 md:mx-0" style={{ borderRadius: '20px', marginTop: '-61px' }}>
         {/* Header */}
         <div className="flex items-center justify-between p-6">
           <div className="flex items-center gap-3">
@@ -472,15 +474,25 @@ const FilterModal: React.FC<FilterModalProps> = ({ isOpen, onClose, filters, onF
                   locale={dateFnsLocale(lang)}
                   numberOfMonths={1}
                 />
-                {(filters.dateFrom || filters.dateTo) && (
+                {/* The range applies live; "Anwenden" confirms and closes. */}
+                <div className="flex items-center justify-center gap-4 mt-2 mb-1">
+                  {(filters.dateFrom || filters.dateTo) && (
+                    <button
+                      type="button"
+                      onClick={() => { handleDateRangeSelect(undefined); setShowDatePicker(false) }}
+                      className="text-sm text-[#4870c0] underline hover:opacity-80"
+                    >
+                      {t('reset')}
+                    </button>
+                  )}
                   <button
                     type="button"
-                    onClick={() => { handleDateRangeSelect(undefined); setShowDatePicker(false) }}
-                    className="text-sm text-[#4870c0] underline hover:opacity-80 mb-1"
+                    onClick={() => setShowDatePicker(false)}
+                    className={`${PILL} text-sm font-medium px-3 py-1 rounded-lg`}
                   >
-                    {t('reset')}
+                    {t('filterModal.apply')}
                   </button>
-                )}
+                </div>
               </div>
             )}
           </div>
