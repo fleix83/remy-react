@@ -1,0 +1,93 @@
+name: Deploy heart to staging-heart
+
+on:
+  push:
+    branches: [heart]
+
+permissions:
+  contents: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: true
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build application
+        run: |
+          # Copy staging environment file to .env.production (Vite uses .env.production for builds).
+          # NOTE: heart mirrors the staging environment. If staging-heart ever serves a
+          # different domain, add a dedicated .env.heart and copy that instead.
+          cp .env.staging .env.production
+          npm run build
+
+      - name: Neutralize crawling on staging
+        run: |
+          # Staging must never be indexed: it would enter the index before
+          # production and create duplicate-content problems at launch.
+          printf 'User-agent: *\nDisallow: /\n' > dist/robots.txt
+          rm -f dist/sitemap.xml
+          printf '\n# Staging only: never index (added by CI)\nHeader set X-Robots-Tag "noindex, nofollow"\n' >> dist/.htaccess
+
+      - name: Deploy to staging-heart branch
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO_URL: ${{ github.server_url }}/${{ github.repository }}.git
+        run: |
+          # Set up git credentials
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config --global user.name "github-actions[bot]"
+
+          # Use GitHub token for authentication
+          git config --global url."https://github-actions:${GITHUB_TOKEN}@github.com/".insteadOf "https://github.com/"
+
+          # Store the current commit hash
+          COMMIT_HASH=$(git rev-parse --short HEAD)
+
+          # Create temporary directory for dist files.
+          # IMPORTANT: use `dist/.` (not `dist/*`) so dotfiles such as
+          # `.htaccess` are included — the shell glob `*` skips dotfiles,
+          # which silently dropped .htaccess from every previous deploy
+          # and broke SPA reload on the staging domain.
+          mkdir -p /tmp/staging-heart-dist
+          cp -r dist/. /tmp/staging-heart-dist/
+
+          # Clean up git state before switching branches
+          git clean -fd
+          git reset --hard HEAD
+
+          # Try to fetch existing staging-heart branch
+          git fetch origin staging-heart 2>/dev/null || true
+
+          # Create and switch to staging-heart branch
+          if git rev-parse --verify origin/staging-heart 2>/dev/null; then
+            git checkout -b staging-heart --track origin/staging-heart
+          else
+            git checkout --orphan staging-heart
+          fi
+
+          # Clear the working directory except .git
+          find . -maxdepth 1 -not -name '.git' -type f -delete
+          find . -maxdepth 1 -not -name '.git' -type d ! -name '.' -exec rm -rf {} + 2>/dev/null || true
+
+          # Copy dist files back — again, use `/.` to include dotfiles
+          # such as .htaccess.
+          cp -r /tmp/staging-heart-dist/. .
+
+          # Add and commit files
+          git add -A || { echo "Failed to add files"; exit 1; }
+          git commit -m "Deploy build from commit ${COMMIT_HASH}" || { echo "No changes to commit"; }
+
+          # Push to remote
+          git push -u origin staging-heart 2>&1 || { echo "Push failed with: $?"; exit 1; }
