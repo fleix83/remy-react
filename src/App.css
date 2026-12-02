@@ -501,9 +501,6 @@
   .sf-cta-row--hero .landing-cta {
     padding: 12px 17px;
   }
-  .sf-login-link {
-    font-size: 13px;
-  }
 }
 .landing-cta:active {
   transform: translateY(1px);
@@ -518,7 +515,7 @@
   padding: 0 24px;
   text-align: center;
   font-family: 'Quicksand', sans-serif;
-  font-size: 19px;
+  font-size: 13px;
   font-weight: 600;
   color: #8496c6;
 }
@@ -765,6 +762,7 @@
     padding: clamp(19px, 1.3vw, 24px) clamp(17px, 1.6vw, 28px);
   }
   .sf-login-link {
+    font-size: 19px;
     margin-top: clamp(28px, 3.5vh, 48px);
     padding: 0;
     text-align: left;
