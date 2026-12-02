@@ -219,7 +219,7 @@
     top: 14px;
     left: auto;
     right: 14px;
-    margin-top: 31px;
+    margin-top: 6px;
     margin-right: 12px;
     color: #ffffff;
   }
@@ -423,7 +423,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 49px 0 0 42px;
+  padding: 24px 0 0 42px;
 }
 .landing-logo-wrap .landing-logo {
   width: 96px;
@@ -434,28 +434,31 @@
   display: flex;
   flex-direction: column;
 }
-/* Hand-drawn head: 258px wide (241×304 artwork), its left edge 74px in on
-   the 430 artboard — a touch left of centre, kept as such on any width. */
+/* Hand-drawn head with heart (283×371 artwork, at the mockup's 1.07 scale
+   = 303px). Centred on its ink's centre of mass rather than its box: the
+   heavy blue profile pulls the visual weight 16px right of the box centre,
+   so the mass centre (167px in from the left edge) sits on the page axis. */
 .sf-head {
   display: block;
-  width: 258px;
+  width: 303px;
   height: auto;
-  margin: 71px 0 0 calc(50% - 141px);
+  margin: 31px 0 0 calc(50% - 167px);
 }
 .sf-hero-copy {
   display: flex;
   flex-direction: column;
 }
 .landing-tagline {
-  margin: 31px 0 0;
-  padding: 0 24px 0 var(--sf-gutter);
+  margin: 76px 0 0;
+  padding: 0 24px;
   font-family: 'Gaegu', 'Gaegu Accents', cursive;
   font-weight: 700;
-  /* 40px on the 430 artboard; shrinks so the two lines never wrap further. */
-  font-size: min(40px, calc((100vw - 64px) / 8.6));
+  /* 35px; shrinks on narrow phones so the two lines never wrap further. */
+  font-size: min(35px, calc((100vw - 40px) / 8.6));
   line-height: 1.32;
+  letter-spacing: -0.02em;
   text-transform: uppercase;
-  text-align: left;
+  text-align: center;
   color: var(--sf-blue);
 }
 
@@ -505,14 +508,13 @@
 }
 
 .sf-login-link {
-  margin: 30px 0 0;
-  /* Mockup centres it a little left of the page centre (on x = 200). */
-  padding: 0 48px 0 24px;
+  margin: 20px 0 0;
+  padding: 0 24px;
   text-align: center;
-  font-family: 'Nunito Sans', sans-serif;
+  font-family: 'Quicksand', sans-serif;
   font-size: 19px;
   font-weight: 600;
-  color: #8a8a8a;
+  color: #2f4fa5;
 }
 .sf-login-link button {
   padding: 0;
@@ -684,7 +686,8 @@
   margin-top: 30px;
 }
 .landing-footer--sunflower .landing-footer-links a {
-  text-decoration: none;
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 .sf-madeby {
   padding: 15px 24px 19px 53px;
@@ -739,6 +742,7 @@
     margin: 0;
     padding: 0;
     font-size: clamp(40px, 3.9vw, 68px);
+    text-align: left;
   }
   .sf-cta-row {
     justify-content: flex-start;

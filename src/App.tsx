@@ -305,16 +305,11 @@ function AuthForm() {
   // (logo, tagline, figures) entirely, like the register screen does.
   const registeredScreen = showRegisterForm && registrationComplete
 
-  // Per-language tagline tuning so the two `\n` lines never wrap further on
-  // mobile. Font size is untouched; only tracking/word-spacing is eased, and
-  // French gets a narrow no-break space before its "?" (also the correct FR
-  // typography) so the "?" can't drop to its own line.
-  const taglineSpacing =
-    lang === 'fr'
-      ? { letterSpacing: '0.025em', wordSpacing: '0.1em' }
-      : lang === 'it'
-        ? { letterSpacing: '0.008em', wordSpacing: '0em' }
-        : { letterSpacing: '0.04em', wordSpacing: '0.1em' }
+  // Per-language tagline word spacing so the two `\n` lines never wrap
+  // further on mobile (tracking is a flat -2% in CSS), and French gets a
+  // narrow no-break space before its "?" (also the correct FR typography) so
+  // the "?" can't drop to its own line.
+  const taglineSpacing = { wordSpacing: lang === 'it' ? '0em' : '0.1em' }
   const taglineText =
     lang === 'fr'
       ? landing.hero.taglineMobile.replace(/ ([?!:;»])/g, ' $1')
@@ -518,10 +513,10 @@ function AuthForm() {
             <div className="sf-hero-main">
               <img
                 className="sf-head"
-                src="/images/sunflower/hero_head.svg"
+                src="/images/sunflower/hero_head_herz.svg"
                 alt=""
-                width={241}
-                height={304}
+                width={283}
+                height={371}
                 decoding="async"
                 fetchPriority="high"
               />
@@ -529,7 +524,7 @@ function AuthForm() {
                 <h1
                   ref={taglineRef}
                   className="landing-tagline"
-                  style={{ letterSpacing: taglineSpacing.letterSpacing, wordSpacing: taglineSpacing.wordSpacing }}
+                  style={{ wordSpacing: taglineSpacing.wordSpacing }}
                 >
                   {taglineText.split('\n').map((line, i, arr) => (
                     <Fragment key={i}>{line}{i < arr.length - 1 ? <br /> : null}</Fragment>
