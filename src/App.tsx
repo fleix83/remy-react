@@ -495,10 +495,9 @@ function AuthForm() {
                   ))}
                 </h1>
 
-                {/* Swirl + yellow CTA, centred as a pair under the tagline
-                    (mobile); left-aligned beside the head on desktop. */}
-                <div className="sf-cta-row">
-                  <img className="sf-swirl" src={`/images/swirl.png`} alt="" width={212} height={113} decoding="async" />
+                {/* Yellow CTA, centred under the tagline (mobile);
+                    left-aligned beside the head on desktop. */}
+                <div className="sf-cta-row sf-cta-row--hero">
                   <button type="button" className="landing-cta" onClick={() => handleRegisterClick()}>
                     {landing.hero.ctaLabel}
                   </button>

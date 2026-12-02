@@ -436,12 +436,14 @@
   flex-direction: column;
 }
 /* Hand-drawn head with heart (283×371 artwork). Mobile: 287px wide,
-   centred on the page. */
+   centred visually on the blue head outline, not the image box: the
+   outline's centre sits 164px in from the image's left edge (the yellow
+   swirls overhang on the left), so that point goes on the page axis. */
 .sf-head {
   display: block;
   width: 287px;
   height: auto;
-  margin: 31px auto 0;
+  margin: 31px 0 0 calc(50% - 164px);
 }
 .sf-hero-copy {
   display: flex;
@@ -461,8 +463,8 @@
   color: var(--sf-blue);
 }
 
-/* Swirl + yellow pill as one group. Hero (mobile): centred on the same axis
-   as the centred tagline; the about CTA overrides it to the left text axis. */
+/* Swirl + yellow pill as one group (about CTA, on the left text axis);
+   the hero row holds the pill alone, centred under the tagline. */
 .sf-cta-row {
   display: flex;
   align-items: center;
@@ -496,6 +498,11 @@
 .landing-cta:hover {
   background-color: var(--sf-yellow-hover);
 }
+@media (max-width: 767px) {
+  .sf-cta-row--hero .landing-cta {
+    padding: 12px 17px;
+  }
+}
 .landing-cta:active {
   transform: translateY(1px);
 }
@@ -505,13 +512,13 @@
 }
 
 .sf-login-link {
-  margin: 20px 0 0;
+  margin: 12px 0 0;
   padding: 0 24px;
   text-align: center;
   font-family: 'Quicksand', sans-serif;
   font-size: 19px;
   font-weight: 600;
-  color: #2f4fa5;
+  color: #8496c6;
 }
 .sf-login-link button {
   padding: 0;
