@@ -436,14 +436,13 @@
   flex-direction: column;
 }
 /* Hand-drawn head with heart (283×371 artwork). Mobile: 287px wide,
-   centred visually on the blue head outline, not the image box: the
-   outline's centre sits 164px in from the image's left edge (the yellow
-   swirls overhang on the left), so that point goes on the page axis. */
+   centred by eye: 157px of it left of the page axis (the yellow swirls
+   overhang on the left, so the box sits a little left of centre). */
 .sf-head {
   display: block;
   width: 287px;
   height: auto;
-  margin: 31px 0 0 calc(50% - 164px);
+  margin: 31px 0 0 calc(50% - 157px);
 }
 .sf-hero-copy {
   display: flex;
