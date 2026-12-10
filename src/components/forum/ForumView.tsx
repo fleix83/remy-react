@@ -499,7 +499,7 @@ const ForumView: React.FC<ForumViewProps> = React.memo(({
                   ? 'bg-[var(--primary)] text-white'
                   : 'text-gray-700 hover:bg-[var(--bg-element-hover)]'
               }`}
-              style={{ backgroundColor: !(filters.dateFrom || filters.dateTo) ? 'white' : undefined }}
+              style={{ backgroundColor: !(filters.dateFrom || filters.dateTo) ? '#e6effe' : undefined }}
             >
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
                 <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
