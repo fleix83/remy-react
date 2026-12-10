@@ -387,6 +387,26 @@ function AuthForm() {
        scrolls away with the hero instead of pinning to the viewport. */
     position: 'relative',
   }
+  // The three promises (blob + line icon + copy). Rendered twice: in the
+  // about flow on mobile, and as a white band under the hero on desktop.
+  const renderFeatures = (variant: string) =>
+    landing.about.checklist?.length > 0 && (
+      <ul className={`sf-features ${variant}`}>
+        {landing.about.checklist.map((item, i) => {
+          const f = SF_FEATURES[i % SF_FEATURES.length]
+          return (
+            <li key={i} className={`sf-feature sf-feature--${f.key}`}>
+              <span className="sf-feature-icon" aria-hidden="true">
+                <img className="sf-feature-bg" src={f.bg.src} alt="" width={f.bg.w} height={f.bg.h} loading="lazy" decoding="async" />
+                <img className="sf-feature-glyph" src={f.icon.src} alt="" width={f.icon.w} height={f.icon.h} loading="lazy" decoding="async" />
+              </span>
+              <span className="sf-feature-text">{item}</span>
+            </li>
+          )
+        })}
+      </ul>
+    )
+
   const proNote = landing.about.notes?.[1]
   const swissNote = landing.about.notes?.[0]
 
@@ -498,6 +518,7 @@ function AuthForm() {
                 {/* Yellow CTA, centred under the tagline (mobile);
                     left-aligned beside the head on desktop. */}
                 <div className="sf-cta-row sf-cta-row--hero">
+                  <img className="sf-swirl" src={`/images/swirl.png`} alt="" width={212} height={113} decoding="async" />
                   <button type="button" className="landing-cta" onClick={() => handleRegisterClick()}>
                     {landing.hero.ctaLabel}
                   </button>
@@ -807,30 +828,29 @@ function AuthForm() {
       </div>
     </div>
 
-    {/* About: intro, the three promises, register CTA, the professionals' note */}
-    <section className="sf-about" aria-label={landing.about.title || undefined}>
+    {/* Dark landing (design/landing_dark.png): the hero's wavy edge opens a
+        lighter blue band with the intro; the promises + register CTA follow
+        on the dark blue, then the yellow professionals' band, the Swiss band
+        and the footer. */}
+    {welcomeScreen && (
+      <svg className="sf-wave" viewBox="0 0 402 56" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 34 C 60 56, 150 58, 200 44 C 214 40, 206 30, 236 28 C 300 24, 360 20, 402 14 L 402 56 L 0 56 Z" />
+      </svg>
+    )}
+    </div>
+
+    <section className="sf-intro-band" aria-label={landing.about.title || undefined}>
+      <span className="sf-blob sf-blob--intro" aria-hidden="true" />
       <div className="sf-intro">
         {landing.about.paragraphs.slice(0, 2).map((text, i) => (
           <p key={i}>{renderLandingText(text, `about-${i}`)}</p>
         ))}
       </div>
+    </section>
 
-      {landing.about.checklist?.length > 0 && (
-        <ul className="sf-features">
-          {landing.about.checklist.map((item, i) => {
-            const f = SF_FEATURES[i % SF_FEATURES.length]
-            return (
-              <li key={i} className={`sf-feature sf-feature--${f.key}`}>
-                <span className="sf-feature-icon" aria-hidden="true">
-                  <img className="sf-feature-bg" src={f.bg.src} alt="" width={f.bg.w} height={f.bg.h} loading="lazy" decoding="async" />
-                  <img className="sf-feature-glyph" src={f.icon.src} alt="" width={f.icon.w} height={f.icon.h} loading="lazy" decoding="async" />
-                </span>
-                <span className="sf-feature-text">{item}</span>
-              </li>
-            )
-          })}
-        </ul>
-      )}
+    {/* Promises + register CTA on the dark blue */}
+    <section className="sf-about">
+      {renderFeatures('sf-features--about')}
 
       {landing.about.cta?.text && (
         <div className="sf-cta">
@@ -843,35 +863,42 @@ function AuthForm() {
           </div>
         </div>
       )}
-
-      {proNote && (
-        <div className="sf-pro">
-          <img className="sf-niere" src="/images/sunflower/niere.svg" alt="" width={224} height={334} loading="lazy" decoding="async" />
-          <div className="sf-pro-text">
-            <p className="sf-body">{renderLandingText(proNote, 'about-pro')}</p>
-            {/* Desktop only: register with the therapist checkbox pre-ticked. */}
-            <button type="button" className="landing-cta sf-pro-cta" onClick={() => handleRegisterClick(true)}>
-              {landing.about.cta?.button || landing.hero.registerSubmit}
-            </button>
-          </div>
-        </div>
-      )}
-
-      {/* Desktop only: "Wer steht hinter Remy?" */}
-      {landing.about.story?.text && (
-        <div className="sf-story">
-          {landing.about.story.title && <h2 className="sf-story-title">{landing.about.story.title}</h2>}
-          <p className="sf-body">{renderLandingText(landing.about.story.text, 'about-story')}</p>
-        </div>
-      )}
     </section>
-    </div>
 
-    {/* Swiss band: flat blue, white cross, the "für die Schweiz" note */}
+    {/* Professionals: yellow band with dark blobs */}
+    {(proNote || landing.about.story?.text) && (
+      <section className="sf-pro-band">
+        <span className="sf-blob sf-blob--pro-a" aria-hidden="true" />
+        <span className="sf-blob sf-blob--pro-b" aria-hidden="true" />
+        <span className="sf-blob sf-blob--pro-c" aria-hidden="true" />
+        {proNote && (
+          <div className="sf-pro">
+            <div className="sf-pro-text">
+              <p className="sf-body">{renderLandingText(proNote, 'about-pro')}</p>
+              {/* Desktop only: register with the therapist checkbox pre-ticked. */}
+              <button type="button" className="landing-cta sf-pro-cta" onClick={() => handleRegisterClick(true)}>
+                {landing.about.cta?.button || landing.hero.registerSubmit}
+              </button>
+            </div>
+          </div>
+        )}
+
+        {/* Desktop only: "Wer steht hinter Remy?" */}
+        {landing.about.story?.text && (
+          <div className="sf-story">
+            {landing.about.story.title && <h2 className="sf-story-title">{landing.about.story.title}</h2>}
+            <p className="sf-body">{renderLandingText(landing.about.story.text, 'about-story')}</p>
+          </div>
+        )}
+      </section>
+    )}
+    <div className="sf-pro-gap" aria-hidden="true" />
+
+    {/* Swiss band: flat blue, yellow cross, the "für die Schweiz" note */}
     {swissNote && (
       <section className="sf-swiss">
         <div className="sf-swiss-inner">
-          <img className="sf-kreuz" src="/images/sunflower/kreuz.svg" alt="" width={80} height={80} loading="lazy" decoding="async" />
+          <img className="sf-kreuz" src="/images/sunflower/kreuz_gelb.svg" alt="" width={80} height={80} loading="lazy" decoding="async" />
           <p className="sf-body">{renderLandingText(swissNote, 'about-swiss')}</p>
         </div>
       </section>

@@ -702,6 +702,245 @@
   color: #878787;
 }
 
+/* ══ Dark scheme (branch `dark`) ═════════════════════════════════════════
+   design/landing_dark.png — a 402px artboard at 1x. Overrides the sunflower
+   rules above: dark blue #5068c8 hero + sections, #6885d3 intro band,
+   yellow professionals' band, #5482ff Swiss band, #465cb4 footer. ══ */
+.landing-page {
+  --sf-dark: #5068c8;
+  --sf-mid: #6885d3;
+  --sf-gutter: 50px;
+  background: var(--sf-dark);
+}
+.sf-wash {
+  background: var(--sf-dark);
+}
+.landing-logo-wrap {
+  padding: 21px 0 0 32px;
+}
+.landing-logo-wrap .landing-logo {
+  width: 93px;
+  filter: brightness(0) invert(1);
+}
+.landing-logo-wrap .landing-logo-claim {
+  display: none;
+}
+.sf-head {
+  width: 283px;
+  margin: 47px 0 0 calc(50% - 158px);
+}
+.landing-tagline {
+  margin: 20px 0 0;
+  padding: 0 24px;
+  font-size: min(31px, calc((100vw - 40px) / 10.9));
+  line-height: 43px;
+  letter-spacing: 0.05em;
+  color: var(--sf-yellow);
+}
+.sf-cta-row--hero {
+  justify-content: center;
+  gap: 18px;
+  margin-top: 22px;
+  padding: 0 24px 0 33px;
+}
+.sf-cta-row--hero .sf-swirl {
+  width: 137px;
+}
+.landing-cta {
+  font-size: 21px;
+  letter-spacing: 0.04em;
+}
+.landing-cta:focus-visible {
+  outline-color: #ffffff;
+}
+.sf-login-link {
+  margin: 26px 0 0;
+  font-size: 16px;
+  font-weight: 500;
+  color: #ffffff;
+}
+.sf-login-link button {
+  color: #ffffff;
+  font-weight: 500;
+}
+
+/* Wavy hero edge into the intro band */
+.sf-wave {
+  display: block;
+  width: 100%;
+  height: 56px;
+  margin-top: -6px;
+  fill: var(--sf-mid);
+}
+
+/* Blobs: flat round shapes, decoration only */
+.sf-blob {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+}
+
+/* Intro band: lighter blue with a soft circle top-right, white copy */
+.sf-intro-band {
+  position: relative;
+  overflow: hidden;
+  background: var(--sf-mid);
+  padding: 80px 0 110px;
+  text-align: left;
+}
+.sf-blob--intro {
+  top: 80px;
+  left: calc(50% - 71px);
+  width: 290px;
+  height: 310px;
+  border-radius: 48% 52% 50% 50% / 52% 50% 50% 48%;
+  background: #7187df;
+}
+.sf-intro {
+  position: relative;
+}
+.sf-intro p,
+.sf-feature-text {
+  color: #ffffff;
+}
+.sf-intro-band .landing-highlight {
+  background: var(--sf-dark);
+  box-shadow: -7px 0 0 var(--sf-dark), 7px 0 0 var(--sf-dark);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* Promises + CTA on the dark blue */
+.sf-about {
+  padding: 100px 0 160px;
+}
+.sf-features {
+  margin-top: 0;
+}
+.sf-cta {
+  margin-top: 120px;
+}
+.sf-cta .sf-body {
+  font-family: 'Nunito Sans', sans-serif;
+  font-size: 23px;
+  line-height: 33px;
+  letter-spacing: 0.01em;
+  color: var(--sf-yellow);
+}
+.sf-cta-row--about {
+  margin-top: 80px;
+}
+.sf-cta-row--about .sf-swirl {
+  width: 140px;
+}
+
+/* Professionals: yellow band, dark blobs bleeding in from both edges */
+.sf-pro-band {
+  position: relative;
+  background: var(--sf-yellow);
+  padding: 298px 0 132px;
+  text-align: left;
+}
+.sf-pro-band .sf-blob {
+  background: var(--sf-dark);
+}
+.sf-blob--pro-a {
+  top: -20px;
+  left: calc(50% + 54px);
+  width: 103px;
+  height: 94px;
+  border-radius: 40% 40% 50% 50% / 30% 30% 70% 70%;
+}
+.sf-blob--pro-b {
+  top: 59px;
+  left: 22px;
+  width: 153px;
+  height: 151px;
+  border-radius: 46% 54% 48% 52% / 50% 46% 54% 50%;
+}
+.sf-blob--pro-c {
+  bottom: -20px;
+  left: calc(50% - 8px);
+  width: 130px;
+  height: 92px;
+  border-radius: 55% 45% 0 0 / 80% 80% 0 0;
+}
+.sf-pro {
+  position: relative;
+  margin: 0;
+}
+.sf-niere {
+  display: none;
+}
+.sf-pro-text {
+  margin: 0;
+  padding: 0 16px 0 var(--sf-gutter);
+}
+.sf-pro .sf-body {
+  font-size: 22px;
+  line-height: 30px;
+  letter-spacing: 0.035em;
+  color: var(--sf-dark);
+}
+.sf-pro-band .landing-highlight {
+  background: #ffffff;
+  box-shadow: -4px 0 0 #ffffff, 4px 0 0 #ffffff;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.sf-pro-gap {
+  height: 310px;
+  background: var(--sf-dark);
+}
+
+/* Swiss band: yellow cross, white copy */
+.sf-swiss-inner {
+  padding: 76px 35px 105px var(--sf-gutter);
+}
+.sf-kreuz {
+  width: 80px;
+  height: 80px;
+  margin-right: 0;
+}
+.sf-swiss .sf-body {
+  margin-top: 55px;
+  font-size: 22px;
+  line-height: 30px;
+  letter-spacing: 0.035em;
+}
+
+/* Footer: deeper blue, white type, plain links; credit right-aligned */
+.landing-footer.landing-footer--sunflower {
+  background: #465cb4 !important;
+  padding: 90px 24px 106px var(--sf-gutter);
+}
+.landing-footer--sunflower .landing-footer-logo {
+  width: 148px;
+}
+.landing-footer--sunflower .landing-footer-claim {
+  max-width: 160px;
+  font-family: 'Nunito Sans', sans-serif !important;
+  font-size: 17px;
+  line-height: 20px;
+}
+.landing-footer--sunflower .landing-footer-links {
+  gap: 16px;
+  margin-top: 30px;
+  font-family: 'Nunito Sans', sans-serif !important;
+  font-size: 15px;
+  font-weight: 700;
+}
+.landing-footer--sunflower .landing-footer-links a {
+  text-decoration: none;
+}
+.sf-madeby {
+  padding: 45px 24px 25px;
+  text-align: right;
+  font-family: 'Nunito Sans', sans-serif;
+  font-size: 16px;
+  color: #575757;
+}
+
 /* ── Desktop (≥768px): the mobile pieces, paired up ── */
 @media (min-width: 768px) {
   .landing-page {
@@ -789,10 +1028,12 @@
   .sf-intro p + p {
     margin-top: 0;
   }
-  /* Tablet: the mobile rows, evenly spaced; three across from 1100px. */
+  /* Promises: wider than the text column so the three columns keep room
+     for their copy. */
   .sf-features {
-    gap: 32px;
-    margin-top: clamp(96px, 9vw, 150px);
+    gap: 48px;
+    width: min(720px, calc(100vw - 96px));
+    margin: 0 auto;
     padding: 0;
   }
   .sf-feature + .sf-feature,
@@ -907,11 +1148,97 @@
   }
 }
 
-@media (min-width: 1100px) {
+@media (min-width: 1200px) {
   .sf-features {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    column-gap: clamp(24px, 3vw, 56px);
+    column-gap: clamp(48px, 4vw, 80px);
+    width: min(1320px, calc(100vw - 128px));
+  }
+  .sf-feature {
+    gap: 24px;
+  }
+}
+
+/* Dark scheme, desktop: the new bands keep the shared column; copy back
+   to the desktop body size. */
+@media (min-width: 768px) {
+  .sf-wave {
+    height: clamp(56px, 6vw, 96px);
+  }
+  .sf-intro-band {
+    padding: clamp(72px, 7vw, 120px) 0 clamp(110px, 10vw, 170px);
+  }
+  .sf-intro-band .sf-intro {
+    width: var(--sf-col);
+    margin: 0 auto;
+  }
+  .sf-blob--intro {
+    top: clamp(60px, 6vw, 110px);
+    left: auto;
+    right: clamp(-80px, -3vw, -20px);
+    width: clamp(290px, 28vw, 460px);
+    height: clamp(310px, 30vw, 490px);
+  }
+  .sf-about {
+    padding: clamp(110px, 10vw, 170px) 0 clamp(140px, 13vw, 220px);
+  }
+  .sf-cta {
+    margin-top: clamp(120px, 11vw, 190px);
+  }
+  .sf-cta .sf-body,
+  .sf-pro .sf-body,
+  .sf-swiss .sf-body {
+    font-size: clamp(24px, 1.9vw, 30px);
+    line-height: 1.34;
+  }
+  .sf-cta-row--about {
+    margin: 0;
+  }
+  .sf-pro-band {
+    padding: clamp(200px, 17vw, 280px) 0 clamp(150px, 13vw, 220px);
+  }
+  .sf-pro,
+  .sf-story {
+    width: var(--sf-col);
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .sf-pro-text {
+    padding: 0;
+    max-width: 640px;
+  }
+  .sf-pro-cta {
+    background: var(--sf-dark);
+    color: var(--sf-yellow);
+  }
+  .sf-pro-cta:hover {
+    background: #45599f;
+  }
+  .sf-story {
+    margin-top: clamp(120px, 11vw, 180px);
+  }
+  .sf-story > * {
+    max-width: 760px;
+    margin-left: auto;
+  }
+  .sf-story-title,
+  .sf-story .sf-body {
+    color: var(--sf-dark);
+  }
+  .sf-blob--pro-a {
+    left: calc(50% + 30px);
+    width: clamp(103px, 9vw, 150px);
+    height: clamp(94px, 8vw, 130px);
+  }
+  .sf-blob--pro-b {
+    top: clamp(60px, 6vw, 100px);
+    left: clamp(22px, 6vw, 120px);
+    width: clamp(153px, 13vw, 220px);
+    height: clamp(151px, 13vw, 218px);
+  }
+  .sf-pro-gap {
+    height: clamp(180px, 16vw, 280px);
   }
 }
 
