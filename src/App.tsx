@@ -904,6 +904,15 @@ function AuthForm() {
       </section>
     )}
 
+    {/* Snow photo, then the two figures standing on the footer's hill */}
+    <img className="sf-snow" src="/images/dark/snow.jpg" alt="" width={402} height={285} loading="lazy" decoding="async" />
+    <div className="sf-figures" aria-hidden="true">
+      <img className="sf-figures-img" src="/images/dark/figures.svg" alt="" width={282} height={541} loading="lazy" decoding="async" />
+      <svg className="sf-hill" viewBox="0 0 402 132" preserveAspectRatio="none">
+        <path d="M0 0 C 100 18, 160 60, 240 56 C 300 52, 350 70, 402 72 L 402 132 L 0 132 Z" />
+      </svg>
+    </div>
+
     <LandingFooter variant="sunflower" />
   </div>
   )

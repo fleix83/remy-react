@@ -723,7 +723,7 @@
   filter: brightness(0) invert(1);
 }
 .landing-logo-wrap .landing-logo-claim {
-  display: none;
+  color: #ffffff;
 }
 .sf-head {
   width: 283px;
@@ -801,7 +801,7 @@
 }
 .sf-intro p,
 .sf-feature-text {
-  color: #ffffff;
+  color: var(--sf-yellow);
 }
 .sf-intro-band .landing-highlight {
   background: var(--sf-dark);
@@ -912,7 +912,7 @@
 /* Footer: deeper blue, white type, plain links; credit right-aligned */
 .landing-footer.landing-footer--sunflower {
   background: #465cb4 !important;
-  padding: 90px 24px 106px var(--sf-gutter);
+  padding: 53px 24px 106px var(--sf-gutter);
 }
 .landing-footer--sunflower .landing-footer-logo {
   width: 148px;
@@ -936,9 +936,40 @@
 .sf-madeby {
   padding: 45px 24px 25px;
   text-align: right;
-  font-family: 'Nunito Sans', sans-serif;
+  font-family: 'Quicksand', sans-serif;
   font-size: 16px;
+  font-weight: 600;
   color: #575757;
+}
+
+/* Snow photo (full bleed) and the two figures on the footer's hill */
+.sf-snow {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 402 / 285;
+  object-fit: cover;
+}
+.sf-figures {
+  position: relative;
+  background: var(--sf-dark);
+  padding-top: 98px;
+}
+.sf-figures-img {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 282px;
+  height: auto;
+  margin: 0 auto;
+}
+.sf-hill {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 132px;
+  fill: #465cb4;
 }
 
 /* ── Desktop (≥768px): the mobile pieces, paired up ── */
@@ -1239,6 +1270,19 @@
   }
   .sf-pro-gap {
     height: clamp(180px, 16vw, 280px);
+  }
+  .sf-snow {
+    aspect-ratio: auto;
+    height: clamp(285px, 34vw, 560px);
+  }
+  .sf-figures {
+    padding-top: clamp(98px, 9vw, 150px);
+  }
+  .sf-figures-img {
+    width: clamp(282px, 24vw, 380px);
+  }
+  .sf-hill {
+    height: clamp(132px, 12vw, 200px);
   }
 }
 
