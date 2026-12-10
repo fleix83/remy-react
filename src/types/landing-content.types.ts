@@ -146,8 +146,8 @@ export const DEFAULT_LANDING_CONTENT: LandingContent = {
       text: 'Mit richtigem Namen heisse ich anders. Aber nennt mich Remy. Ich bin in frühem Erwachsenen­alter psychisch erkrankt und seither immer wieder bei unterschiedlichen Therapeut:innen in Therapie gewesen, auch in Kliniken. Die Erfahrungen waren von Person zu Person derart unterschiedlich, dass ich mich dazu entschlossen habe, dieses Forum ins Leben zu rufen, um ein wenig mehr Transparenz in die Therapie­landschaft zu bringen. Es soll allen Beteiligten und Interessierten helfen, sich besser zu orientieren.',
     },
     cta: {
-      text: 'Möchtest du dich mit anderen rund um das Thema Psychotherapie austauschen oder einfach ein bisschen in den Beiträgen lesen?\n\nDann registriere dich hier und sei herzlich willkommen.',
-      button: 'Registrieren',
+      text: 'Möchtest du dich mit anderen rund um das Thema Psychotherapie austauschen oder einfach ein bisschen in den Beiträgen lesen?\n\nDann melde dich hier an, herzlich willkommen!',
+      button: 'Anmelden',
     },
   },
 }

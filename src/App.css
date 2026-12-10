@@ -550,8 +550,7 @@
   white-space: pre-line;
 }
 /* "Remy" stays in the copy's own face (the renderer sets it cursive inline). */
-.sf-about .landing-remy-name,
-.sf-swiss .landing-remy-name {
+.landing-page .landing-remy-name {
   font-family: inherit !important;
   font-size: inherit !important;
   letter-spacing: inherit !important;
@@ -931,7 +930,8 @@
   font-weight: 700;
 }
 .landing-footer--sunflower .landing-footer-links a {
-  text-decoration: none;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .sf-madeby {
   padding: 45px 24px 25px;
