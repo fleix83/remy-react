@@ -894,11 +894,11 @@ function AuthForm() {
     )}
     <div className="sf-pro-gap" aria-hidden="true" />
 
-    {/* Swiss band: flat blue, yellow cross, the "für die Schweiz" note */}
+    {/* Swiss band: flat blue, white cross, the "für die Schweiz" note */}
     {swissNote && (
       <section className="sf-swiss">
         <div className="sf-swiss-inner">
-          <img className="sf-kreuz" src="/images/sunflower/kreuz_gelb.svg" alt="" width={80} height={80} loading="lazy" decoding="async" />
+          <img className="sf-kreuz" src="/images/sunflower/kreuz.svg" alt="" width={80} height={80} loading="lazy" decoding="async" />
           <p className="sf-body">{renderLandingText(swissNote, 'about-swiss')}</p>
         </div>
       </section>
@@ -907,9 +907,9 @@ function AuthForm() {
     {/* Snow photo, then the two figures standing on the footer's hill */}
     <img className="sf-snow" src="/images/dark/snow.jpg" alt="" width={402} height={285} loading="lazy" decoding="async" />
     <div className="sf-figures" aria-hidden="true">
-      <img className="sf-figures-img" src="/images/dark/figures.svg" alt="" width={282} height={541} loading="lazy" decoding="async" />
-      <svg className="sf-hill" viewBox="0 0 402 132" preserveAspectRatio="none">
-        <path d="M0 0 C 100 18, 160 60, 240 56 C 300 52, 350 70, 402 72 L 402 132 L 0 132 Z" />
+      <img className="sf-figures-img" src="/images/dark/figures_end.svg" alt="" width={359} height={525} loading="lazy" decoding="async" />
+      <svg className="sf-hill" viewBox="0 0 402 156" preserveAspectRatio="none">
+        <path d="M0 0 C 70 4, 120 44, 210 54 C 290 62, 350 62, 402 68 L 402 156 L 0 156 Z" />
       </svg>
     </div>
 
