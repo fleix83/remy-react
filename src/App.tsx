@@ -254,17 +254,17 @@ function App() {
 const SF_FEATURES = [
   {
     key: 'anonym',
-    bg: { src: '/images/sunflower/anonym_bg.png', w: 96, h: 93 },
+    bg: { src: '/images/dark/blob-anonym.svg', w: 96, h: 93 },
     icon: { src: '/assets/icon-masks.svg', w: 47, h: 54 },
   },
   {
     key: 'moderiert',
-    bg: { src: '/images/sunflower/moderiert_bg.png', w: 89, h: 98 },
+    bg: { src: '/images/dark/blob-moderiert.svg', w: 89, h: 98 },
     icon: { src: '/assets/icon-flag.svg', w: 46, h: 49 },
   },
   {
     key: 'schweiz',
-    bg: { src: '/images/sunflower/schweiz_bg.png', w: 85, h: 93 },
+    bg: { src: '/images/dark/blob-schweiz.svg', w: 96, h: 94 },
     icon: { src: '/assets/icon-bookmark.svg', w: 34, h: 53 },
   },
 ] as const
