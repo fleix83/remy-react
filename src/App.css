@@ -597,14 +597,20 @@
   flex-shrink: 0;
   display: grid;
   place-items: center;
-  width: 96px;
-  height: 98px;
+  width: 52px;
+  height: auto;
 }
-/* Icon + its own yellow blob in one SVG (57px artboards), scaled up */
+/* Icon + its own yellow blob in one SVG (57px artboards); 52px on mobile */
 .sf-feature-img {
   display: block;
-  width: 96px;
+  width: 52px;
   height: auto;
+}
+@media (min-width: 768px) {
+  .sf-feature-icon,
+  .sf-feature-img {
+    width: 96px;
+  }
 }
 
 /* Register CTA */
