@@ -252,21 +252,9 @@ function App() {
 // line icon on its own hand-painted yellow blob. Sizes are the artwork's
 // rendered size on the 430px mockup (the blobs are 1.4x PNGs).
 const SF_FEATURES = [
-  {
-    key: 'anonym',
-    bg: { src: '/images/dark/blob-anonym.svg', w: 96, h: 93 },
-    icon: { src: '/assets/icon-masks.svg', w: 47, h: 54 },
-  },
-  {
-    key: 'moderiert',
-    bg: { src: '/images/dark/blob-moderiert.svg', w: 89, h: 98 },
-    icon: { src: '/assets/icon-flag.svg', w: 46, h: 49 },
-  },
-  {
-    key: 'schweiz',
-    bg: { src: '/images/dark/blob-schweiz.svg', w: 96, h: 94 },
-    icon: { src: '/assets/icon-bookmark.svg', w: 34, h: 53 },
-  },
+  { key: 'anonym', icon: { src: '/images/dark/icon_anonym.svg', w: 57, h: 60 } },
+  { key: 'moderiert', icon: { src: '/images/dark/icon_flag.svg', w: 57, h: 55 } },
+  { key: 'schweiz', icon: { src: '/images/dark/icon_suisse.svg', w: 57, h: 57 } },
 ] as const
 
 function AuthForm() {
@@ -397,8 +385,7 @@ function AuthForm() {
           return (
             <li key={i} className={`sf-feature sf-feature--${f.key}`}>
               <span className="sf-feature-icon" aria-hidden="true">
-                <img className="sf-feature-bg" src={f.bg.src} alt="" width={f.bg.w} height={f.bg.h} loading="lazy" decoding="async" />
-                <img className="sf-feature-glyph" src={f.icon.src} alt="" width={f.icon.w} height={f.icon.h} loading="lazy" decoding="async" />
+                <img className="sf-feature-img" src={f.icon.src} alt="" width={f.icon.w} height={f.icon.h} loading="lazy" decoding="async" />
               </span>
               <span className="sf-feature-text">{item}</span>
             </li>

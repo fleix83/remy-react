@@ -600,12 +600,11 @@
   width: 96px;
   height: 98px;
 }
-.sf-feature-icon > img {
-  grid-area: 1 / 1;
+/* Icon + its own yellow blob in one SVG (57px artboards), scaled up */
+.sf-feature-img {
   display: block;
-}
-.sf-feature-glyph {
-  position: relative;
+  width: 96px;
+  height: auto;
 }
 
 /* Register CTA */
