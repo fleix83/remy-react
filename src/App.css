@@ -1015,7 +1015,6 @@
   object-fit: cover;
 }
 /* Login / register screens: the light menu blue instead of the dark hero */
-.landing-page:has(.landing-auth-screen),
 .landing-page:has(.landing-auth-screen) .sf-wash {
   background: #e2ecff;
 }
