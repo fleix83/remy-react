@@ -114,7 +114,7 @@ export const DEFAULT_LANDING_CONTENT: LandingContent = {
   },
   login: {
     title: 'REMY',
-    subtitle: 'Willkommen zurück',
+    subtitle: 'Willkommen zurück!',
     emailLabel: 'E-Mail',
     passwordLabel: 'Passwort',
     forgotPrefix: 'Passwort vergessen? ',

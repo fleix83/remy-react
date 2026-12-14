@@ -76,12 +76,12 @@ const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({ className = '', sty
           role="listbox"
           className="absolute right-0 top-full mt-2 min-w-[64px] rounded-xl bg-white py-1 shadow-lg"
         >
-          {LANGS.filter(([lng]) => lng !== active).map(([lng, label]) => (
+          {LANGS.map(([lng, label]) => (
             <button
               key={lng}
               type="button"
               role="option"
-              aria-selected={false}
+              aria-selected={lng === active}
               onClick={() => change(lng)}
               className="block w-full px-4 py-2 text-left text-sm font-semibold transition-colors hover:bg-[#eef3ff]"
               style={{ color: '#4785ff', background: 'none', border: 'none', cursor: 'pointer' }}
