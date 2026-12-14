@@ -142,7 +142,7 @@ export const DEFAULT_LANDING_CONTENT: LandingContent = {
     ],
     notes: [
       'Remy ist für die Schweiz konzipiert. User aus anderen Ländern sind selbstverständlich auch herzlich willkommen.',
-      'Ich bin eine ==Fach­person.==\nDarf ich auch rein­schauen?\n\nJa, gerne! Bitte mache dich aber durch die Regis­trierung als Fach­person erkenntlich, wenn du Beiträge verfasst. Als registrierte Fach­person bist du nicht anonym.',
+      'Ich bin eine ==Fach­person.==\nDarf ich auch rein­schauen?\n\nJa, gerne. Bitte mache dich aber durch die Regis­trierung als Fach­person erkenntlich, wenn du Beiträge verfasst. Als registrierte Fach­person bist du nicht anonym.',
     ],
     story: {
       title: 'Wer steht hinter Remy?',
