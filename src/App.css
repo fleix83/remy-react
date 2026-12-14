@@ -581,11 +581,9 @@
   flex-direction: column;
 }
 /* The mockup spaces the rows unevenly (blob tops 127px, then 158px apart). */
-.sf-feature + .sf-feature {
-  margin-top: 31px;
-}
+.sf-feature + .sf-feature,
 .sf-feature + .sf-feature + .sf-feature {
-  margin-top: 58px;
+  margin-top: 56px;
 }
 .sf-feature {
   display: flex;
@@ -991,6 +989,15 @@
   aspect-ratio: 402 / 285;
   object-fit: cover;
 }
+/* Login / register screens: the light menu blue instead of the dark hero */
+.landing-page:has(.landing-auth-screen),
+.landing-page:has(.landing-auth-screen) .sf-wash {
+  background: #e2ecff;
+}
+.landing-page:has(.landing-auth-screen) .landing-lang-switcher {
+  color: var(--sf-dark);
+}
+
 /* ── Desktop (≥768px): the mobile pieces, paired up ── */
 @media (min-width: 768px) {
   .landing-page {
