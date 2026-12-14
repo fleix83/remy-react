@@ -803,8 +803,8 @@
   color: var(--sf-yellow);
 }
 .sf-intro-band .landing-highlight {
-  background: var(--sf-dark);
-  box-shadow: -7px 0 0 var(--sf-dark), 7px 0 0 var(--sf-dark);
+  background: #3f56b1;
+  box-shadow: -7px 0 0 #3f56b1, 7px 0 0 #3f56b1;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
