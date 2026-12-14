@@ -875,6 +875,10 @@ function AuthForm() {
           <div className="sf-pro">
             <div className="sf-pro-text">
               <p className="sf-body">{renderLandingText(proNote, 'about-pro')}</p>
+              {/* Mobile: text link straight to the register form, therapist box ticked. */}
+              <button type="button" className="sf-pro-link" onClick={() => handleRegisterClick(true)}>
+                {landing.about.proLink}
+              </button>
               {/* Desktop only: register with the therapist checkbox pre-ticked. */}
               <button type="button" className="landing-cta sf-pro-cta" onClick={() => handleRegisterClick(true)}>
                 {landing.about.cta?.button || landing.hero.registerSubmit}
@@ -904,14 +908,8 @@ function AuthForm() {
       </section>
     )}
 
-    {/* Snow photo, then the two figures standing on the footer's hill */}
+    {/* Snow photo; the footer follows directly */}
     <img className="sf-snow" src="/images/dark/snow.jpg" alt="" width={402} height={285} loading="lazy" decoding="async" />
-    <div className="sf-figures" aria-hidden="true">
-      <img className="sf-figures-img" src="/images/dark/figures_end.svg" alt="" width={359} height={525} loading="lazy" decoding="async" />
-      <svg className="sf-hill" viewBox="0 0 402 156" preserveAspectRatio="none">
-        <path d="M0 0 C 70 4, 120 44, 210 54 C 290 62, 350 62, 402 68 L 402 156 L 0 156 Z" />
-      </svg>
-    </div>
 
     <LandingFooter variant="sunflower" />
   </div>

@@ -73,6 +73,9 @@ export interface LandingContent {
       text: string
       button: string
     }
+    /** Link under the professionals' note: opens the register form with the
+     *  therapist box pre-ticked. */
+    proLink?: string
   }
 }
 
@@ -149,6 +152,7 @@ export const DEFAULT_LANDING_CONTENT: LandingContent = {
       text: 'Möchtest du dich mit anderen rund um das Thema Psychotherapie austauschen oder einfach ein bisschen in den Beiträgen lesen?\n\nDann melde dich hier an, herzlich willkommen!',
       button: 'Anmelden',
     },
+    proLink: 'Als Fach­person registrieren',
   },
 }
 
