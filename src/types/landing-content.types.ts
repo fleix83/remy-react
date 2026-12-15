@@ -132,7 +132,7 @@ export const DEFAULT_LANDING_CONTENT: LandingContent = {
     title: 'Um was es geht',
     paragraphs: [
       'Über 400’000 Men­schen in der Schweiz machen eine Psycho­therapie. Aber wenige reden darüber, ver­ständ­licher­weise.',
-      'Therapie ist oft kompli­ziert, lang­wierig und kann ver­unsichern. ==Remy ist der Ort, an dem du dich anonym aus­tauschen kannst.== Über das, was dich be­schäftigt. Über Therapeut:innen. Über den Weg, den du gehst.',
+      'Remy ändert das. Hier teilst du anonym, was du in der Therapie erlebst, und erfährst, wie es anderen ergangen ist.',
       'Remy ist eine un­ab­hängige Patienten­initiative für die Schweiz.',
     ],
     checklist: [
