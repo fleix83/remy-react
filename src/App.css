@@ -1693,20 +1693,22 @@
     font-size: 20px !important;
   }
 
-  /* Lebenskurve line art layered on top of the gradient (gradient stays
-     visible through the transparent SVG). Sits behind the logo/avatar. */
-  .page-forum nav .forum-curve {
-    display: block;
+  /* Five Remy figures centred in the gradient header, level with the logo.
+     Sits behind the logo/avatar. */
+  .page-forum nav .forum-figures {
+    display: flex;
+    align-items: flex-end;
+    gap: 150px;
     position: absolute;
-    left: 50%;
-    bottom: var(--curve-bottom, 24px);
+    left: 54%;
+    top: 22px;
     transform: translateX(-50%);
-    width: 100%;
-    max-width: var(--curve-max-width, 1600px);
-    height: auto;
-    opacity: var(--curve-opacity, 0.4);
     pointer-events: none;
     user-select: none;
+  }
+  .page-forum nav .forum-figures img {
+    height: 58px;
+    width: auto;
   }
 
   /* Logo top-aligned and pulled left 36px */
@@ -1725,9 +1727,9 @@
   }
 }
 
-/* Lebenskurve curve is shown only on the desktop forum header (rule above);
+/* Header figures are shown only on the desktop forum header (rule above);
    hidden everywhere else (mobile + non-forum pages). */
-.forum-curve {
+.forum-figures {
   display: none;
 }
 

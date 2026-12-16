@@ -48,13 +48,12 @@ const Navigation: React.FC<NavigationProps> = ({
 
   return (
     <nav className="relative" style={headerBg ? { backgroundColor: headerBg } : undefined}>
-      {/* Lebenskurve line art layered over the gradient header (forum landing, desktop) */}
-      <img
-        src="/images/lebenskurve.svg"
-        alt=""
-        aria-hidden="true"
-        className="forum-curve"
-      />
+      {/* Five Remy figures in the gradient header (forum landing, desktop) */}
+      <div className="forum-figures" aria-hidden="true">
+        {FORUM_FIGURES.map((f) => (
+          <img key={f.src} src={f.src} alt="" width={f.w} height={100} />
+        ))}
+      </div>
 
       {/* Desktop avatar group — pinned to the screen's right edge (with a
           margin) and vertically aligned with the REMY logo. Lives outside the
@@ -176,5 +175,13 @@ const Navigation: React.FC<NavigationProps> = ({
     </nav>
   )
 }
+
+const FORUM_FIGURES = [
+  { src: '/images/figuren/remy-figur-1-traurig.svg', w: 70 },
+  { src: '/images/figuren/remy-figur-2-sitzend.svg', w: 74 },
+  { src: '/images/figuren/remy-figur-3-paar-herz.svg', w: 112 },
+  { src: '/images/figuren/remy-figur-4-gehend.svg', w: 74 },
+  { src: '/images/figuren/remy-figur-5-tanzend.svg', w: 78 },
+]
 
 export default Navigation
