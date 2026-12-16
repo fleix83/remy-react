@@ -953,6 +953,19 @@
   letter-spacing: 0.035em;
 }
 
+/* The dark footer is used on every page, not just the landing, so it
+   carries its own copies of the landing's layout variables. */
+.landing-footer--sunflower,
+.sf-madeby {
+  --sf-gutter: 50px;
+}
+@media (min-width: 768px) {
+  .landing-footer--sunflower,
+  .sf-madeby {
+    --sf-col: min(1120px, calc(100vw - 96px));
+  }
+}
+
 /* Footer: deeper blue, white type, plain links; credit right-aligned */
 .landing-footer.landing-footer--sunflower {
   position: relative;

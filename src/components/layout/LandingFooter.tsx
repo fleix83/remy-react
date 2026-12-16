@@ -3,8 +3,9 @@ import { useLandingContent, useFooterContent } from '../../hooks/useSiteContent'
 
 interface LandingFooterProps {
   className?: string
-  /** `sunflower`: the landing page's dark blue footer (white type + logo), with
-   *  the "Made by" credit on its own white strip underneath. */
+  /** `sunflower` (default, every page): the dark blue footer (white type +
+   *  logo), with the "Made by" credit on its own white strip underneath.
+   *  `default`: the old light grey footer. */
   variant?: 'default' | 'sunflower'
 }
 
@@ -15,7 +16,7 @@ interface LandingFooterProps {
  * .landing-footer-* (App.css); the claim is the landing's third "about"
  * paragraph. The ref lets Layout measure it for the sidebar scroll-push.
  */
-const LandingFooter = forwardRef<HTMLElement, LandingFooterProps>(({ className = '', variant = 'default' }, ref) => {
+const LandingFooter = forwardRef<HTMLElement, LandingFooterProps>(({ className = '', variant = 'sunflower' }, ref) => {
   const { content: landing } = useLandingContent()
   const { content: footer } = useFooterContent()
   const sunflower = variant === 'sunflower'
