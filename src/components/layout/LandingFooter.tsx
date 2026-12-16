@@ -35,17 +35,6 @@ const LandingFooter = forwardRef<HTMLElement, LandingFooterProps>(({ className =
           (bottom-aligned with the text block), claim, then the links in a
           line level with the claim's first line, "Made by" beneath them. */}
       <div className="landing-footer-inner mx-auto flex w-full max-w-7xl flex-col items-start text-left md:flex-row md:items-center md:justify-start md:px-6 md:text-left lg:px-8">
-        {sunflower && (
-          <img
-            className="landing-footer-figure md:hidden"
-            src="/images/sunflower/hero_head_herz.svg"
-            alt=""
-            width={283}
-            height={371}
-            loading="lazy"
-            decoding="async"
-          />
-        )}
         <div className="landing-footer-brand flex flex-col items-start gap-[20px] md:flex-row md:items-end md:gap-[clamp(48px,5vw,96px)]">
           <img
             src="/images/logo_claim.png"

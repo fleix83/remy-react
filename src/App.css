@@ -957,14 +957,7 @@
 .landing-footer.landing-footer--sunflower {
   position: relative;
   background: #465cb4 !important;
-  padding: 292px 24px 136px var(--sf-gutter);
-}
-/* Small head graphic above the logo (mobile) */
-.landing-footer-figure {
-  display: block;
-  width: 62px;
-  height: auto;
-  margin: 0 0 24px;
+  padding: 94px 24px 136px var(--sf-gutter);
 }
 /* Wavy bottom edge: the footer blue dips into the white credit strip. */
 .landing-footer.landing-footer--sunflower::after {
