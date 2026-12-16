@@ -97,6 +97,17 @@ const PageEditorBody: React.FC<{ slug: string }> = ({ slug }) => {
       sections: d.sections.filter((_, i) => i !== index).map((s, i) => ({ ...s, number: i + 1 })),
     })
 
+  /** Swap a section with its neighbour (dir -1 = up, +1 = down) and renumber. */
+  const moveSection = (index: number, dir: -1 | 1) =>
+    setDraft((d) => {
+      if (!d) return d
+      const target = index + dir
+      if (target < 0 || target >= d.sections.length) return d
+      const sections = [...d.sections]
+      ;[sections[index], sections[target]] = [sections[target], sections[index]]
+      return { ...d, sections: sections.map((s, i) => ({ ...s, number: i + 1 })) }
+    })
+
   const handleSave = async () => {
     setIsSaving(true)
     setError(null)
@@ -126,13 +137,33 @@ const PageEditorBody: React.FC<{ slug: string }> = ({ slug }) => {
         <CmsSection key={i} title={`Abschnitt ${i + 1}`}>
           <CmsField label="Überschrift" value={section.title} onChange={(v) => setSection(i, { title: v })} />
           <CmsField label="Text" value={section.content} onChange={(v) => setSection(i, { content: v })} multiline rows={8} />
-          <button
-            type="button"
-            onClick={() => removeSection(i)}
-            className="text-sm font-semibold text-black/60 underline underline-offset-4 hover:text-black"
-          >
-            Abschnitt entfernen
-          </button>
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => moveSection(i, -1)}
+              disabled={i === 0}
+              aria-label={`Abschnitt ${i + 1} nach oben`}
+              className="rounded-md border border-black/25 px-3 py-1.5 text-sm font-semibold text-black hover:border-black disabled:border-black/10 disabled:text-black/25"
+            >
+              ↑ Nach oben
+            </button>
+            <button
+              type="button"
+              onClick={() => moveSection(i, 1)}
+              disabled={i === draft.sections.length - 1}
+              aria-label={`Abschnitt ${i + 1} nach unten`}
+              className="rounded-md border border-black/25 px-3 py-1.5 text-sm font-semibold text-black hover:border-black disabled:border-black/10 disabled:text-black/25"
+            >
+              ↓ Nach unten
+            </button>
+            <button
+              type="button"
+              onClick={() => removeSection(i)}
+              className="ml-auto text-sm font-semibold text-black/60 underline underline-offset-4 hover:text-black"
+            >
+              Abschnitt entfernen
+            </button>
+          </div>
         </CmsSection>
       ))}
 

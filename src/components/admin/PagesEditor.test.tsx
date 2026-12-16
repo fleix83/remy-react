@@ -64,6 +64,28 @@ describe('PagesEditor', () => {
       expect.objectContaining({ title: 'Impressum NEU' })
     )
   })
+
+  it('reorders sections and saves them renumbered', async () => {
+    getDocumentBySlug.mockResolvedValue({
+      ...DOC,
+      sections: [
+        { number: 1, title: 'Erster', content: 'A', examples: [] },
+        { number: 2, title: 'Zweiter', content: 'B', examples: [] },
+      ],
+    })
+    updateDocument.mockResolvedValue(DOC)
+    renderEditor()
+    await screen.findByDisplayValue('Erster')
+    expect((screen.getByRole('button', { name: 'Abschnitt 1 nach oben' }) as HTMLButtonElement).disabled).toBe(true)
+    await userEvent.click(screen.getByRole('button', { name: 'Abschnitt 2 nach oben' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Speichern' }))
+    expect(updateDocument).toHaveBeenCalledWith('doc-1', expect.objectContaining({
+      sections: [
+        expect.objectContaining({ number: 1, title: 'Zweiter' }),
+        expect.objectContaining({ number: 2, title: 'Erster' }),
+      ],
+    }))
+  })
 })
 
 describe('draftsEqual', () => {
