@@ -25,7 +25,7 @@ const CmsTab: React.FC = () => {
   const [section, setSection] = useState<CmsSection>('landing')
 
   return (
-    <div className="flex flex-col gap-6 md:flex-row">
+    <div className="flex flex-col gap-8 md:flex-row">
       {/* Vertical tab rail */}
       <nav className="flex flex-row gap-1 md:w-48 md:shrink-0 md:flex-col" aria-label={t('cms.railLabel')}>
         {SECTION_KEYS.map((key) => {
@@ -36,10 +36,10 @@ const CmsTab: React.FC = () => {
               type="button"
               onClick={() => setSection(key)}
               aria-current={active ? 'page' : undefined}
-              className={`rounded-lg px-4 py-2 text-left text-sm font-semibold transition-colors ${
+              className={`rounded-md px-4 py-2.5 text-left text-sm font-semibold ${
                 active
-                  ? 'bg-[var(--primary)] text-white'
-                  : 'text-slate-500 hover:bg-[#eef3ff] hover:text-[var(--primary)]'
+                  ? 'bg-black text-white'
+                  : 'text-black/60 hover:bg-black/5 hover:text-black'
               }`}
             >
               {t(SECTION_LABEL_KEY[key])}

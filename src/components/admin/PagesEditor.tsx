@@ -31,16 +31,16 @@ const PagesEditor: React.FC = () => {
   const [slug, setSlug] = useState<string>(PAGE_SLUGS[0][0])
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap gap-1 border-b border-[#efe9df]">
+      <div className="flex flex-wrap gap-1 border-b border-black/15">
         {PAGE_SLUGS.map(([s, label]) => (
           <button
             key={s}
             type="button"
             onClick={() => setSlug(s)}
-            className={`-mb-px rounded-t px-3 py-1.5 text-sm transition-colors ${
+            className={`-mb-px rounded-t-md px-4 py-2 text-sm ${
               slug === s
-                ? 'border border-b-0 border-[#efe9df] bg-white font-semibold text-[var(--primary)]'
-                : 'text-slate-500 hover:text-slate-700'
+                ? 'border border-b-0 border-black/15 bg-white font-semibold text-black'
+                : 'text-black/50 hover:text-black'
             }`}
           >
             {label}
@@ -71,13 +71,13 @@ const PageEditorBody: React.FC<{ slug: string }> = ({ slug }) => {
   if (!isFetched || (doc && !draft)) {
     return (
       <div className="flex items-center justify-center py-12">
-        <div className="h-8 w-8 animate-spin rounded-full border-2 border-[var(--primary)] border-t-transparent" />
-        <span className="ml-3 text-slate-500">Lade Inhalte…</span>
+        <div className="h-8 w-8 animate-spin rounded-full border-2 border-black border-t-transparent" />
+        <span className="ml-3 text-black/60">Lade Inhalte…</span>
       </div>
     )
   }
   if (!doc || !draft) {
-    return <p className="py-8 text-sm text-slate-500">Dokument «{slug}» nicht gefunden — wurde die Migration 032 angewendet?</p>
+    return <p className="py-8 text-sm text-black/60">Dokument «{slug}» nicht gefunden — wurde die Migration 032 angewendet?</p>
   }
 
   const dirty = !draftsEqual(draft, toDraft(doc))
@@ -125,11 +125,11 @@ const PageEditorBody: React.FC<{ slug: string }> = ({ slug }) => {
       {draft.sections.map((section, i) => (
         <CmsSection key={i} title={`Abschnitt ${i + 1}`}>
           <CmsField label="Überschrift" value={section.title} onChange={(v) => setSection(i, { title: v })} />
-          <CmsField label="Text" value={section.content} onChange={(v) => setSection(i, { content: v })} multiline rows={5} />
+          <CmsField label="Text" value={section.content} onChange={(v) => setSection(i, { content: v })} multiline rows={8} />
           <button
             type="button"
             onClick={() => removeSection(i)}
-            className="text-sm font-semibold text-red-500 transition-opacity hover:opacity-70"
+            className="text-sm font-semibold text-black/60 underline underline-offset-4 hover:text-black"
           >
             Abschnitt entfernen
           </button>
@@ -139,7 +139,7 @@ const PageEditorBody: React.FC<{ slug: string }> = ({ slug }) => {
       <button
         type="button"
         onClick={addSection}
-        className="rounded-lg border border-dashed border-[var(--primary)] px-4 py-2 text-sm font-semibold text-[var(--primary)] transition-colors hover:bg-[#eef3ff]"
+        className="rounded-md border border-black px-5 py-2.5 text-sm font-semibold text-black hover:bg-black hover:text-white"
       >
         + Abschnitt hinzufügen
       </button>

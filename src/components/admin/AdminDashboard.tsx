@@ -130,14 +130,14 @@ const AdminDashboard: React.FC = () => {
       <div className="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="mb-6">
-          <h1 className="text-left text-3xl font-bold text-[var(--primary)]">
+          <h1 className="text-left text-3xl font-bold text-black">
             {permissions.isAdmin ? t('dashboard.titleAdmin') : t('dashboard.titleModerator')}
           </h1>
         </div>
 
         {/* Navigation Tabs — segmented control */}
         <div className="mb-[80px] text-left">
-          <nav className="inline-flex flex-wrap gap-1 rounded-2xl border border-[#ece7dd] bg-white p-1.5 shadow-[0_2px_10px_rgba(20,66,32,0.05)]">
+          <nav className="inline-flex flex-wrap gap-1 rounded-lg border border-black/15 bg-white p-1.5">
             {tabs.map((tab) => {
               const isActive = activeTab === tab.id
               return (
@@ -145,10 +145,10 @@ const AdminDashboard: React.FC = () => {
                   key={tab.id}
                   onClick={() => setActiveTab(tab.id)}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition-all duration-200 ease-out focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4785ff]/50 focus-visible:ring-offset-1 focus-visible:ring-offset-white active:scale-[0.98] ${
+                  className={`flex items-center gap-2 rounded-md px-4 py-2 text-sm font-semibold focus:outline-none focus-visible:ring-2 focus-visible:ring-black ${
                     isActive
-                      ? 'bg-[var(--primary)] text-white shadow-[0_4px_12px_rgba(71,133,255,0.35)]'
-                      : 'text-slate-600 hover:bg-[#eef3ff] hover:text-[var(--primary)]'
+                      ? 'bg-black text-white'
+                      : 'text-black/60 hover:bg-black/5 hover:text-black'
                   }`}
                 >
                   <svg className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24" aria-hidden="true">

@@ -1,8 +1,10 @@
 import React from 'react'
 
-const inputClass =
-  'w-full rounded-lg border border-[#efe9df] bg-[#ffffff] px-3 py-2 text-left text-sm text-[var(--type)] ' +
-  'focus:border-[var(--primary)] focus:outline-none focus:ring-1 focus:ring-[var(--primary)]'
+// Plain black-and-white fields: roomy, solid border, no glow on focus.
+export const cmsInputClass =
+  'w-full rounded-md border border-black/25 bg-white px-4 py-3 text-left text-base leading-relaxed text-black ' +
+  'placeholder:text-black/40 focus:border-black focus:outline-none'
+const inputClass = cmsInputClass
 
 interface CmsFieldProps {
   label: string
@@ -23,7 +25,7 @@ export const CmsField: React.FC<CmsFieldProps> = ({
   hint,
 }) => (
   <label className="block text-left">
-    <span className="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-500">
+    <span className="mb-2 block text-xs font-semibold uppercase tracking-wide text-black/60">
       {label}
     </span>
     {multiline ? (
@@ -31,20 +33,22 @@ export const CmsField: React.FC<CmsFieldProps> = ({
         value={value}
         rows={rows}
         onChange={(e) => onChange(e.target.value)}
-        className={`${inputClass} resize-y`}
+        // Grows with its content (field-sizing), never shorter than `rows`.
+        style={{ minHeight: `${Math.max(rows, 4) * 1.75 + 1.5}rem` }}
+        className={`${inputClass} resize-y [field-sizing:content]`}
       />
     ) : (
       <input type="text" value={value} onChange={(e) => onChange(e.target.value)} className={inputClass} />
     )}
-    {hint && <span className="mt-1 block text-xs text-slate-400">{hint}</span>}
+    {hint && <span className="mt-2 block text-xs text-black/50">{hint}</span>}
   </label>
 )
 
 /** Titled group of fields. */
 export const CmsSection: React.FC<{ title: string; children: React.ReactNode }> = ({ title, children }) => (
-  <section className="rounded-xl border border-[#efe9df] bg-[#f8f6f4] p-5 text-left">
-    <h3 className="mb-4 text-sm font-bold uppercase tracking-wide text-[var(--primary)]">{title}</h3>
-    <div className="space-y-4">{children}</div>
+  <section className="rounded-lg border border-black/15 bg-white p-6 text-left md:p-8">
+    <h3 className="mb-6 text-sm font-bold uppercase tracking-wide text-black">{title}</h3>
+    <div className="space-y-6">{children}</div>
   </section>
 )
 
@@ -68,12 +72,12 @@ export const CmsSaveBar: React.FC<CmsSaveBarProps> = ({
   onDiscard,
   onLoadDefaults,
 }) => (
-  <div className="sticky bottom-0 z-10 -mx-1 flex flex-wrap items-center gap-3 border-t border-[#efe9df] bg-[var(--bg-body)]/90 px-1 py-3 backdrop-blur">
+  <div className="sticky bottom-0 z-10 flex flex-wrap items-center gap-3 border-t border-black/15 bg-white py-4">
     <button
       type="button"
       onClick={onSave}
       disabled={!dirty || isSaving}
-      className="inline-flex items-center gap-1 rounded-lg bg-[var(--primary)] px-4 py-2 text-sm font-semibold text-white transition-colors hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+      className="inline-flex items-center gap-1 rounded-md bg-black px-5 py-2.5 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:bg-black/30"
     >
       {isSaving ? 'Speichern…' : 'Speichern'}
     </button>
@@ -81,7 +85,7 @@ export const CmsSaveBar: React.FC<CmsSaveBarProps> = ({
       type="button"
       onClick={onDiscard}
       disabled={!dirty || isSaving}
-      className="rounded-lg px-3 py-2 text-sm font-semibold text-slate-500 transition-colors hover:text-[var(--type)] disabled:opacity-40"
+      className="rounded-md px-3 py-2.5 text-sm font-semibold text-black/60 hover:text-black disabled:text-black/30"
     >
       Änderungen verwerfen
     </button>
@@ -89,7 +93,7 @@ export const CmsSaveBar: React.FC<CmsSaveBarProps> = ({
       type="button"
       onClick={onLoadDefaults}
       disabled={isSaving}
-      className="rounded-lg px-3 py-2 text-sm font-semibold text-slate-500 transition-colors hover:text-[var(--type)] disabled:opacity-40"
+      className="rounded-md px-3 py-2.5 text-sm font-semibold text-black/60 hover:text-black disabled:text-black/30"
     >
       Standardtext laden
     </button>
@@ -97,9 +101,9 @@ export const CmsSaveBar: React.FC<CmsSaveBarProps> = ({
       {error ? (
         <span className="text-red-600">{error}</span>
       ) : isSaving ? null : saved && !dirty ? (
-        <span className="text-[var(--primary)]">Gespeichert ✓</span>
+        <span className="text-black">Gespeichert ✓</span>
       ) : dirty ? (
-        <span className="text-slate-400">Ungespeicherte Änderungen</span>
+        <span className="text-black/50">Ungespeicherte Änderungen</span>
       ) : null}
     </div>
   </div>
@@ -111,16 +115,16 @@ const CMS_EDIT_LANGS: ReadonlyArray<readonly [string, string]> = [
 
 /** Language tabs for the per-language CMS editors. */
 export const CmsLanguageTabs: React.FC<{ value: string; onChange: (lng: string) => void }> = ({ value, onChange }) => (
-  <div className="flex flex-wrap gap-1 border-b border-[#efe9df]">
+  <div className="flex flex-wrap gap-1 border-b border-black/15">
     {CMS_EDIT_LANGS.map(([code, label]) => (
       <button
         key={code}
         type="button"
         onClick={() => onChange(code)}
-        className={`-mb-px rounded-t px-3 py-1.5 text-sm transition-colors ${
+        className={`-mb-px rounded-t-md px-4 py-2 text-sm ${
           value === code
-            ? 'border border-b-0 border-[#efe9df] bg-white font-semibold text-[var(--primary)]'
-            : 'text-slate-500 hover:text-slate-700'
+            ? 'border border-b-0 border-black/15 bg-white font-semibold text-black'
+            : 'text-black/50 hover:text-black'
         }`}
       >
         {label}

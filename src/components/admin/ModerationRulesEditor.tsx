@@ -5,8 +5,7 @@ import { CmsSection, CmsSaveBar } from './CmsField'
 const service = new SiteContentService()
 
 const inputClass =
-  'w-full rounded-lg border border-[#efe9df] bg-[#ffffff] px-3 py-2 text-left text-sm text-[var(--type)] ' +
-  'focus:border-[var(--primary)] focus:outline-none focus:ring-1 focus:ring-[var(--primary)]'
+  'w-full rounded-md border border-black/25 bg-white px-4 py-3 text-left text-sm text-black focus:border-black focus:outline-none'
 
 /**
  * Default rules shown by "Standardtext laden". Keep in sync with
@@ -59,8 +58,8 @@ const ModerationRulesEditor: React.FC = () => {
   if (initial === null) {
     return (
       <div className="flex items-center justify-center py-12">
-        <div className="h-8 w-8 animate-spin rounded-full border-2 border-[var(--primary)] border-t-transparent" />
-        <span className="ml-3 text-slate-500">Lade Inhalte…</span>
+        <div className="h-8 w-8 animate-spin rounded-full border-2 border-black border-t-transparent" />
+        <span className="ml-3 text-black/60">Lade Inhalte…</span>
       </div>
     )
   }
@@ -84,7 +83,7 @@ const ModerationRulesEditor: React.FC = () => {
   return (
     <div className="space-y-5 pb-2">
       <CmsSection title="KI-Moderationsregeln">
-        <p className="text-xs text-slate-500">
+        <p className="text-xs text-black/60">
           Diese Regeln steuern die automatische Moderation neuer Beiträge und Kommentare.
           Eine Regel pro Punkt: <code>- kennung (severity: block|flag|warn): Beschreibung</code> —{' '}
           <strong>block</strong> lehnt ab, <strong>flag</strong> hält zur manuellen Prüfung zurück,{' '}
@@ -94,7 +93,7 @@ const ModerationRulesEditor: React.FC = () => {
         </p>
         <textarea
           value={draft}
-          rows={18}
+          rows={24}
           onChange={(e) => setDraft(e.target.value)}
           className={`${inputClass} resize-y font-mono text-xs leading-relaxed`}
         />

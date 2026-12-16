@@ -10,7 +10,7 @@ const LandingPageEditor: React.FC = () => {
     <div className="space-y-4">
       <CmsLanguageTabs value={lng} onChange={setLng} />
       {lng !== 'de' && (
-        <p className="text-xs text-slate-500">
+        <p className="text-xs text-black/60">
           Nicht übersetzte Felder zeigen auf der Seite automatisch den deutschen Text.
         </p>
       )}
@@ -56,8 +56,8 @@ const LandingPageEditorBody: React.FC<{ lng: string }> = ({ lng }) => {
   if (!editor.isFetched) {
     return (
       <div className="flex items-center justify-center py-12">
-        <div className="h-8 w-8 animate-spin rounded-full border-2 border-[var(--primary)] border-t-transparent" />
-        <span className="ml-3 text-slate-500">Lade Inhalte…</span>
+        <div className="h-8 w-8 animate-spin rounded-full border-2 border-black border-t-transparent" />
+        <span className="ml-3 text-black/60">Lade Inhalte…</span>
       </div>
     )
   }
