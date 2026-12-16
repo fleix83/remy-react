@@ -27,21 +27,31 @@ const StaticDocumentPage: React.FC<StaticDocumentPageProps> = ({ slug, page }) =
     staleTime: 60 * 60 * 1000,
   })
   const notFound = isFetched && !doc
-  // "Über Remy": the landing's dark blue with white type.
-  const dark = slug === 'about'
+  // "Über Remy": white page, black type, black REMY wordmark on top.
+  const about = slug === 'about'
 
   return (
-    <div className={`flex min-h-screen flex-col ${dark ? 'bg-[#5068c8] text-white' : 'bg-[var(--bg-body)]'}`}>
+    <div className={`flex min-h-screen flex-col ${about ? 'bg-white text-black' : 'bg-[var(--bg-body)]'}`}>
       <SeoHead page={page} titleOverride={notFound ? 'Seite nicht gefunden' : doc?.title} noindex={notFound} />
       <header className="mx-auto w-full max-w-3xl px-6 pt-8 text-left">
-        <Link to="/" className={`text-sm font-semibold ${dark ? 'text-white' : 'text-[var(--primary)]'} transition-opacity hover:opacity-70`}>
+        {about && (
+          <Link to="/" aria-label="Remy" className="mb-5 block w-fit">
+            <img
+              src="/images/remy-wordmark.png"
+              alt="REMY"
+              className="block h-auto w-[96px]"
+              style={{ filter: 'brightness(0)' }}
+            />
+          </Link>
+        )}
+        <Link to="/" className={`text-sm font-semibold ${about ? 'text-black' : 'text-[var(--primary)]'} transition-opacity hover:opacity-70`}>
           ← Remy
         </Link>
       </header>
       <main className="mx-auto w-full max-w-3xl flex-1 px-6 py-10 text-left">
         {!isFetched ? (
           <div className="flex items-center justify-center py-24">
-            <div className={`h-8 w-8 animate-spin rounded-full border-2 ${dark ? 'border-white' : 'border-[var(--primary)]'} border-t-transparent`} />
+            <div className={`h-8 w-8 animate-spin rounded-full border-2 ${about ? 'border-black' : 'border-[var(--primary)]'} border-t-transparent`} />
           </div>
         ) : !doc ? (
           <>
@@ -52,12 +62,12 @@ const StaticDocumentPage: React.FC<StaticDocumentPageProps> = ({ slug, page }) =
           </>
         ) : (
           <article>
-            <h1 className={`mb-6 text-3xl font-bold ${dark ? 'text-white' : 'text-[var(--type)]'}`}>{doc.title}</h1>
-            {doc.lead_text && <p className={`mb-8 text-lg leading-relaxed ${dark ? 'text-white' : 'text-slate-600'}`}>{doc.lead_text}</p>}
+            <h1 className={`mb-6 text-3xl font-bold ${about ? 'text-black' : 'text-[var(--type)]'}`}>{doc.title}</h1>
+            {doc.lead_text && <p className={`mb-8 text-lg leading-relaxed ${about ? 'text-black' : 'text-slate-600'}`}>{doc.lead_text}</p>}
             {doc.sections.map((section) => (
               <section key={section.number} className="mb-8">
-                <h2 className={`mb-3 text-xl font-bold ${dark ? 'text-white' : 'text-[var(--type)]'}`}>{section.title}</h2>
-                <p className={`whitespace-pre-line leading-relaxed ${dark ? 'text-white' : 'text-slate-700'}`}>{section.content}</p>
+                <h2 className={`mb-3 text-xl font-bold ${about ? 'text-black' : 'text-[var(--type)]'}`}>{section.title}</h2>
+                <p className={`whitespace-pre-line leading-relaxed ${about ? 'text-black' : 'text-slate-700'}`}>{section.content}</p>
               </section>
             ))}
           </article>
