@@ -732,7 +732,7 @@
 /* ══ Dark scheme (branch `dark`) ═════════════════════════════════════════
    design/landing_dark.png — a 402px artboard at 1x. Overrides the sunflower
    rules above: dark blue #5068c8 hero + sections, #6885d3 intro band,
-   yellow professionals' band, #5482ff Swiss band, #465cb4 footer. ══ */
+   yellow professionals' band, #5482ff Swiss band, #3e4663 footer. ══ */
 .landing-page {
   --sf-dark: #5068c8;
   --sf-mid: #6885d3;
@@ -969,7 +969,7 @@
 /* Footer: deeper blue, white type, plain links; credit right-aligned */
 .landing-footer.landing-footer--sunflower {
   position: relative;
-  background: #465cb4 !important;
+  background: #3e4663 !important;
   padding: 94px 24px 136px var(--sf-gutter);
 }
 /* Wavy bottom edge: the footer blue dips into the white credit strip. */
@@ -980,7 +980,7 @@
   right: 0;
   top: 100%;
   height: 16px;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 402 16' preserveAspectRatio='none'%3E%3Cpath fill='%23465cb4' d='M0 0 H402 V0 C 320 3, 220 14, 130 14 C 70 14, 30 6, 0 2 Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 402 16' preserveAspectRatio='none'%3E%3Cpath fill='%233e4663' d='M0 0 H402 V0 C 320 3, 220 14, 130 14 C 70 14, 30 6, 0 2 Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
   pointer-events: none;
 }
 .landing-footer--sunflower .landing-footer-logo {
