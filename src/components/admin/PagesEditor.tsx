@@ -12,6 +12,7 @@ const PAGE_SLUGS: ReadonlyArray<readonly [string, string]> = [
   ['impressum', 'Impressum'],
   ['datenschutz', 'Datenschutz'],
   ['about', 'Über Remy'],
+  ['therapists', 'Therapeut:innen'],
 ]
 
 interface PageDraft {

@@ -14,7 +14,9 @@
     "noPosts": "Noch keine Beiträge über diesen Therapeuten vorhanden.",
     "verifiedProfile": "Verifiziertes Profil",
     "specialty": "Schwerpunkte:",
-    "services": "Angebot:"
+    "services": "Angebot:",
+    "allDesignations": "Alle Fachpersonen",
+    "allCantons": "Alle Kantone"
   },
   "selector": {
     "searchPlaceholder": "Therapeut:innen/Institution suchen",

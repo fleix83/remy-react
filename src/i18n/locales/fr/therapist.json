@@ -14,7 +14,9 @@
     "noPosts": "Aucun post sur ce thérapeute pour le moment.",
     "verifiedProfile": "Profil vérifié",
     "specialty": "Spécialisations :",
-    "services": "Offre :"
+    "services": "Offre :",
+    "allDesignations": "Tous les professionnels",
+    "allCantons": "Tous les cantons"
   },
   "selector": {
     "searchPlaceholder": "Rechercher un·e thérapeute / une institution",

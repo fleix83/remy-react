@@ -14,7 +14,9 @@
     "noPosts": "No posts about this therapist yet.",
     "verifiedProfile": "Verified profile",
     "specialty": "Focus areas:",
-    "services": "Services:"
+    "services": "Services:",
+    "allDesignations": "All professionals",
+    "allCantons": "All cantons"
   },
   "selector": {
     "searchPlaceholder": "Search therapist / institution",

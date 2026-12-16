@@ -12,13 +12,26 @@ interface TherapistSelectorProps {
   onTherapistSelect: (therapist: Therapist | null) => void
   canton?: string
   disabled?: boolean
+  /** Strict filters (directory page): only entries in these cantons /
+   *  with these designations. Empty or omitted = no restriction. */
+  cantonFilter?: string[]
+  designationFilter?: number[]
+  /** Rendered between the search field and the results list (filter rows),
+   *  so the open list never covers them. */
+  children?: React.ReactNode
+  /** Extra classes for the search field (e.g. a roomier field on the directory page) */
+  inputClassName?: string
 }
 
 const TherapistSelector: React.FC<TherapistSelectorProps> = ({
   selectedTherapist,
   onTherapistSelect,
   canton = '',
-  disabled = false
+  disabled = false,
+  cantonFilter,
+  designationFilter,
+  children,
+  inputClassName = ''
 }) => {
   const { t } = useTranslation('therapist')
   const [searchTerm, setSearchTerm] = useState('')
@@ -32,6 +45,9 @@ const TherapistSelector: React.FC<TherapistSelectorProps> = ({
   const therapistsService = new TherapistsService()
   const searchInputRef = useRef<HTMLInputElement>(null)
   const dropdownRef = useRef<HTMLDivElement>(null)
+  const blurTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const cantonKey = (cantonFilter ?? []).join(',')
+  const designationKey = (designationFilter ?? []).join(',')
   const { userProfile } = useAuthStore()
 
   const isModeratorOrAdmin = userProfile?.role === 'moderator' || userProfile?.role === 'admin'
@@ -48,6 +64,14 @@ const TherapistSelector: React.FC<TherapistSelectorProps> = ({
     // Filter by canton if provided
     if (canton) {
       filtered = filtered.filter(t => t.canton === canton || !t.canton)
+    }
+
+    // Strict canton / designation filters
+    if (cantonFilter && cantonFilter.length > 0) {
+      filtered = filtered.filter(t => !!t.canton && cantonFilter.includes(t.canton))
+    }
+    if (designationFilter && designationFilter.length > 0) {
+      filtered = filtered.filter(t => t.designation_id != null && designationFilter.includes(t.designation_id))
     }
 
     // Filter by search term
@@ -73,7 +97,16 @@ const TherapistSelector: React.FC<TherapistSelectorProps> = ({
 
     setFilteredTherapists(filtered)
     setSelectedIndex(-1)
-  }, [therapists, searchTerm, canton])
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- keyed by cantonKey/designationKey
+  }, [therapists, searchTerm, canton, cantonKey, designationKey])
+
+  // Changing a filter shows the matching entries right away
+  useEffect(() => {
+    if ((cantonKey || designationKey) && !disabled) {
+      searchInputRef.current?.focus()
+      setIsDropdownOpen(true)
+    }
+  }, [cantonKey, designationKey, disabled])
 
   // Update search term when therapist is selected
   useEffect(() => {
@@ -110,12 +143,13 @@ const TherapistSelector: React.FC<TherapistSelectorProps> = ({
   }
 
   const handleInputFocus = () => {
+    if (blurTimer.current) clearTimeout(blurTimer.current)
     setIsDropdownOpen(true)
   }
 
   const handleInputBlur = () => {
     // Delay closing to allow for option selection
-    setTimeout(() => {
+    blurTimer.current = setTimeout(() => {
       setIsDropdownOpen(false)
     }, 200)
   }
@@ -200,7 +234,7 @@ const TherapistSelector: React.FC<TherapistSelectorProps> = ({
           onKeyDown={handleKeyDown}
           placeholder={t('selector.searchPlaceholder')}
           disabled={disabled}
-          className="w-full px-3 py-2 pr-10 border border-gray-300 rounded-lg bg-white focus:outline-none focus:border-[#37a653] disabled:bg-gray-100 disabled:text-gray-500"
+          className={`w-full px-3 py-2 pr-10 border border-gray-300 rounded-lg bg-white focus:outline-none focus:border-[var(--primary)] disabled:bg-gray-100 disabled:text-gray-500 ${inputClassName}`}
         />
         
         {/* Clear button */}
@@ -223,6 +257,8 @@ const TherapistSelector: React.FC<TherapistSelectorProps> = ({
           </div>
         )}
       </div>
+
+      {children}
 
       {/* Dropdown */}
       {isDropdownOpen && !disabled && (
@@ -277,7 +313,7 @@ const TherapistSelector: React.FC<TherapistSelectorProps> = ({
                 } ${selectedTherapist?.id === therapist.id ? 'bg-primary-100' : ''}`}
               >
                 <div className="flex items-center gap-2">
-                  <div className="font-semibold text-[#37a653]">
+                  <div className="font-semibold text-[var(--primary)]">
                     {personName || therapist.institution}
                   </div>
                   {isModeratorOrAdmin && therapist.needs_review && !therapist.user_id && (

@@ -1640,10 +1640,11 @@
     color: #4785ff;
   }
 
-  /* Forum navbar: transparent bg, more top margin */
+  /* Forum navbar: transparent bg; top margin puts the search field flush
+     with the top of the fixed sidebar (Datum button at top: 250px). */
   .forum-navbar {
     background-color: transparent !important;
-    margin-top: 90px;
+    margin-top: 33px;
     position: relative;
   }
 

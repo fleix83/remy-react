@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react'
+import { useQuery } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import TherapistSelector from './TherapistSelector'
@@ -14,6 +15,10 @@ import UserAvatar from '../user/UserAvatar'
 import UserName, { TherapistBadge } from '../user/UserName'
 import MobileSlideMenu from '../layout/MobileSlideMenu'
 import LandingFooter from '../layout/LandingFooter'
+import { SWISS_CANTONS } from '../../constants/switzerland.constants'
+import { DesignationsService } from '../../services/designations.service'
+import { DocumentsService } from '../../services/documents.service'
+import type { Designation } from '../../types/database.types'
 
 const TherapistDirectoryPage: React.FC = () => {
   const { t } = useTranslation('therapist')
@@ -24,11 +29,31 @@ const TherapistDirectoryPage: React.FC = () => {
   const [isLoadingPosts, setIsLoadingPosts] = useState(false)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const [showEditModal, setShowEditModal] = useState(false)
+  const [cantonFilter, setCantonFilter] = useState<string[]>([])
+  const [designationFilter, setDesignationFilter] = useState<number[]>([])
+  const [designations, setDesignations] = useState<Designation[]>([])
+
+  useEffect(() => {
+    new DesignationsService().getActiveDesignations().then(setDesignations).catch(console.error)
+  }, [])
+
+  // Page title, lead and optional sections are CMS-editable (Admin → CMS →
+  // Seiten → Therapeut:innen). The documents table is German-only, so other
+  // languages keep the translated i18n strings.
+  const { data: pageDoc } = useQuery({
+    queryKey: ['document', 'therapists'],
+    queryFn: () => new DocumentsService().getDocumentBySlug('therapists'),
+    staleTime: 5 * 60 * 1000,
+  })
+
+  const toggle = <T,>(list: T[], value: T) =>
+    list.includes(value) ? list.filter(v => v !== value) : [...list, value]
 
   const postsService = new PostsService()
   const therapistsService = new TherapistsService()
   const { user, userProfile, logout } = useAuthStore()
   const lang = useActiveLanguage()
+  const cmsDoc = lang === 'de' ? pageDoc : null
 
   const isModeratorOrAdmin = userProfile?.role === 'moderator' || userProfile?.role === 'admin'
   // Verified therapists may edit the directory entry linked to their account.
@@ -144,26 +169,109 @@ const TherapistDirectoryPage: React.FC = () => {
         </div>
       </div>
 
-      <div className="max-w-6xl mx-auto px-4 md:px-0 relative z-20" style={{ paddingTop: '30px', paddingBottom: '48px', marginTop: '-150px' }}>
+      <div className="max-w-6xl mx-auto px-4 md:px-0 relative z-20" style={{ paddingTop: '30px', paddingBottom: '320px', marginTop: '-150px' }}>
         {/* Title */}
-        <h1 className="text-2xl font-bold mb-4 text-left" style={{ color: 'var(--primary)' }}>
-          {t('directory.title')}
+        <h1 className="text-2xl md:text-3xl font-bold mb-6 text-left" style={{ color: 'var(--primary)' }}>
+          {cmsDoc?.title || t('directory.title')}
         </h1>
 
         {/* Lead text */}
-        <p className="text-gray-700 leading-relaxed mb-8 text-base text-left">
-          {t('directory.lead')}
+        <p className="text-gray-700 leading-relaxed mb-12 text-base md:text-lg text-left whitespace-pre-line max-w-3xl">
+          {cmsDoc?.lead_text || t('directory.lead')}
         </p>
 
+        {/* Optional CMS sections */}
+        {cmsDoc && cmsDoc.sections.length > 0 && (
+          <div className="mb-12 space-y-8 text-left max-w-3xl">
+            {cmsDoc.sections.map((section, i) => (
+              <div key={i}>
+                {section.title && <h2 className="text-lg font-semibold text-gray-900 mb-1">{section.title}</h2>}
+                {section.content && <p className="text-gray-700 leading-relaxed whitespace-pre-line">{section.content}</p>}
+              </div>
+            ))}
+          </div>
+        )}
+
         {/* White container for search and results */}
-        <div className="bg-white rounded-lg shadow-sm p-6">
+        <div className="bg-white rounded-lg shadow-sm p-6 md:p-12">
           <TherapistSelector
             selectedTherapist={selectedTherapist}
             onTherapistSelect={handleTherapistSelect}
-          />
+            cantonFilter={cantonFilter}
+            designationFilter={designationFilter}
+            inputClassName="!px-5 !py-4 text-base md:text-lg"
+          >
+            {/* Canton filter — same flag chips as the forum */}
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-2.5 mt-10 text-left">
+              <button
+                type="button"
+                onClick={() => setCantonFilter([])}
+                className={`inline-flex items-center px-2.5 py-1 rounded-md text-sm font-medium transition-colors ${
+                  cantonFilter.length === 0 ? 'bg-[var(--primary)] text-white' : 'text-gray-600 hover:bg-[#e6efff]'
+                }`}
+              >
+                {t('directory.allCantons')}
+              </button>
+              {SWISS_CANTONS.filter(c => c.code !== '').map(c => {
+                const active = cantonFilter.includes(c.code)
+                return (
+                  <button
+                    key={c.code}
+                    type="button"
+                    onClick={() => setCantonFilter(prev => toggle(prev, c.code))}
+                    aria-pressed={active}
+                    title={t(`common:cantons.${c.code}`)}
+                    className={`inline-flex items-center gap-1 px-1.5 py-1 rounded-md text-sm transition-colors ${
+                      active ? 'bg-[var(--primary)] text-white' : 'text-gray-600 hover:bg-[#e6efff]'
+                    }`}
+                  >
+                    <img
+                      src={`/kantone/${c.code.toLowerCase()}.png`}
+                      alt=""
+                      className="w-4 h-4 object-contain"
+                      loading="lazy"
+                      decoding="async"
+                      width={16}
+                      height={16}
+                    />
+                    {c.code}
+                  </button>
+                )
+              })}
+            </div>
+
+            {/* Designation filter — horizontal pills */}
+            <div className="flex flex-wrap items-center gap-3 mt-8 text-left">
+              <button
+                type="button"
+                onClick={() => setDesignationFilter([])}
+                className={`inline-flex items-center px-3 py-1.5 rounded-lg text-sm font-medium whitespace-nowrap transition-colors ${
+                  designationFilter.length === 0 ? 'bg-[var(--primary)] text-white' : 'bg-[#e6efff] text-gray-700 hover:bg-[#d6e4ff]'
+                }`}
+              >
+                {t('directory.allDesignations')}
+              </button>
+              {designations.map(d => {
+                const active = designationFilter.includes(d.id)
+                return (
+                  <button
+                    key={d.id}
+                    type="button"
+                    onClick={() => setDesignationFilter(prev => toggle(prev, d.id))}
+                    aria-pressed={active}
+                    className={`inline-flex items-center px-3 py-1.5 rounded-lg text-sm font-medium whitespace-nowrap transition-colors ${
+                      active ? 'bg-[var(--primary)] text-white' : 'bg-[#e6efff] text-gray-700 hover:bg-[#d6e4ff]'
+                    }`}
+                  >
+                    {getDesignationLabel(d, lang)}
+                  </button>
+                )
+              })}
+            </div>
+          </TherapistSelector>
 
           {selectedTherapist && (
-            <div className="mt-8 pt-[30px] relative">
+            <div className="mt-12 pt-10 border-t border-gray-100 relative">
               {/* Edit button - top right corner (moderator/admin or linked owner) */}
               {canEdit && (
                 <button
@@ -227,7 +335,7 @@ const TherapistDirectoryPage: React.FC = () => {
                 )}
               </div>
 
-              <div className="space-y-2 text-left mb-6">
+              <div className="space-y-3 text-left mb-10">
                 {/* Curated designation (UI language) + verbatim professional title */}
                 {selectedTherapist.designations && (
                   <p className="text-gray-700 font-medium">
@@ -280,14 +388,14 @@ const TherapistDirectoryPage: React.FC = () => {
               </div>
 
               {/* Posts Container */}
-              <div className="mt-8 pt-6 border-t border-gray-200">
-                <h4 className="text-lg font-bold text-gray-900 mb-4 text-left">
+              <div className="mt-12 pt-10 border-t border-gray-200">
+                <h4 className="text-lg font-bold text-gray-900 mb-6 text-left">
                   {t('directory.postsAbout', { name: displayName })}
                 </h4>
 
                 {isLoadingPosts ? (
                   <div className="flex justify-center py-8">
-                    <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#37a653]"></div>
+                    <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[var(--primary)]"></div>
                   </div>
                 ) : therapistPosts.length > 0 ? (
                   <div className="space-y-4">
