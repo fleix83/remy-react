@@ -169,7 +169,7 @@ const TherapistDirectoryPage: React.FC = () => {
         </div>
       </div>
 
-      <div className="max-w-6xl mx-auto px-4 md:px-0 relative z-20" style={{ paddingTop: '30px', paddingBottom: '320px', marginTop: '-150px' }}>
+      <div className="max-w-6xl mx-auto px-4 md:px-0 relative z-20" style={{ paddingTop: '30px', paddingBottom: '120px', marginTop: '-150px' }}>
         {/* Title */}
         <h1 className="text-2xl md:text-3xl font-bold mb-6 text-left" style={{ color: 'var(--primary)' }}>
           {cmsDoc?.title || t('directory.title')}
@@ -200,6 +200,7 @@ const TherapistDirectoryPage: React.FC = () => {
             cantonFilter={cantonFilter}
             designationFilter={designationFilter}
             inputClassName="!px-5 !py-4 text-base md:text-lg"
+            inline
           >
             {/* Canton filter — same flag chips as the forum */}
             <div className="flex flex-wrap items-center gap-x-2 gap-y-2.5 mt-10 text-left">

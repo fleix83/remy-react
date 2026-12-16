@@ -26,7 +26,9 @@
     "totalAvailable_other": "({{count}} terapeuti disponibili in totale)",
     "noneYet": "Ancora nessun terapeuta. Crea il primo terapeuta.",
     "noneForCanton": "Nessun terapeuta trovato per questo cantone",
-    "underReview": "In fase di verifica"
+    "underReview": "In fase di verifica",
+    "postCount_one": "{{count}} testimonianza",
+    "postCount_other": "{{count}} testimonianze"
   },
   "modal": {
     "editTitle": "Modifica voce",

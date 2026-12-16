@@ -26,7 +26,9 @@
     "totalAvailable_other": "({{count}} thérapeutes disponibles au total)",
     "noneYet": "Aucun thérapeute pour le moment. Crée le premier thérapeute.",
     "noneForCanton": "Aucun thérapeute trouvé pour ce canton",
-    "underReview": "En cours de vérification"
+    "underReview": "En cours de vérification",
+    "postCount_one": "{{count}} témoignage",
+    "postCount_other": "{{count}} témoignages"
   },
   "modal": {
     "editTitle": "Modifier l'entrée",

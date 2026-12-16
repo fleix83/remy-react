@@ -21,6 +21,9 @@ interface TherapistSelectorProps {
   children?: React.ReactNode
   /** Extra classes for the search field (e.g. a roomier field on the directory page) */
   inputClassName?: string
+  /** Directory page: results as a plain in-page list (no floating box, no
+   *  border) that stays visible while nothing is selected. */
+  inline?: boolean
 }
 
 const TherapistSelector: React.FC<TherapistSelectorProps> = ({
@@ -31,7 +34,8 @@ const TherapistSelector: React.FC<TherapistSelectorProps> = ({
   cantonFilter,
   designationFilter,
   children,
-  inputClassName = ''
+  inputClassName = '',
+  inline = false
 }) => {
   const { t } = useTranslation('therapist')
   const [searchTerm, setSearchTerm] = useState('')
@@ -41,6 +45,7 @@ const TherapistSelector: React.FC<TherapistSelectorProps> = ({
   const [showCreateModal, setShowCreateModal] = useState(false)
   const [isLoading, setIsLoading] = useState(false)
   const [selectedIndex, setSelectedIndex] = useState(-1)
+  const [postCounts, setPostCounts] = useState<Map<number, number> | null>(null)
 
   const therapistsService = new TherapistsService()
   const searchInputRef = useRef<HTMLInputElement>(null)
@@ -56,6 +61,13 @@ const TherapistSelector: React.FC<TherapistSelectorProps> = ({
   useEffect(() => {
     loadTherapists()
   }, [])
+
+  // Directory list: number of experience reports next to each name
+  useEffect(() => {
+    if (!inline) return
+    therapistsService.getPostCounts().then(setPostCounts).catch(console.error)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [inline])
 
   // Filter therapists based on search term and canton
   useEffect(() => {
@@ -261,15 +273,17 @@ const TherapistSelector: React.FC<TherapistSelectorProps> = ({
       {children}
 
       {/* Dropdown */}
-      {isDropdownOpen && !disabled && (
-        <div 
+      {(inline ? !selectedTherapist || isDropdownOpen : isDropdownOpen) && !disabled && (
+        <div
           ref={dropdownRef}
-          className="absolute z-10 w-full mt-1 bg-white border border-gray-300 rounded-md shadow-lg max-h-60 overflow-y-auto"
+          className={inline
+            ? 'w-full mt-8 bg-white max-h-[560px] overflow-y-auto'
+            : 'absolute z-10 w-full mt-1 bg-white border border-gray-300 rounded-md shadow-lg max-h-60 overflow-y-auto'}
         >
           {/* Create new therapist option */}
           <div
             onClick={handleCreateNewTherapist}
-            className="px-4 py-3 cursor-pointer hover:bg-primary-50 border-b border-gray-200 flex items-center space-x-2 text-primary-600 font-medium"
+            className={`${inline ? 'px-0' : 'px-4 border-b border-gray-200'} py-3 cursor-pointer hover:bg-primary-50 flex items-center space-x-2 text-primary-600 font-medium`}
           >
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
@@ -279,7 +293,7 @@ const TherapistSelector: React.FC<TherapistSelectorProps> = ({
 
           {/* Therapist options */}
           {filteredTherapists.length === 0 && searchTerm ? (
-            <div className="px-4 py-3 text-gray-500 text-sm text-left">
+            <div className={`${inline ? 'px-0' : 'px-4'} py-3 text-gray-500 text-sm text-left`}>
               {t('selector.noResults', { term: searchTerm })}
               {therapists.length > 0 && (
                 <div className="text-xs mt-1">
@@ -288,11 +302,11 @@ const TherapistSelector: React.FC<TherapistSelectorProps> = ({
               )}
             </div>
           ) : filteredTherapists.length === 0 && therapists.length === 0 ? (
-            <div className="px-4 py-3 text-gray-500 text-sm text-left">
+            <div className={`${inline ? 'px-0' : 'px-4'} py-3 text-gray-500 text-sm text-left`}>
               {t('selector.noneYet')}
             </div>
           ) : filteredTherapists.length === 0 ? (
-            <div className="px-4 py-3 text-gray-500 text-sm text-left">
+            <div className={`${inline ? 'px-0' : 'px-4'} py-3 text-gray-500 text-sm text-left`}>
               {t('selector.noneForCanton')}
               {therapists.length > 0 && (
                 <div className="text-xs mt-1">
@@ -308,7 +322,7 @@ const TherapistSelector: React.FC<TherapistSelectorProps> = ({
               <div
                 key={therapist.id}
                 onClick={() => handleTherapistSelect(therapist)}
-                className={`px-4 py-3 cursor-pointer hover:bg-gray-50 text-left ${
+                className={`${inline ? 'px-0 py-4 hover:bg-transparent hover:opacity-70' : 'px-4 py-3 hover:bg-gray-50'} cursor-pointer text-left ${
                   index === selectedIndex ? 'bg-primary-50' : ''
                 } ${selectedTherapist?.id === therapist.id ? 'bg-primary-100' : ''}`}
               >
@@ -316,6 +330,18 @@ const TherapistSelector: React.FC<TherapistSelectorProps> = ({
                   <div className="font-semibold text-[var(--primary)]">
                     {personName || therapist.institution}
                   </div>
+                  {inline && (postCounts?.get(therapist.id) ?? 0) > 0 && (
+                    <span
+                      className="order-last ml-auto inline-flex items-center gap-1.5 text-sm font-medium text-black flex-shrink-0"
+                      title={t('selector.postCount', { count: postCounts!.get(therapist.id) })}
+                    >
+                      <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={1.8} aria-hidden="true">
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" />
+                      </svg>
+                      <span className="sr-only">{t('selector.postCount', { count: postCounts!.get(therapist.id) })}</span>
+                      <span aria-hidden="true">{postCounts!.get(therapist.id)}</span>
+                    </span>
+                  )}
                   {isModeratorOrAdmin && therapist.needs_review && !therapist.user_id && (
                     <svg
                       className="w-4 h-4 flex-shrink-0"

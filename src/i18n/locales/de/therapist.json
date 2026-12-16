@@ -26,7 +26,9 @@
     "totalAvailable_other": "({{count}} Therapeuten insgesamt verfügbar)",
     "noneYet": "Noch keine Therapeuten vorhanden. Erstelle den ersten Therapeuten.",
     "noneForCanton": "Keine Therapeuten für diesen Kanton gefunden",
-    "underReview": "Wird geprüft"
+    "underReview": "Wird geprüft",
+    "postCount_one": "{{count}} Erfahrungsbericht",
+    "postCount_other": "{{count}} Erfahrungsberichte"
   },
   "modal": {
     "editTitle": "Eintrag bearbeiten",

@@ -26,7 +26,9 @@
     "totalAvailable_other": "({{count}} therapists available in total)",
     "noneYet": "No therapists yet. Create the first therapist.",
     "noneForCanton": "No therapists found for this canton",
-    "underReview": "Under review"
+    "underReview": "Under review",
+    "postCount_one": "{{count}} experience report",
+    "postCount_other": "{{count}} experience reports"
   },
   "modal": {
     "editTitle": "Edit entry",

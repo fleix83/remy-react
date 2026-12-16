@@ -38,6 +38,28 @@ export class TherapistsService {
   }
 
   // Search therapists by name, institution, or full_title
+  /**
+   * Number of published experience reports (posts) per therapist id.
+   * One lightweight query (therapist_id only), counted client-side.
+   */
+  async getPostCounts(): Promise<Map<number, number>> {
+    const { data, error } = await supabase
+      .from('posts')
+      .select('therapist_id')
+      .not('therapist_id', 'is', null)
+      .eq('moderation_status', 'approved')
+      .eq('is_published', true)
+      .eq('is_active', true)
+      .eq('is_draft', false)
+      .limit(10000)
+    if (error) throw error
+    const counts = new Map<number, number>()
+    for (const row of data ?? []) {
+      if (row.therapist_id != null) counts.set(row.therapist_id, (counts.get(row.therapist_id) ?? 0) + 1)
+    }
+    return counts
+  }
+
   async searchTherapists(searchTerm: string): Promise<TherapistWithDesignation[]> {
     if (!searchTerm.trim()) {
       return this.getTherapists()
