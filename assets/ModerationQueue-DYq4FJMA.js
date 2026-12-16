@@ -1,4 +1,4 @@
-import{j as e,r as b}from"./tiptap-JZuwL1eq.js";import{s as g,u as O,a as se,U as X,G as me,H as ie,L as J,i as re,t as k,T as ue,d as pe,m as ze,D as Ae,l as Ie,P as We,e as ce}from"./index-DebTKGTb.js";import{therapistClaimsService as te}from"./therapist-claims.service-B1zDhv7w.js";import"./react-query-JJeSt3gM.js";import"./supabase-Dqtg7jh3.js";import"./date-D8wmxg6p.js";class Fe{async getPendingContent(){const{data:r,error:a}=await g.from("posts").select(`
+import{j as e,r as b}from"./tiptap-JZuwL1eq.js";import{s as g,u as O,a as se,U as X,G as me,H as ie,L as J,i as re,t as k,T as ue,d as pe,m as ze,D as Ae,l as Ie,P as We,e as ce}from"./index-B4psp8W8.js";import{therapistClaimsService as te}from"./therapist-claims.service-DhFvaStk.js";import"./react-query-JJeSt3gM.js";import"./supabase-Dqtg7jh3.js";import"./date-D8wmxg6p.js";class Fe{async getPendingContent(){const{data:r,error:a}=await g.from("posts").select(`
         *,
         users!posts_user_id_fkey(id, username, role, avatar_url, therapist_verified_at),
         categories!inner(id, name_de, name_fr, name_it),
