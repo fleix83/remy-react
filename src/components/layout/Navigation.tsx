@@ -110,7 +110,7 @@ const Navigation: React.FC<NavigationProps> = ({
           <div className="flex items-center">
             <Link to="/" className="flex items-center space-x-4">
               <div 
-                className="text-[var(--primary)]"
+                className="nav-wordmark text-[var(--primary)]"
                 style={{ 
                   fontFamily: 'Gaegu, "Gaegu Accents", cursive',
                   fontWeight: 700,

@@ -19,7 +19,7 @@ interface TherapistRowProps {
 }
 
 const selectClass =
-  'w-full rounded-lg border border-[#e2ddd3] bg-white px-2 py-1.5 text-sm text-gray-900 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4785ff]/50'
+  'w-full rounded-lg border border-black/25 bg-white px-2 py-1.5 text-sm text-black focus:outline-none focus-visible:ring-2 focus-visible:ring-black'
 
 /**
  * One therapist with every field editable inline.
@@ -114,8 +114,8 @@ const TherapistRow: React.FC<TherapistRowProps> = ({ therapist, designations, ad
   }
 
   return (
-    <div className="border-b border-[#f1ece3] last:border-b-0">
-      <div className={`flex items-center gap-2 px-2 py-1 transition-colors hover:bg-[#faf8f4] ${!isActive ? 'bg-[#f7f5f1] opacity-60' : missingDesignation ? 'bg-[#fff9ec]' : ''}`}>
+    <div className="border-b border-black/10 last:border-b-0">
+      <div className={`flex items-center gap-2 px-2 py-1 hover:bg-black/[0.03] ${!isActive ? 'bg-black/[0.03] opacity-60' : missingDesignation ? 'bg-black/[0.03]' : ''}`}>
         {/* Anrede */}
         <div className="w-28 shrink-0">
           <select
@@ -157,7 +157,7 @@ const TherapistRow: React.FC<TherapistRowProps> = ({ therapist, designations, ad
           <select
             value={therapist.designation_id ?? ''}
             onChange={(e) => handleUpdate('designation_id', e.target.value ? parseInt(e.target.value) : null)}
-            className={`${selectClass} ${missingDesignation ? 'border-amber-400 bg-amber-50 font-semibold text-amber-800' : ''}`}
+            className={`${selectClass} ${missingDesignation ? 'border-black bg-black/[0.03] font-semibold text-black' : ''}`}
             title={missingDesignation ? t('therapistRow.missingDesignationTitle') : undefined}
           >
             <option value="">{t('therapistRow.noDesignation')}</option>
@@ -259,7 +259,7 @@ const TherapistRow: React.FC<TherapistRowProps> = ({ therapist, designations, ad
           {therapist.user_id && (
             <>
               <span
-                className="inline-flex items-center gap-1 rounded-full bg-[#eef3ff] px-2 py-1 text-xs font-semibold text-[#4785ff]"
+                className="inline-flex items-center gap-1 rounded-full bg-black/5 px-2 py-1 text-xs font-semibold text-black"
                 title={t('therapistLinks.linkedTitle', { id: therapist.user_id })}
               >
                 <svg viewBox="0 0 24 24" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth={2.5} aria-hidden="true">
@@ -270,8 +270,8 @@ const TherapistRow: React.FC<TherapistRowProps> = ({ therapist, designations, ad
               <button
                 onClick={handleUnlink}
                 disabled={isUnlinking}
-                className={`rounded-full px-2 py-1 text-xs font-semibold transition-colors disabled:opacity-50 ${
-                  confirmUnlink ? 'bg-red-100 text-red-700 hover:bg-red-200' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                className={`rounded-full px-2 py-1 text-xs font-semibold disabled:opacity-50 ${
+                  confirmUnlink ? 'bg-red-100 text-red-700 hover:bg-red-200' : 'bg-black/5 text-black/70 hover:bg-black/10'
                 }`}
                 title={t('therapistLinks.unlinkTitle')}
               >
@@ -280,19 +280,19 @@ const TherapistRow: React.FC<TherapistRowProps> = ({ therapist, designations, ad
             </>
           )}
           {!isActive && (
-            <span className="inline-flex rounded-full bg-gray-200 px-2 py-1 text-xs font-semibold text-gray-600">{t('therapistRow.statusInactive')}</span>
+            <span className="inline-flex rounded-full bg-black/10 px-2 py-1 text-xs font-semibold text-black/70">{t('therapistRow.statusInactive')}</span>
           )}
           {therapist.needs_review && !therapist.user_id ? (
             <button
               onClick={handleDismissReview}
               disabled={isDismissing || !adminId}
-              className="rounded-full bg-orange-100 px-2 py-1 text-xs font-semibold text-orange-800 transition-colors hover:bg-orange-200 disabled:opacity-50"
+              className="rounded-full bg-black/5 px-2 py-1 text-xs font-semibold text-black hover:bg-orange-200 disabled:opacity-50"
               title={t('therapistRow.reviewPendingTitle')}
             >
               {isDismissing ? '…' : t('therapistRow.reviewPending')}
             </button>
           ) : (
-            <span className="inline-flex rounded-full bg-green-100 px-2 py-1 text-xs font-semibold text-green-800">{t('therapistRow.reviewed')}</span>
+            <span className="inline-flex rounded-full bg-black/5 px-2 py-1 text-xs font-semibold text-black">{t('therapistRow.reviewed')}</span>
           )}
         </div>
 
@@ -301,10 +301,10 @@ const TherapistRow: React.FC<TherapistRowProps> = ({ therapist, designations, ad
           <button
             onClick={handleToggleActive}
             disabled={isToggling}
-            className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition-colors disabled:opacity-50 ${
+            className={`rounded-lg px-2.5 py-1 text-xs font-semibold disabled:opacity-50 ${
               isActive
-                ? 'bg-gray-100 text-gray-700 hover:bg-gray-200'
-                : 'bg-green-50 text-green-700 hover:bg-green-100'
+                ? 'bg-black/5 text-black hover:bg-black/10'
+                : 'bg-black/5 text-black hover:bg-black/10'
             }`}
             title={isActive ? t('therapistRow.deactivateTitle') : t('therapistRow.activateTitle')}
           >
@@ -313,7 +313,7 @@ const TherapistRow: React.FC<TherapistRowProps> = ({ therapist, designations, ad
           <button
             onClick={handleDelete}
             disabled={isDeleting}
-            className="rounded-lg bg-red-50 px-2.5 py-1 text-xs font-semibold text-red-700 transition-colors hover:bg-red-100 disabled:opacity-50"
+            className="rounded-lg bg-red-50 px-2.5 py-1 text-xs font-semibold text-red-700 hover:bg-red-100 disabled:opacity-50"
           >
             {isDeleting ? '…' : t('common:actions.delete')}
           </button>

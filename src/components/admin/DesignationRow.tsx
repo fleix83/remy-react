@@ -46,8 +46,8 @@ const DesignationRow: React.FC<DesignationRowProps> = ({ designation, onUpdate, 
   }
 
   return (
-    <div className="border-b border-[#f1ece3] last:border-b-0">
-      <div className="flex items-center gap-2 hover:bg-[#faf8f4] transition-colors px-2">
+    <div className="border-b border-black/10 last:border-b-0">
+      <div className="flex items-center gap-2 hover:bg-black/[0.03] px-2">
         <div className="w-32">
           <InlineEditCell
             value={designation.slug}
@@ -101,7 +101,7 @@ const DesignationRow: React.FC<DesignationRowProps> = ({ designation, onUpdate, 
             type="checkbox"
             checked={designation.is_active}
             onChange={(e) => handleUpdate('is_active', e.target.checked)}
-            className="h-5 w-5 cursor-pointer rounded border-gray-300 accent-[var(--primary)] focus:ring-[var(--primary)]"
+            className="h-5 w-5 cursor-pointer rounded border-black/25 accent-black focus:ring-black"
             title={designation.is_active ? t('designationRow.activeTitle') : t('designationRow.inactiveTitle')}
           />
         </div>
@@ -109,7 +109,7 @@ const DesignationRow: React.FC<DesignationRowProps> = ({ designation, onUpdate, 
           <button
             onClick={handleDelete}
             disabled={isDeleting}
-            className="px-2 py-1 text-sm text-red-600 hover:bg-red-50 rounded transition-colors disabled:opacity-50"
+            className="px-2 py-1 text-sm text-red-600 hover:bg-red-50 rounded disabled:opacity-50"
           >
             {isDeleting ? '...' : t('common:actions.delete')}
           </button>

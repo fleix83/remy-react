@@ -98,10 +98,10 @@ const AdminDashboard: React.FC = () => {
   // Redirect if no permissions
   if (!permissions.canModerate) {
     return (
-      <div className="min-h-screen bg-[var(--bg-body)] flex items-center justify-center px-4">
-        <div className="max-w-sm rounded-2xl border border-[#ece7dd] bg-white px-8 py-10 text-center shadow-[0_8px_30px_rgba(20,66,32,0.06)]">
-          <h1 className="text-2xl font-bold text-[var(--type)] mb-2">{t('dashboard.accessDeniedTitle')}</h1>
-          <p className="text-slate-500">{t('dashboard.accessDeniedBody')}</p>
+      <div className="min-h-screen bg-white flex items-center justify-center px-4">
+        <div className="max-w-sm rounded-lg border border-black/15 bg-white px-8 py-10 text-center">
+          <h1 className="text-2xl font-bold text-black mb-2">{t('dashboard.accessDeniedTitle')}</h1>
+          <p className="text-black/60">{t('dashboard.accessDeniedBody')}</p>
         </div>
       </div>
     )
@@ -109,8 +109,8 @@ const AdminDashboard: React.FC = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[var(--bg-body)] flex items-center justify-center">
-        <div className="h-12 w-12 animate-spin rounded-full border-2 border-[var(--primary)] border-t-transparent"></div>
+      <div className="min-h-screen bg-white flex items-center justify-center">
+        <div className="h-12 w-12 animate-spin rounded-full border-2 border-black border-t-transparent"></div>
       </div>
     )
   }
@@ -126,7 +126,7 @@ const AdminDashboard: React.FC = () => {
   ]
 
   return (
-    <div className="min-h-screen bg-[var(--bg-body)]">
+    <div className="min-h-screen bg-white">
       <div className="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="mb-6">
@@ -165,28 +165,20 @@ const AdminDashboard: React.FC = () => {
         {activeTab === 'overview' && stats && (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {([
-              { key: 'totalUsers', label: t('stats.totalUsers'), value: stats.totalUsers, color: '#C5D0FF', radius: '42% 58% 70% 30% / 45% 45% 55% 55%' },
-              { key: 'bannedUsers', label: t('stats.bannedUsers'), value: stats.bannedUsers, color: '#FFC8C8', radius: '63% 37% 54% 46% / 55% 48% 52% 45%' },
-              { key: 'totalPosts', label: t('stats.totalPosts'), value: stats.totalPosts, color: '#98FFC7', radius: '38% 62% 63% 37% / 41% 44% 56% 59%' },
-              { key: 'totalComments', label: t('stats.totalComments'), value: stats.totalComments, color: '#ffeb99', radius: '50% 50% 33% 67% / 55% 38% 62% 45%' },
-              { key: 'moderators', label: t('stats.moderators'), value: stats.moderators, color: '#edd3ff', radius: '67% 33% 47% 53% / 37% 62% 38% 63%' },
-              { key: 'admins', label: t('stats.admins'), value: stats.admins, color: '#bfead0', radius: '58% 42% 38% 62% / 63% 34% 66% 37%' },
+              { key: 'totalUsers', label: t('stats.totalUsers'), value: stats.totalUsers },
+              { key: 'bannedUsers', label: t('stats.bannedUsers'), value: stats.bannedUsers },
+              { key: 'totalPosts', label: t('stats.totalPosts'), value: stats.totalPosts },
+              { key: 'totalComments', label: t('stats.totalComments'), value: stats.totalComments },
+              { key: 'moderators', label: t('stats.moderators'), value: stats.moderators },
+              { key: 'admins', label: t('stats.admins'), value: stats.admins },
             ]).map((stat) => (
               <div
                 key={stat.key}
-                className="flex items-center justify-between rounded-2xl border border-[#ece7dd] bg-white p-5 shadow-[0_2px_10px_rgba(20,66,32,0.04)] transition-shadow duration-200 hover:shadow-[0_8px_24px_rgba(20,66,32,0.09)]"
+                className="rounded-lg border border-black/15 bg-white p-5"
               >
-                <div
-                  className="h-12 w-12 shrink-0"
-                  style={{
-                    backgroundColor: stat.color,
-                    borderRadius: stat.radius,
-                  }}
-                  aria-hidden="true"
-                />
-                <div className="text-right">
-                  <p className="text-sm font-medium text-slate-500">{stat.label}</p>
-                  <p className="mt-1.5 text-3xl font-bold tabular-nums text-[var(--type)]">{stat.value}</p>
+                <div className="text-left">
+                  <p className="text-sm font-medium text-black/60">{stat.label}</p>
+                  <p className="mt-1.5 text-3xl font-bold tabular-nums text-black">{stat.value}</p>
                 </div>
               </div>
             ))}
@@ -195,27 +187,27 @@ const AdminDashboard: React.FC = () => {
 
         {/* Users Tab */}
         {activeTab === 'users' && (
-          <div className="overflow-hidden rounded-2xl border border-[#ece7dd] bg-white shadow-[0_2px_10px_rgba(20,66,32,0.04)]">
-            <div className="flex items-center justify-between border-b border-[#efe9df] px-6 py-4">
-              <h2 className="text-base font-bold text-[var(--type)]">{t('users.title')}</h2>
-              <span className="rounded-full bg-[#eef3ff] px-2.5 py-0.5 text-xs font-semibold text-[var(--primary)]">{users.length}</span>
+          <div className="overflow-hidden rounded-lg border border-black/15 bg-white">
+            <div className="flex items-center justify-between border-b border-black/15 px-6 py-4">
+              <h2 className="text-base font-bold text-black">{t('users.title')}</h2>
+              <span className="rounded-full bg-black/5 px-2.5 py-0.5 text-xs font-semibold text-black">{users.length}</span>
             </div>
             <div className="overflow-x-auto">
               <table className="min-w-full">
                 <thead>
-                  <tr className="border-b border-[#efe9df] bg-[#faf8f4]">
-                    <th className="px-4 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">{t('users.colUser')}</th>
-                    <th className="px-4 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">{t('users.colRole')}</th>
-                    <th className="px-4 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">{t('users.colStatus')}</th>
-                    <th className="px-4 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">{t('users.colRegistered')}</th>
+                  <tr className="border-b border-black/15 bg-black/[0.03]">
+                    <th className="px-4 py-3 text-left text-xs font-semibold text-black/60 uppercase tracking-wider">{t('users.colUser')}</th>
+                    <th className="px-4 py-3 text-left text-xs font-semibold text-black/60 uppercase tracking-wider">{t('users.colRole')}</th>
+                    <th className="px-4 py-3 text-left text-xs font-semibold text-black/60 uppercase tracking-wider">{t('users.colStatus')}</th>
+                    <th className="px-4 py-3 text-left text-xs font-semibold text-black/60 uppercase tracking-wider">{t('users.colRegistered')}</th>
                     {permissions.isAdmin && (
-                      <th className="px-4 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">{t('users.colActions')}</th>
+                      <th className="px-4 py-3 text-left text-xs font-semibold text-black/60 uppercase tracking-wider">{t('users.colActions')}</th>
                     )}
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#f1ece3]">
+                <tbody className="divide-y divide-black/10">
                   {users.map((user) => (
-                    <tr key={user.id} className="bg-white transition-colors hover:bg-[#faf8f4]">
+                    <tr key={user.id} className="bg-white hover:bg-black/[0.03]">
                       <td className="px-4 py-4 whitespace-nowrap text-left">
                         <div className="flex items-center">
                           <div className="mr-3">
@@ -225,35 +217,35 @@ const AdminDashboard: React.FC = () => {
                             />
                           </div>
                           <div>
-                            <UserName as="div" user={user} className="text-sm font-medium text-gray-900" />
-                            <div className="text-sm text-gray-500">ID: {user.id.slice(0, 8)}...</div>
+                            <UserName as="div" user={user} className="text-sm font-medium text-black" />
+                            <div className="text-sm text-black/60">ID: {user.id.slice(0, 8)}...</div>
                           </div>
                         </div>
                       </td>
                       <td className="px-4 py-4 whitespace-nowrap">
                         <span className={`inline-flex px-2 py-1 text-xs font-semibold rounded-full ${
                           user.role === 'admin'
-                            ? 'bg-purple-100 text-purple-800'
+                            ? 'bg-black/5 text-black'
                             : user.role === 'moderator'
-                            ? 'bg-blue-100 text-blue-800'
-                            : 'bg-gray-100 text-gray-800'
+                            ? 'bg-black/5 text-black'
+                            : 'bg-black/5 text-black'
                         }`}>
                           {user.role === 'admin' ? t('users.roleAdmin') : user.role === 'moderator' ? t('users.roleModerator') : t('users.roleUser')}
                         </span>
                         {user.therapist_verified_at && (
-                          <span className="ml-1 inline-flex px-2 py-1 text-xs font-semibold rounded-full bg-[#e8efff] text-[#4785ff]">
+                          <span className="ml-1 inline-flex px-2 py-1 text-xs font-semibold rounded-full bg-black/5 text-black">
                             {t('users.roleTherapist')}
                           </span>
                         )}
                       </td>
                       <td className="px-4 py-4 whitespace-nowrap">
                         <span className={`inline-flex px-2 py-1 text-xs font-semibold rounded-full ${
-                          user.is_banned ? 'bg-red-100 text-red-800' : 'bg-green-100 text-green-800'
+                          user.is_banned ? 'bg-red-100 text-red-800' : 'bg-black/5 text-black'
                         }`}>
                           {user.is_banned ? t('users.statusBanned') : t('users.statusActive')}
                         </span>
                       </td>
-                      <td className="px-4 py-4 whitespace-nowrap text-sm text-gray-600">
+                      <td className="px-4 py-4 whitespace-nowrap text-sm text-black/70">
                         {user.created_at ? new Date(user.created_at).toLocaleDateString(intlLocale(lang)) : t('users.registeredUnknown')}
                       </td>
                       {permissions.isAdmin && (
@@ -262,14 +254,14 @@ const AdminDashboard: React.FC = () => {
                             {!user.is_banned ? (
                               <button
                                 onClick={() => handleBanUser(user.id, true)}
-                                className="rounded-lg bg-red-50 px-2.5 py-1 text-xs font-semibold text-red-700 transition-colors hover:bg-red-100"
+                                className="rounded-lg bg-red-50 px-2.5 py-1 text-xs font-semibold text-red-700 hover:bg-red-100"
                               >
                                 {t('users.ban')}
                               </button>
                             ) : (
                               <button
                                 onClick={() => handleBanUser(user.id, false)}
-                                className="rounded-lg bg-green-50 px-2.5 py-1 text-xs font-semibold text-green-700 transition-colors hover:bg-green-100"
+                                className="rounded-lg bg-black/5 px-2.5 py-1 text-xs font-semibold text-black hover:bg-black/10"
                               >
                                 {t('users.unban')}
                               </button>
@@ -277,7 +269,7 @@ const AdminDashboard: React.FC = () => {
                             <select
                               value={user.role || 'user'}
                               onChange={(e) => handleUserRoleChange(user.id, e.target.value as 'user' | 'moderator' | 'admin')}
-                              className="rounded-lg border border-[#e2ddd3] bg-white px-2 py-1 text-sm text-gray-900 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4785ff]/50"
+                              className="rounded-lg border border-black/25 bg-white px-2 py-1 text-sm text-black focus:outline-none focus-visible:ring-2 focus-visible:ring-black"
                             >
                               <option value="user">{t('users.roleUser')}</option>
                               <option value="moderator">{t('users.roleModerator')}</option>

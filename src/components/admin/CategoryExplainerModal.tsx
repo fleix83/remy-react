@@ -77,15 +77,15 @@ const CategoryExplainerModal: React.FC<CategoryExplainerModalProps> = ({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 md:bg-[#f8f5e6]/90 md:backdrop-blur-sm">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 md:bg-white">
       <div
-        className="relative w-full max-w-lg rounded-2xl bg-[#fff9e2] shadow-[0_8px_30px_rgba(20,66,32,0.08)]"
+        className="relative w-full max-w-lg rounded-lg bg-black/[0.03]"
         style={{ paddingTop: '35px', paddingLeft: '24px', paddingRight: '24px', paddingBottom: '24px' }}
       >
         <button
           onClick={onClose}
           disabled={saving}
-          className="absolute text-gray-500 transition-colors hover:text-gray-700 md:text-[var(--primary)] md:hover:text-[#3b71e6] disabled:opacity-50"
+          className="absolute text-black/60 hover:text-black md:text-black md:hover:text-black/70 disabled:opacity-50"
           style={{ top: '25px', right: '25px' }}
           aria-label={t('common:actions.cancel')}
         >
@@ -94,23 +94,23 @@ const CategoryExplainerModal: React.FC<CategoryExplainerModalProps> = ({
           </svg>
         </button>
 
-        <h3 className="mb-1 pr-10 text-left text-lg font-semibold text-[var(--post-title)]">
+        <h3 className="mb-1 pr-10 text-left text-lg font-semibold text-black">
           {t('explainerModal.title')}
         </h3>
-        <p className="mb-4 text-left text-sm text-gray-600">
+        <p className="mb-4 text-left text-sm text-black/70">
           {t('explainerModal.subtitle', { name: getCategoryName(category, i18n.language) })}
         </p>
 
         <div className="max-h-[55vh] space-y-3 overflow-y-auto">
           {LANG_FIELDS.map(({ field, labelKey }) => (
             <div key={field} className="text-left">
-              <label className="mb-1 block text-sm font-medium text-gray-700">{t(labelKey)}</label>
+              <label className="mb-1 block text-sm font-medium text-black">{t(labelKey)}</label>
               <textarea
                 value={values[field] ?? ''}
                 onChange={(e) => setValues(prev => ({ ...prev, [field]: e.target.value }))}
                 rows={3}
                 placeholder={t('explainerModal.placeholder')}
-                className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm focus:border-[var(--primary)] focus:outline-none"
+                className="w-full rounded-lg border border-black/25 bg-white px-3 py-2 text-sm focus:border-black focus:outline-none"
               />
             </div>
           ))}
@@ -120,14 +120,14 @@ const CategoryExplainerModal: React.FC<CategoryExplainerModalProps> = ({
           <button
             onClick={onClose}
             disabled={saving}
-            className="text-sm font-medium text-gray-500 transition-colors hover:text-gray-700 disabled:opacity-50"
+            className="text-sm font-medium text-black/60 hover:text-black disabled:opacity-50"
           >
             {t('common:actions.cancel')}
           </button>
           <button
             onClick={handleSave}
             disabled={saving}
-            className="rounded-full bg-[var(--primary)] px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-[#3b71e6] disabled:opacity-50"
+            className="rounded-full bg-black px-5 py-2 text-sm font-medium text-white hover:bg-black/80 disabled:opacity-50"
           >
             {saving ? t('explainerModal.saving') : t('common:actions.save')}
           </button>

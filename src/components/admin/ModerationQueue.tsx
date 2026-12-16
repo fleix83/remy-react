@@ -606,33 +606,32 @@ const ModerationQueue: React.FC = () => {
     }
   }
 
-  // Card tints per content type — #fff9e2 is the base (posts), comments and
-  // therapists shift the hue toward their badge color (salmon / green)
+  // Cards: plain white with a thin border; selected = 2px black border.
   const cardTint: Record<string, string> = {
-    post: 'bg-[#fff9e2] hover:bg-[#fff3cd]',
-    comment: 'bg-[#ffeee2] hover:bg-[#ffe4d3]',
-    therapist: 'bg-[#edf6e2] hover:bg-[#e3f0d2]'
+    post: 'bg-white border border-black/15 hover:border-black/40',
+    comment: 'bg-white border border-black/15 hover:border-black/40',
+    therapist: 'bg-white border border-black/15 hover:border-black/40'
   }
 
   const cardTintSelected: Record<string, string> = {
-    post: 'ring-2 ring-[var(--primary)] bg-[#ffefc2]',
-    comment: 'ring-2 ring-[var(--primary)] bg-[#ffddc7]',
-    therapist: 'ring-2 ring-[var(--primary)] bg-[#d9ecc4]'
+    post: 'bg-white border-2 border-black',
+    comment: 'bg-white border-2 border-black',
+    therapist: 'bg-white border-2 border-black'
   }
 
   const badgeTint: Record<string, string> = {
-    post: 'bg-[var(--primary)]',
-    comment: 'bg-[#fa8072]',
-    therapist: 'bg-[#37a653]'
+    post: 'bg-black',
+    comment: 'bg-black',
+    therapist: 'bg-black'
   }
 
   // Redirect if no permissions
   if (!permissions.canModerate) {
     return (
-      <div className="min-h-screen bg-[#f8f5e6] flex items-center justify-center px-4">
-        <div className="max-w-sm rounded-2xl border border-[#ece7dd] bg-white px-8 py-10 text-center shadow-[0_8px_30px_rgba(20,66,32,0.06)]">
-          <h1 className="text-2xl font-bold text-[var(--type)] mb-2">{t('accessDenied.title')}</h1>
-          <p className="text-slate-500">{t('accessDenied.body')}</p>
+      <div className="min-h-screen bg-white flex items-center justify-center px-4">
+        <div className="max-w-sm rounded-lg border border-black/15 bg-white px-8 py-10 text-center">
+          <h1 className="text-2xl font-bold text-black mb-2">{t('accessDenied.title')}</h1>
+          <p className="text-black/60">{t('accessDenied.body')}</p>
         </div>
       </div>
     )
@@ -640,8 +639,8 @@ const ModerationQueue: React.FC = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#f8f5e6] flex items-center justify-center">
-        <div className="h-12 w-12 animate-spin rounded-full border-2 border-[var(--primary)] border-t-transparent"></div>
+      <div className="min-h-screen bg-white flex items-center justify-center">
+        <div className="h-12 w-12 animate-spin rounded-full border-2 border-black border-t-transparent"></div>
       </div>
     )
   }
@@ -655,14 +654,14 @@ const ModerationQueue: React.FC = () => {
   })
 
   return (
-    <div className="min-h-screen bg-[#f8f5e6] overflow-x-hidden">
+    <div className="min-h-screen bg-white overflow-x-hidden">
       <div className="max-w-6xl lg:max-w-[78rem] mx-auto py-6 px-4">
         {/* Header */}
         <div className="mb-6 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div className="text-left">
-            <h1 className="text-2xl font-bold text-[var(--primary)] mb-2 text-left">{t('title')}</h1>
-            <p className="text-[var(--primary)] text-left flex items-center gap-2">
-              <span className="bg-white rounded-full w-8 h-8 flex items-center justify-center font-bold shadow-sm" style={{fontSize: '22px', color: '#fa8072'}}>
+            <h1 className="text-2xl font-bold text-black mb-2 text-left">{t('title')}</h1>
+            <p className="text-black text-left flex items-center gap-2">
+              <span className="bg-white border border-black rounded-full w-8 h-8 flex items-center justify-center font-bold" style={{fontSize: '22px', color: '#000'}}>
                 {contentFilter === 'anfragen'
                   ? claimsCount
                   : contentFilter === 'alle'
@@ -674,7 +673,7 @@ const ModerationQueue: React.FC = () => {
           </div>
 
           {/* Filter pills */}
-          <div className="flex flex-wrap items-center gap-1 rounded-2xl bg-white/80 p-1 shadow-sm self-start md:self-auto max-w-full">
+          <div className="flex flex-wrap items-center gap-1 rounded-lg bg-white p-1 self-start md:self-auto max-w-full">
             {([
               ['alle', 'filter.all'],
               ['beiträge', 'filter.posts'],
@@ -685,10 +684,10 @@ const ModerationQueue: React.FC = () => {
               <button
                 key={value}
                 onClick={() => setContentFilter(value)}
-                className={`px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${
+                className={`px-3 py-1.5 rounded-full text-xs font-medium ${
                   contentFilter === value
-                    ? 'bg-[var(--primary)] text-white'
-                    : 'text-[var(--primary)] hover:bg-[#eef3ff]'
+                    ? 'bg-black text-white'
+                    : 'text-black hover:bg-black/5'
                 }`}
               >
                 {t(labelKey)}
@@ -699,31 +698,31 @@ const ModerationQueue: React.FC = () => {
 
         {/* Bulk action bar */}
         {contentFilter !== 'anfragen' && selectedItems.size > 0 && (
-          <div className="mb-4 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-2xl bg-white/80 px-5 py-3 shadow-sm">
-            <span className="text-sm font-medium text-slate-600">
+          <div className="mb-4 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-lg bg-white px-5 py-3">
+            <span className="text-sm font-medium text-black/70">
               {t('bulk.selectedCount', { count: selectedItems.size })}
             </span>
             <button
               onClick={handleBulkApprove}
-              className="rounded-full bg-[var(--primary)] hover:bg-[#3b71e6] text-white px-4 py-1.5 text-xs font-medium transition-colors"
+              className="rounded-full bg-black hover:bg-black/80 text-white px-4 py-1.5 text-xs font-medium"
             >
               {t('bulk.publish')}
             </button>
             <button
               onClick={handleBulkReject}
-              className="text-xs font-medium text-red-500 hover:text-red-700 transition-colors"
+              className="text-xs font-medium text-red-500 hover:text-red-700"
             >
               {t('bulk.reject')}
             </button>
             <button
               onClick={handleBulkDelete}
-              className="text-xs font-medium text-gray-500 hover:text-gray-700 transition-colors"
+              className="text-xs font-medium text-black/60 hover:text-black"
             >
               {t('bulk.delete')}
             </button>
             <button
               onClick={() => setSelectedItems(new Set())}
-              className="ml-auto text-xs text-gray-400 hover:text-gray-600 transition-colors"
+              className="ml-auto text-xs text-black/40 hover:text-black"
             >
               {t('bulk.clearSelection')}
             </button>
@@ -741,13 +740,13 @@ const ModerationQueue: React.FC = () => {
         {contentFilter === 'anfragen' ? (
           <TherapistClaimsPanel refreshKey={claimsVersion} onCountChange={setClaimsCount} />
         ) : filteredQueueItems.length === 0 && !(contentFilter === 'alle' && claimsCount > 0) ? (
-          <div className="bg-[#fff9e2] p-8 text-center shadow-[0_2px_12px_rgba(20,66,32,0.05)]" style={{borderRadius: '20px'}}>
-            <div className="text-[#1f9d57] mb-4">
+          <div className="bg-black/[0.03] p-8 text-center" style={{borderRadius: '20px'}}>
+            <div className="text-black mb-4">
               <svg className="w-16 h-16 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
             </div>
-            <h3 className="text-lg font-semibold text-[var(--primary)] mb-2">
+            <h3 className="text-lg font-semibold text-black mb-2">
               {contentFilter === 'alle'
                 ? t('empty.queueEmptyTitle')
                 : t('empty.noFilterTitle', {
@@ -758,7 +757,7 @@ const ModerationQueue: React.FC = () => {
                         : t('filter.therapists')
                   })}
             </h3>
-            <p className="text-[var(--primary)]">
+            <p className="text-black">
               {contentFilter === 'alle' ? t('empty.queueEmptyBody') : t('empty.noFilterBody')}
             </p>
           </div>
@@ -767,10 +766,10 @@ const ModerationQueue: React.FC = () => {
             {filteredQueueItems.map((item) => (
               <div
                 key={`${item.content_type}-${item.id}`}
-                className={`p-6 mb-4 transition-colors cursor-pointer relative shadow-[0_2px_12px_rgba(20,66,32,0.05)] ${
+                className={`p-6 mb-4 cursor-pointer relative ${
                   selectedItems.has(item.id) ? cardTintSelected[item.content_type] : cardTint[item.content_type]
                 }`}
-                style={{borderRadius: '20px'}}
+                style={{borderRadius: '8px'}}
                 onClick={() => handleItemClick(item)}
                 onTouchStart={() => handleTouchStart(item)}
                 onTouchEnd={handleTouchEnd}
@@ -779,7 +778,7 @@ const ModerationQueue: React.FC = () => {
               >
                 {/* Content Type Badge - Overlapping */}
                 <span
-                  className={`absolute -top-2 left-4 z-10 inline-flex items-center px-2 py-0.5 rounded-lg font-medium shadow-md text-white ${badgeTint[item.content_type]}`}
+                  className={`absolute -top-2 left-4 z-10 inline-flex items-center px-2 py-0.5 rounded-lg font-medium text-white ${badgeTint[item.content_type]}`}
                   style={{fontSize: '0.65rem'}}
                 >
                   {t(`contentType.${item.content_type}`)}
@@ -802,7 +801,7 @@ const ModerationQueue: React.FC = () => {
                             (e.target as HTMLImageElement).style.display = 'none'
                           }}
                         />
-                        <span className="text-gray-500 text-xs font-medium">
+                        <span className="text-black/60 text-xs font-medium">
                           {item.canton}
                         </span>
                       </>
@@ -817,7 +816,7 @@ const ModerationQueue: React.FC = () => {
                         e.stopPropagation()
                         toggleSelection(item.id)
                       }}
-                      className="w-4 h-4 accent-[var(--primary)] bg-gray-100 border-gray-300 rounded focus:ring-[var(--primary)] focus:ring-2 cursor-pointer"
+                      className="w-4 h-4 accent-black bg-black/5 border-black/25 rounded focus:ring-black focus:ring-2 cursor-pointer"
                     />
                   </div>
                 </div>
@@ -834,7 +833,7 @@ const ModerationQueue: React.FC = () => {
                               handleCategoryChange(item.id, parseInt(e.target.value))
                             }
                           }}
-                          className="px-2 py-0.5 font-medium bg-[var(--primary)] text-white border-none outline-none cursor-pointer hover:bg-[var(--primary)] transition-colors"
+                          className="px-2 py-0.5 font-medium bg-black text-white border-none outline-none cursor-pointer hover:bg-black"
                           style={{
                             fontSize: '0.65rem',
                             gridColumn: '1',
@@ -847,7 +846,7 @@ const ModerationQueue: React.FC = () => {
                         >
                           <option value="" disabled>{t('category.choose')}</option>
                           {allCategories.map(cat => (
-                            <option key={cat.id} value={cat.id} style={{backgroundColor: '#1a3442', color: 'white'}}>
+                            <option key={cat.id} value={cat.id} style={{backgroundColor: '#fff', color: '#000'}}>
                               {cat.name_de}
                             </option>
                           ))}
@@ -868,7 +867,7 @@ const ModerationQueue: React.FC = () => {
                         </span>
                       </div>
                     ) : (
-                      <span className="px-2 py-0.5 font-medium bg-[var(--primary)] text-white inline-block" style={{fontSize: '0.65rem', borderRadius: '3px'}}>
+                      <span className="px-2 py-0.5 font-medium bg-black text-white inline-block" style={{fontSize: '0.65rem', borderRadius: '3px'}}>
                         {item.category_id && categories[item.category_id] ? categories[item.category_id] : t('category.none')}
                       </span>
                     )}
@@ -885,8 +884,8 @@ const ModerationQueue: React.FC = () => {
                     />
                   )}
                   <div className="flex-1 min-w-0">
-                    <UserName user={item.users} as="p" className="font-medium text-[var(--type)] text-xs text-left leading-none" />
-                    <p className="text-xs text-gray-500 text-left leading-none mt-0.5" style={{fontSize: '0.65rem'}}>{formatDate(item.created_at)}</p>
+                    <UserName user={item.users} as="p" className="font-medium text-black text-xs text-left leading-none" />
+                    <p className="text-xs text-black/60 text-left leading-none mt-0.5" style={{fontSize: '0.65rem'}}>{formatDate(item.created_at)}</p>
                   </div>
                 </div>
 
@@ -895,11 +894,11 @@ const ModerationQueue: React.FC = () => {
                   {item.content_type === 'post' ? (
                     // For Posts: Show title (auto-generated for Rant posts) + content excerpt
                     <div>
-                      <h3 className="text-base md:text-xl font-semibold text-[var(--post-title)] leading-tight text-left mb-2">
+                      <h3 className="text-base md:text-xl font-semibold text-black leading-tight text-left mb-2">
                         {getPostDisplayTitle(item.title, item.content || '', item.category_id || 1)}
                       </h3>
                       {item.content && (
-                        <p className="text-sm md:text-[15px] text-[var(--type)] leading-relaxed text-left line-clamp-3">
+                        <p className="text-sm md:text-[15px] text-black leading-relaxed text-left line-clamp-3">
                           {getPlainText(item.content)}
                         </p>
                       )}
@@ -909,13 +908,13 @@ const ModerationQueue: React.FC = () => {
                     <div>
                       <Link
                         to={`/therapeuten/${item.id}`}
-                        className="text-base md:text-xl font-semibold leading-tight text-left block mb-1 text-[var(--primary)] hover:underline"
+                        className="text-base md:text-xl font-semibold leading-tight text-left block mb-1 text-black hover:underline"
                         onClick={(e) => e.stopPropagation()}
                       >
                         {item.first_name} {item.last_name}
                       </Link>
                       {item.designation && (
-                        <div className="text-sm text-gray-600 text-left">
+                        <div className="text-sm text-black/70 text-left">
                           {item.designation}
                         </div>
                       )}
@@ -936,7 +935,7 @@ const ModerationQueue: React.FC = () => {
                             toast.error(t('toast.designationAssignError'))
                           }
                         }}
-                        className="mt-2 text-sm border rounded px-2 py-1 bg-white text-gray-700"
+                        className="mt-2 text-sm border rounded px-2 py-1 bg-white text-black"
                         style={{ borderColor: '#ebebeb' }}
                       >
                         <option value="">{t('designation.assign')}</option>
@@ -948,14 +947,14 @@ const ModerationQueue: React.FC = () => {
                   ) : (
                     // For Comments: Show comment text + post reference
                     <div>
-                      <div className="text-sm md:text-[15px] text-[var(--type)] leading-relaxed text-left line-clamp-3 mb-2 border-l-2 border-[#fa8072] pl-3 italic">
+                      <div className="text-sm md:text-[15px] text-black leading-relaxed text-left line-clamp-3 mb-2 border-l-2 border-black/40 pl-3 italic">
                         "{getPlainText(item.content || '')}"
                       </div>
                       {item.post_id && (
-                        <div className="text-xs text-gray-500 text-left">
+                        <div className="text-xs text-black/60 text-left">
                           {t('comment.replyTo')} <Link
                             to={`/post/${item.post_id}`}
-                            className="text-[var(--primary)] hover:underline"
+                            className="text-black hover:underline"
                             onClick={(e) => e.stopPropagation()}
                           >
                             {postTitles[item.post_id] ?
@@ -985,7 +984,7 @@ const ModerationQueue: React.FC = () => {
                           handleDelete(item)
                         }}
                         disabled={processingId === item.id}
-                        className="text-red-500 hover:text-red-700 p-1 transition-colors duration-200 disabled:opacity-50"
+                        className="text-red-500 hover:text-red-700 p-1 disabled:opacity-50"
                         title={t('actions.delete')}
                       >
                         <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -1011,7 +1010,7 @@ const ModerationQueue: React.FC = () => {
                           }
                         }}
                         disabled={processingId === item.id}
-                        className="text-xs font-medium text-[#37a653] hover:text-[#2c8743] transition-colors duration-200 disabled:opacity-50"
+                        className="text-xs font-medium text-black hover:text-black/70 disabled:opacity-50"
                         title={t('actions.approve')}
                       >
                         {t('actions.approve')}
@@ -1026,7 +1025,7 @@ const ModerationQueue: React.FC = () => {
                           handleMessage(item)
                         }}
                         disabled={processingId === item.id}
-                        className="text-gray-400 hover:text-[var(--primary)] p-1 transition-colors duration-200 disabled:opacity-50"
+                        className="text-black/40 hover:text-black p-1 disabled:opacity-50"
                         title={t('actions.sendMessageTitle')}
                       >
                         <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -1040,7 +1039,7 @@ const ModerationQueue: React.FC = () => {
                           handleDelete(item)
                         }}
                         disabled={processingId === item.id}
-                        className="text-red-500 hover:text-red-700 p-1 transition-colors duration-200 disabled:opacity-50"
+                        className="text-red-500 hover:text-red-700 p-1 disabled:opacity-50"
                         title={t('actions.delete')}
                       >
                         <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -1056,7 +1055,7 @@ const ModerationQueue: React.FC = () => {
                           setShowMessageModal(true)
                         }}
                         disabled={processingId === item.id}
-                        className="text-xs font-medium text-red-500 hover:text-red-700 transition-colors duration-200 disabled:opacity-50"
+                        className="text-xs font-medium text-red-500 hover:text-red-700 disabled:opacity-50"
                         title={t('actions.reject')}
                       >
                         {t('actions.reject')}
@@ -1070,7 +1069,7 @@ const ModerationQueue: React.FC = () => {
                           setShowMessageModal(true)
                         }}
                         disabled={processingId === item.id}
-                        className="text-xs font-medium text-[var(--primary)] hover:text-[#3b71e6] transition-colors duration-200 disabled:opacity-50"
+                        className="text-xs font-medium text-black hover:text-black disabled:opacity-50"
                         title={t('actions.publish')}
                       >
                         {t('actions.publish')}

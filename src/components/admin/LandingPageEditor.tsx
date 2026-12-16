@@ -117,7 +117,7 @@ const LandingPageEditorBody: React.FC<{ lng: string }> = ({ lng }) => {
       <CmsSection title="Features (Desktop)">
         <div className="grid gap-4 sm:grid-cols-2">
           {draft.features.map((feature, i) => (
-            <div key={i} className="space-y-3 rounded-lg border border-[#f3eee4] bg-[#fbfaf7] p-3">
+            <div key={i} className="space-y-3 rounded-lg border border-black/10 bg-black/[0.03] p-3">
               <CmsField label={`Feature ${i + 1} – Titel`} value={feature.title} onChange={(v) => setFeature(i, { title: v })} />
               <CmsField label={`Feature ${i + 1} – Text`} value={feature.lead} onChange={(v) => setFeature(i, { lead: v })} multiline rows={2} />
             </div>

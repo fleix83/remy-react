@@ -21,17 +21,17 @@ interface ModerationPreviewModalProps {
   categories: Record<number, string>
 }
 
-// Same tint scale as the queue cards: #fff9e2 base, hue-shifted per type
+// Same plain white card as the queue.
 const cardTint: Record<string, string> = {
-  post: 'bg-[#fff9e2]',
-  comment: 'bg-[#ffeee2]',
-  therapist: 'bg-[#edf6e2]'
+  post: 'bg-white border border-black/15',
+  comment: 'bg-white border border-black/15',
+  therapist: 'bg-white border border-black/15'
 }
 
 const badgeTint: Record<string, string> = {
-  post: 'bg-[var(--primary)]',
-  comment: 'bg-[#fa8072]',
-  therapist: 'bg-[#37a653]'
+  post: 'bg-black',
+  comment: 'bg-black',
+  therapist: 'bg-black'
 }
 
 const ModerationPreviewModal: React.FC<ModerationPreviewModalProps> = ({
@@ -67,13 +67,13 @@ const ModerationPreviewModal: React.FC<ModerationPreviewModalProps> = ({
   }
 
   return (
-    <div className="fixed inset-0 bg-[#f8f5e6] flex items-center justify-center z-50 overflow-x-hidden">
+    <div className="fixed inset-0 bg-white flex items-center justify-center z-50 overflow-x-hidden">
       <div className="w-full h-full overflow-y-auto overflow-x-hidden hide-scrollbar-desktop">
         {/* Modal Header */}
-        <div className="sticky top-0 bg-[#f8f5e6] px-4 md:px-6 pb-2" style={{ paddingTop: '35px' }}>
+        <div className="sticky top-0 bg-white px-4 md:px-6 pb-2" style={{ paddingTop: '35px' }}>
           <button
             onClick={onClose}
-            className="absolute text-gray-500 hover:text-gray-700 md:text-[var(--primary)] md:hover:text-[#3b71e6] transition-colors p-1 top-[35px] right-[25px] md:top-[50px] md:right-[50px]"
+            className="absolute text-black/60 hover:text-black md:text-black md:hover:text-black/70 p-1 top-[35px] right-[25px] md:top-[50px] md:right-[50px]"
           >
             <svg className="w-6 h-6 md:w-7 md:h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -84,10 +84,10 @@ const ModerationPreviewModal: React.FC<ModerationPreviewModalProps> = ({
         {/* Content */}
         <div className="py-6 px-4 max-w-6xl lg:max-w-[78rem] mx-auto">
           {/* Post Card Style Content */}
-          <div className={`${cardTint[item.content_type]} p-6 relative shadow-[0_2px_12px_rgba(20,66,32,0.05)]`} style={{borderRadius: '20px'}}>
+          <div className={`${cardTint[item.content_type]} p-6 relative`} style={{borderRadius: '8px'}}>
             {/* Content Type Badge - Overlapping */}
             <span
-              className={`absolute -top-2 left-4 z-10 inline-flex items-center px-2 py-0.5 rounded-lg font-medium shadow-md text-white ${badgeTint[item.content_type]}`}
+              className={`absolute -top-2 left-4 z-10 inline-flex items-center px-2 py-0.5 rounded-lg font-medium text-white ${badgeTint[item.content_type]}`}
               style={{fontSize: '0.65rem'}}
             >
               {t(`contentType.${item.content_type}`)}
@@ -109,7 +109,7 @@ const ModerationPreviewModal: React.FC<ModerationPreviewModalProps> = ({
                       (e.target as HTMLImageElement).style.display = 'none'
                     }}
                   />
-                  <span className="text-gray-500 text-xs font-medium">
+                  <span className="text-black/60 text-xs font-medium">
                     {item.canton}
                   </span>
                 </div>
@@ -119,7 +119,7 @@ const ModerationPreviewModal: React.FC<ModerationPreviewModalProps> = ({
             {/* Category Badge - Above User Block */}
             {(item as any).category_id && (
               <div className="mb-2 flex justify-start">
-                <span className="inline-flex items-center px-2 py-0.5 font-medium bg-[var(--primary)] text-white" style={{fontSize: '0.65rem', borderRadius: '3px'}}>
+                <span className="inline-flex items-center px-2 py-0.5 font-medium bg-black text-white" style={{fontSize: '0.65rem', borderRadius: '3px'}}>
                   {categories[(item as any).category_id] || t('preview.categoryFallback')}
                 </span>
               </div>
@@ -135,8 +135,8 @@ const ModerationPreviewModal: React.FC<ModerationPreviewModalProps> = ({
                 />
               )}
               <div className="flex-1 min-w-0">
-                <p className="font-medium text-[var(--type)] text-xs text-left leading-none">{item.users?.username}</p>
-                <p className="text-xs text-gray-500 text-left leading-none mt-0.5" style={{fontSize: '0.65rem'}}>{formatDate(item.created_at)}</p>
+                <p className="font-medium text-black text-xs text-left leading-none">{item.users?.username}</p>
+                <p className="text-xs text-black/60 text-left leading-none mt-0.5" style={{fontSize: '0.65rem'}}>{formatDate(item.created_at)}</p>
               </div>
             </div>
 
@@ -145,10 +145,10 @@ const ModerationPreviewModal: React.FC<ModerationPreviewModalProps> = ({
               {item.content_type === 'post' ? (
                 // For Posts: Show title (auto-generated for Rant posts) and full content
                 <div>
-                  <h1 className="text-base md:text-xl font-semibold text-[var(--post-title)] mb-4 leading-tight text-left">
+                  <h1 className="text-base md:text-xl font-semibold text-black mb-4 leading-tight text-left">
                     {getPostDisplayTitle(item.title, item.content || '', item.category_id || 1)}
                   </h1>
-                  <div className="prose prose-gray max-w-none text-[var(--type)] leading-relaxed text-left text-sm md:text-[15px]">
+                  <div className="prose prose-gray max-w-none text-black leading-relaxed text-left text-sm md:text-[15px]">
                     <div dangerouslySetInnerHTML={{ __html: sanitizeHtml(item.content) }} />
                   </div>
                 </div>
@@ -157,12 +157,12 @@ const ModerationPreviewModal: React.FC<ModerationPreviewModalProps> = ({
                 <div>
                   <Link
                     to={`/therapeuten/${item.id}`}
-                    className="text-base md:text-xl font-semibold leading-tight text-left block mb-1 text-[var(--primary)] hover:underline"
+                    className="text-base md:text-xl font-semibold leading-tight text-left block mb-1 text-black hover:underline"
                   >
                     {item.first_name} {item.last_name}
                   </Link>
                   {item.designation && (
-                    <div className="text-sm text-gray-600 text-left">
+                    <div className="text-sm text-black/70 text-left">
                       {item.designation}
                     </div>
                   )}
@@ -171,16 +171,16 @@ const ModerationPreviewModal: React.FC<ModerationPreviewModalProps> = ({
                 // For Comments: post reference + full content
                 <div>
                   {item.post_id && (
-                    <div className="text-xs text-gray-500 mb-4 text-left">
+                    <div className="text-xs text-black/60 mb-4 text-left">
                       {t('preview.replyTo')} <Link
                         to={`/post/${item.post_id}`}
-                        className="text-[var(--primary)] hover:underline"
+                        className="text-black hover:underline"
                       >
                         {postTitles[item.post_id] ? truncateTitle(postTitles[item.post_id]) : t('preview.postFallback', { id: item.post_id })}
                       </Link>
                     </div>
                   )}
-                  <div className="prose prose-gray max-w-none text-[var(--type)] leading-relaxed text-left text-sm md:text-[15px] border-l-2 border-[#fa8072] pl-4">
+                  <div className="prose prose-gray max-w-none text-black leading-relaxed text-left text-sm md:text-[15px] border-l-2 border-black/40 pl-4">
                     <div dangerouslySetInnerHTML={{ __html: sanitizeHtml(item.content) }} />
                   </div>
                 </div>
@@ -195,7 +195,7 @@ const ModerationPreviewModal: React.FC<ModerationPreviewModalProps> = ({
               <button
                 onClick={() => onDelete(item)}
                 disabled={isProcessing}
-                className="flex items-center gap-1.5 text-xs font-medium text-red-500 hover:text-red-700 transition-colors duration-200 disabled:opacity-50"
+                className="flex items-center gap-1.5 text-xs font-medium text-red-500 hover:text-red-700 disabled:opacity-50"
                 title={t('preview.delete')}
               >
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -208,7 +208,7 @@ const ModerationPreviewModal: React.FC<ModerationPreviewModalProps> = ({
                 <button
                   onClick={() => onMessage(item)}
                   disabled={isProcessing}
-                  className="flex items-center gap-1.5 text-xs font-medium text-gray-500 hover:text-[var(--primary)] transition-colors duration-200 disabled:opacity-50"
+                  className="flex items-center gap-1.5 text-xs font-medium text-black/60 hover:text-black disabled:opacity-50"
                   title={t('actions.sendMessageTitle')}
                 >
                   <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -220,7 +220,7 @@ const ModerationPreviewModal: React.FC<ModerationPreviewModalProps> = ({
                 <button
                   onClick={() => onDelete(item)}
                   disabled={isProcessing}
-                  className="flex items-center gap-1.5 text-xs font-medium text-red-500 hover:text-red-700 transition-colors duration-200 disabled:opacity-50"
+                  className="flex items-center gap-1.5 text-xs font-medium text-red-500 hover:text-red-700 disabled:opacity-50"
                   title={t('preview.delete')}
                 >
                   <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -232,7 +232,7 @@ const ModerationPreviewModal: React.FC<ModerationPreviewModalProps> = ({
                 <button
                   onClick={() => onReject(item)}
                   disabled={isProcessing}
-                  className="text-xs font-medium text-red-500 hover:text-red-700 transition-colors duration-200 disabled:opacity-50"
+                  className="text-xs font-medium text-red-500 hover:text-red-700 disabled:opacity-50"
                   title={t('preview.reject')}
                 >
                   {t('preview.reject')}
@@ -241,7 +241,7 @@ const ModerationPreviewModal: React.FC<ModerationPreviewModalProps> = ({
                 <button
                   onClick={() => onApprove(item)}
                   disabled={isProcessing}
-                  className="rounded-full bg-[var(--primary)] hover:bg-[#3b71e6] text-white px-5 py-2 text-xs font-medium transition-colors disabled:opacity-50"
+                  className="rounded-full bg-black hover:bg-black/80 text-white px-5 py-2 text-xs font-medium disabled:opacity-50"
                   title={t('preview.publish')}
                 >
                   {isProcessing ? t('processing') : t('preview.publish')}

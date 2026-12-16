@@ -1670,12 +1670,15 @@
     background: linear-gradient(180deg, #e2ecff, transparent);
   }
 
-  /* Admin dashboard: cream top header. Direct-child only, so it styles the
-     Navigation header bar — NOT the inner tab-bar <nav> or the slide-in menu's
-     <nav> (both are deeper descendants). */
+  /* Admin + moderation: plain white header, black REMY. Direct-child only,
+     so it styles the Navigation header bar — NOT the inner tab-bar <nav> or
+     the slide-in menu's <nav> (both are deeper descendants). */
   .page-admin > nav {
     height: 200px;
-    background: linear-gradient(180deg, #fffbd2, #f8f6f3);
+    background: #ffffff;
+  }
+  .page-admin > nav .nav-wordmark {
+    color: #000000;
   }
 
   /* Post view: same blue header gradient as the forum for every category

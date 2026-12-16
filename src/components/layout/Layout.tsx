@@ -21,10 +21,10 @@ const Layout: React.FC<LayoutProps> = ({
   const footerRef = useRef<HTMLElement>(null)
   const location = useLocation()
   // Forum landing gets the desktop blue-header / white-page treatment;
-  // the admin dashboard gets its own cream top-header treatment.
+  // the admin dashboard and moderation queue get a plain white header.
   const pageClass =
     location.pathname === '/' ? 'page-forum'
-    : location.pathname === '/admin' ? 'page-admin'
+    : location.pathname.startsWith('/admin') ? 'page-admin'
     : ''
 
   // Push the fixed filter sidebars up as the footer scrolls into view,

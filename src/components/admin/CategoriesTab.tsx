@@ -41,8 +41,8 @@ const CategoriesTab: React.FC = () => {
   if (loading) {
     return (
       <div className="flex items-center justify-center py-12">
-        <div className="h-8 w-8 animate-spin rounded-full border-2 border-[var(--primary)] border-t-transparent"></div>
-        <span className="ml-3 text-slate-500">{t('categories.loading')}</span>
+        <div className="h-8 w-8 animate-spin rounded-full border-2 border-black border-t-transparent"></div>
+        <span className="ml-3 text-black/60">{t('categories.loading')}</span>
       </div>
     )
   }
@@ -64,29 +64,29 @@ const CategoriesTab: React.FC = () => {
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between mb-4">
-        <h2 className="text-xl font-bold text-[var(--type)]">{t('categories.title')}</h2>
+        <h2 className="text-xl font-bold text-black">{t('categories.title')}</h2>
       </div>
 
-      <div className="overflow-x-auto rounded-xl border border-[#efe9df]">
+      <div className="overflow-x-auto rounded-lg border border-black/15">
         {/* Table Header */}
-        <div className="border-b border-[#efe9df] bg-[#faf8f4] min-w-[1200px]">
+        <div className="border-b border-black/15 bg-black/[0.03] min-w-[1200px]">
           <div className="flex items-center gap-2 px-2 py-3">
-            <div className="w-10 text-xs font-semibold text-slate-500 uppercase text-center">{t('categories.colId')}</div>
-            <div className="w-28 text-xs font-semibold text-slate-500 uppercase text-left">{t('categories.colColor')}</div>
-            <div className="w-44 text-xs font-semibold text-slate-500 uppercase text-left">{t('categories.colDe')}</div>
-            <div className="w-44 text-xs font-semibold text-slate-500 uppercase text-left">{t('categories.colFr')}</div>
-            <div className="w-44 text-xs font-semibold text-slate-500 uppercase text-left">{t('categories.colIt')}</div>
-            <div className="w-44 text-xs font-semibold text-slate-500 uppercase text-left">{t('categories.colEn')}</div>
-            <div className="flex-1 text-xs font-semibold text-slate-500 uppercase text-left">{t('categories.colPreview')}</div>
-            <div className="w-24 text-xs font-semibold text-slate-500 uppercase text-center">{t('categories.colExplainer')}</div>
-            <div className="w-16 text-xs font-semibold text-slate-500 uppercase flex justify-center">{t('categories.colActive')}</div>
+            <div className="w-10 text-xs font-semibold text-black/60 uppercase text-center">{t('categories.colId')}</div>
+            <div className="w-28 text-xs font-semibold text-black/60 uppercase text-left">{t('categories.colColor')}</div>
+            <div className="w-44 text-xs font-semibold text-black/60 uppercase text-left">{t('categories.colDe')}</div>
+            <div className="w-44 text-xs font-semibold text-black/60 uppercase text-left">{t('categories.colFr')}</div>
+            <div className="w-44 text-xs font-semibold text-black/60 uppercase text-left">{t('categories.colIt')}</div>
+            <div className="w-44 text-xs font-semibold text-black/60 uppercase text-left">{t('categories.colEn')}</div>
+            <div className="flex-1 text-xs font-semibold text-black/60 uppercase text-left">{t('categories.colPreview')}</div>
+            <div className="w-24 text-xs font-semibold text-black/60 uppercase text-center">{t('categories.colExplainer')}</div>
+            <div className="w-16 text-xs font-semibold text-black/60 uppercase flex justify-center">{t('categories.colActive')}</div>
           </div>
         </div>
 
         {/* Categories List */}
         <div className="bg-white overflow-hidden min-w-[1200px]">
           {categories.length === 0 ? (
-            <div className="text-center py-12 text-slate-500">{t('categories.empty')}</div>
+            <div className="text-center py-12 text-black/60">{t('categories.empty')}</div>
           ) : (
             categories.map((category) => (
               <CategoryRow
@@ -99,7 +99,7 @@ const CategoriesTab: React.FC = () => {
         </div>
       </div>
 
-      <div className="text-sm text-slate-500 text-right">
+      <div className="text-sm text-black/60 text-right">
         {t('categories.summary', { count: categories.length })}
         {' • '}
         {t('categories.activeCount', { count: categories.filter(c => c.is_active).length })}

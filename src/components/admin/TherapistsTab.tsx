@@ -78,8 +78,8 @@ const TherapistsTab: React.FC = () => {
   if (loading) {
     return (
       <div className="flex items-center justify-center py-12">
-        <div className="h-8 w-8 animate-spin rounded-full border-2 border-[var(--primary)] border-t-transparent"></div>
-        <span className="ml-3 text-slate-500">{t('therapists.loading')}</span>
+        <div className="h-8 w-8 animate-spin rounded-full border-2 border-black border-t-transparent"></div>
+        <span className="ml-3 text-black/60">{t('therapists.loading')}</span>
       </div>
     )
   }
@@ -103,18 +103,18 @@ const TherapistsTab: React.FC = () => {
       {/* Header with search and missing-designation filter */}
       <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
         <div className="flex items-center gap-3">
-          <h2 className="text-xl font-bold text-[var(--type)]">{t('therapists.title')}</h2>
-          <span className="rounded-full bg-[#eef3ff] px-2.5 py-0.5 text-xs font-semibold text-[var(--primary)]">{therapists.length}</span>
+          <h2 className="text-xl font-bold text-black">{t('therapists.title')}</h2>
+          <span className="rounded-full bg-black/5 px-2.5 py-0.5 text-xs font-semibold text-black">{therapists.length}</span>
         </div>
         <div className="flex flex-wrap items-center gap-3">
           {missingCount > 0 && (
             <button
               onClick={() => setOnlyMissingDesignation((v) => !v)}
               aria-pressed={onlyMissingDesignation}
-              className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold transition-colors ${
+              className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold ${
                 onlyMissingDesignation
-                  ? 'bg-amber-400 text-amber-950'
-                  : 'bg-amber-100 text-amber-800 hover:bg-amber-200'
+                  ? 'bg-black text-black'
+                  : 'bg-black/5 text-black hover:bg-black/10'
               }`}
               title={t('therapists.missingFilterTitle')}
             >
@@ -126,11 +126,11 @@ const TherapistsTab: React.FC = () => {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder={t('therapists.searchPlaceholder')}
-            className="w-64 rounded-lg border border-[#e2ddd3] bg-white px-3 py-1.5 text-sm text-gray-900 placeholder-gray-400 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4785ff]/50"
+            className="w-64 rounded-lg border border-black/25 bg-white px-3 py-1.5 text-sm text-black placeholder-black/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-black"
           />
           <button
             onClick={() => setShowCreateModal(true)}
-            className="inline-flex items-center gap-1 rounded-lg bg-[#eef3ff] px-3 py-1.5 text-sm font-semibold text-[var(--primary)] transition-colors hover:bg-[#e0eaff]"
+            className="inline-flex items-center gap-1 rounded-lg bg-black/5 px-3 py-1.5 text-sm font-semibold text-black hover:bg-black/10"
           >
             <svg className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24" aria-hidden="true">
               <path strokeLinecap="round" strokeLinejoin="round" d="M12 5v14m-7-7h14" />
@@ -142,32 +142,32 @@ const TherapistsTab: React.FC = () => {
 
       {/* Scrollable Table Container — inner wrapper sizes itself from the
           columns so header, rows and scroll range can never drift apart */}
-      <div className="overflow-x-auto rounded-xl border border-[#efe9df]">
+      <div className="overflow-x-auto rounded-lg border border-black/15">
         <div className="w-max min-w-full">
           {/* Table Header */}
-          <div className="border-b border-[#efe9df] bg-[#faf8f4]">
+          <div className="border-b border-black/15 bg-black/[0.03]">
             <div className="flex items-center gap-2 px-2 py-3">
-              <div className="w-28 shrink-0 text-xs font-semibold text-slate-500 uppercase text-left">{t('therapists.colFormOfAddress')}</div>
-              <div className="w-32 shrink-0 text-xs font-semibold text-slate-500 uppercase text-left">{t('therapists.colFirstName')}</div>
-              <div className="w-32 shrink-0 text-xs font-semibold text-slate-500 uppercase text-left">{t('therapists.colLastName')}</div>
-              <div className="w-48 shrink-0 text-xs font-semibold text-slate-500 uppercase text-left">{t('therapists.colDesignation')}</div>
-              <div className="min-w-0 grow basis-56 text-xs font-semibold text-slate-500 uppercase text-left">{t('therapists.colFullTitle')}</div>
-              <div className="w-40 shrink-0 text-xs font-semibold text-slate-500 uppercase text-left">{t('therapists.colInstitution')}</div>
-              <div className="w-28 shrink-0 text-xs font-semibold text-slate-500 uppercase text-left">{t('therapists.colCity')}</div>
-              <div className="w-20 shrink-0 text-xs font-semibold text-slate-500 uppercase text-left">{t('therapists.colCanton')}</div>
-              <div className="w-32 shrink-0 text-xs font-semibold text-slate-500 uppercase text-left">{t('therapists.colLanguages')}</div>
-              <div className="w-24 shrink-0 text-xs font-semibold text-slate-500 uppercase text-left">{t('therapists.colGender')}</div>
-              <div className="w-32 shrink-0 text-xs font-semibold text-slate-500 uppercase text-left">{t('therapists.colSpecialty')}</div>
-              <div className="w-32 shrink-0 text-xs font-semibold text-slate-500 uppercase text-left">{t('therapists.colServices')}</div>
-              <div className="w-24 shrink-0 text-xs font-semibold text-slate-500 uppercase text-left">{t('therapists.colStatus')}</div>
-              <div className="w-48 shrink-0 text-xs font-semibold text-slate-500 uppercase flex justify-end">{t('therapists.colActions')}</div>
+              <div className="w-28 shrink-0 text-xs font-semibold text-black/60 uppercase text-left">{t('therapists.colFormOfAddress')}</div>
+              <div className="w-32 shrink-0 text-xs font-semibold text-black/60 uppercase text-left">{t('therapists.colFirstName')}</div>
+              <div className="w-32 shrink-0 text-xs font-semibold text-black/60 uppercase text-left">{t('therapists.colLastName')}</div>
+              <div className="w-48 shrink-0 text-xs font-semibold text-black/60 uppercase text-left">{t('therapists.colDesignation')}</div>
+              <div className="min-w-0 grow basis-56 text-xs font-semibold text-black/60 uppercase text-left">{t('therapists.colFullTitle')}</div>
+              <div className="w-40 shrink-0 text-xs font-semibold text-black/60 uppercase text-left">{t('therapists.colInstitution')}</div>
+              <div className="w-28 shrink-0 text-xs font-semibold text-black/60 uppercase text-left">{t('therapists.colCity')}</div>
+              <div className="w-20 shrink-0 text-xs font-semibold text-black/60 uppercase text-left">{t('therapists.colCanton')}</div>
+              <div className="w-32 shrink-0 text-xs font-semibold text-black/60 uppercase text-left">{t('therapists.colLanguages')}</div>
+              <div className="w-24 shrink-0 text-xs font-semibold text-black/60 uppercase text-left">{t('therapists.colGender')}</div>
+              <div className="w-32 shrink-0 text-xs font-semibold text-black/60 uppercase text-left">{t('therapists.colSpecialty')}</div>
+              <div className="w-32 shrink-0 text-xs font-semibold text-black/60 uppercase text-left">{t('therapists.colServices')}</div>
+              <div className="w-24 shrink-0 text-xs font-semibold text-black/60 uppercase text-left">{t('therapists.colStatus')}</div>
+              <div className="w-48 shrink-0 text-xs font-semibold text-black/60 uppercase flex justify-end">{t('therapists.colActions')}</div>
             </div>
           </div>
 
           {/* Therapists List */}
           <div className="bg-white">
             {filteredTherapists.length === 0 ? (
-              <div className="text-center py-12 text-slate-500">
+              <div className="text-center py-12 text-black/60">
                 {therapists.length === 0
                   ? t('therapists.emptyNone')
                   : t('therapists.emptyFiltered')}
@@ -189,10 +189,10 @@ const TherapistsTab: React.FC = () => {
       </div>
 
       {/* Footer Stats */}
-      <div className="text-sm text-slate-500 text-right">
+      <div className="text-sm text-black/60 text-right">
         {t('therapists.summary', { count: therapists.length, shown: filteredTherapists.length, total: therapists.length })}
         {' • '}
-        <span className={missingCount > 0 ? 'font-semibold text-amber-700' : ''}>
+        <span className={missingCount > 0 ? 'font-semibold text-black/70' : ''}>
           {t('therapists.summaryMissing', { count: missingCount })}
         </span>
         {' • '}

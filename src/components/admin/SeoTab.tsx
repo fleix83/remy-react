@@ -43,10 +43,10 @@ const SeoTab: React.FC = () => {
               type="button"
               onClick={() => setSection(key)}
               aria-current={active ? 'page' : undefined}
-              className={`rounded-lg px-4 py-2 text-left text-sm font-semibold transition-colors ${
+              className={`rounded-lg px-4 py-2 text-left text-sm font-semibold ${
                 active
-                  ? 'bg-[var(--primary)] text-white'
-                  : 'text-slate-500 hover:bg-[#eef3ff] hover:text-[var(--primary)]'
+                  ? 'bg-black text-white'
+                  : 'text-black/60 hover:bg-black/5 hover:text-black'
               }`}
             >
               {SECTION_LABELS[key]}
@@ -70,7 +70,7 @@ const SnippetPreview: React.FC<{ title: string; description: string; path: strin
   description,
   path,
 }) => (
-  <div className="rounded-lg border border-[#efe9df] bg-white p-4 text-left">
+  <div className="rounded-lg border border-black/15 bg-white p-4 text-left">
     <p className="text-xs text-[#202124]">{SITE_URL.replace(/^https?:\/\//, '')}{path}</p>
     <p className="truncate text-lg leading-snug text-[#1a0dab]">{title}</p>
     <p className="line-clamp-2 text-sm text-[#4d5156]">{description}</p>
@@ -85,8 +85,8 @@ const SeoEditorShell: React.FC<{ children: (props: {
   if (!editor.isFetched) {
     return (
       <div className="flex items-center justify-center py-12">
-        <div className="h-8 w-8 animate-spin rounded-full border-2 border-[var(--primary)] border-t-transparent" />
-        <span className="ml-3 text-slate-500">Lade Inhalte…</span>
+        <div className="h-8 w-8 animate-spin rounded-full border-2 border-black border-t-transparent" />
+        <span className="ml-3 text-black/60">Lade Inhalte…</span>
       </div>
     )
   }
@@ -99,7 +99,7 @@ const SeoMetaEditor: React.FC = () => {
     <div className="space-y-4">
       <CmsLanguageTabs value={lng} onChange={setLng} />
       {lng !== 'de' && (
-        <p className="text-xs text-slate-500">
+        <p className="text-xs text-black/60">
           Nicht übersetzte Felder zeigen auf der Seite automatisch den deutschen Text.
         </p>
       )}
@@ -167,7 +167,7 @@ const SeoSocialEditor: React.FC = () => (
               onChange={(v) => setSocial({ defaultOgImage: v })}
               hint="Empfohlen: 1200×630px. Gilt für alle Seiten ohne eigenes Bild."
             />
-            <img src={preview.ogImage} alt="OG-Vorschau" className="max-h-40 rounded-lg border border-[#efe9df]" />
+            <img src={preview.ogImage} alt="OG-Vorschau" className="max-h-40 rounded-lg border border-black/15" />
           </CmsSection>
           <CmsSaveBar
             dirty={editor.dirty}
@@ -202,20 +202,20 @@ const SeoStatusPanel: React.FC = () => {
   return (
     <div className="space-y-5 pb-2">
       <CmsSection title="Hinweis">
-        <p className="text-sm text-slate-600">
+        <p className="text-sm text-black/70">
           Titel und Beschreibungen werden clientseitig gesetzt: Google (führt JavaScript aus) sieht sie,
           die meisten KI-Crawler noch nicht. Vollständige Sichtbarkeit kommt mit dem Prerendering
           (siehe docs/PLAN-SEO-GEO.md, Phase 2).
         </p>
       </CmsSection>
       <CmsSection title="Kanonische Domain">
-        <p className="text-sm text-slate-700">{SITE_URL}</p>
+        <p className="text-sm text-black">{SITE_URL}</p>
       </CmsSection>
       <CmsSection title="robots.txt (aktuelle Umgebung)">
-        <pre className="overflow-x-auto whitespace-pre-wrap rounded-lg bg-white p-3 text-xs text-slate-700">{robots}</pre>
+        <pre className="overflow-x-auto whitespace-pre-wrap rounded-lg bg-white p-3 text-xs text-black">{robots}</pre>
       </CmsSection>
       <CmsSection title="sitemap.xml (aktuelle Umgebung)">
-        <pre className="overflow-x-auto whitespace-pre-wrap rounded-lg bg-white p-3 text-xs text-slate-700">{sitemap}</pre>
+        <pre className="overflow-x-auto whitespace-pre-wrap rounded-lg bg-white p-3 text-xs text-black">{sitemap}</pre>
       </CmsSection>
     </div>
   )

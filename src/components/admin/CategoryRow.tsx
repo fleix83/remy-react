@@ -50,18 +50,18 @@ const CategoryRow: React.FC<CategoryRowProps> = ({ category, onUpdate }) => {
 
   return (
     <>
-    <div className="border-b border-[#f1ece3] last:border-b-0">
-      <div className="flex items-center gap-2 hover:bg-[#faf8f4] transition-colors px-2 py-1">
-        <div className="w-10 text-sm text-slate-400 text-center tabular-nums">{category.id}</div>
+    <div className="border-b border-black/10 last:border-b-0">
+      <div className="flex items-center gap-2 hover:bg-black/[0.03] px-2 py-1">
+        <div className="w-10 text-sm text-black/40 text-center tabular-nums">{category.id}</div>
         <div className="w-28 flex items-center gap-2">
           <input
             type="color"
             value={color}
             onChange={(e) => handleColorChange(e.target.value)}
-            className="h-8 w-10 cursor-pointer rounded border border-[#e2ddd3] bg-white p-0.5"
+            className="h-8 w-10 cursor-pointer rounded border border-black/25 bg-white p-0.5"
             title={t('categoryRow.colorTitle')}
           />
-          <span className="text-xs text-slate-500 uppercase tabular-nums">{color}</span>
+          <span className="text-xs text-black/60 uppercase tabular-nums">{color}</span>
         </div>
         <div className="w-44">
           <InlineEditCell
@@ -110,7 +110,7 @@ const CategoryRow: React.FC<CategoryRowProps> = ({ category, onUpdate }) => {
           <button
             type="button"
             onClick={() => setExplainerOpen(true)}
-            className="rounded-lg p-1.5 text-[var(--primary)] transition-colors hover:bg-[#eef2ff]"
+            className="rounded-lg p-1.5 text-black hover:bg-black/5"
             title={t('categoryRow.explainerButton')}
             aria-label={t('categoryRow.explainerButton')}
           >
@@ -124,7 +124,7 @@ const CategoryRow: React.FC<CategoryRowProps> = ({ category, onUpdate }) => {
             type="checkbox"
             checked={category.is_active ?? true}
             onChange={(e) => handleUpdate('is_active', e.target.checked)}
-            className="h-5 w-5 cursor-pointer rounded border-gray-300 accent-[var(--primary)] focus:ring-[var(--primary)]"
+            className="h-5 w-5 cursor-pointer rounded border-black/25 accent-black focus:ring-black"
             title={category.is_active ? t('categoryRow.activeTitle') : t('categoryRow.inactiveTitle')}
           />
         </div>
