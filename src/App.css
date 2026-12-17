@@ -198,19 +198,6 @@
   display: none;
 }
 
-/* Fade from a page's background into the blue footer (#4b75e6), on the same
-   smootherstep / OKLab curve as the landing page's ending. This variant
-   starts from the community guidelines' mint background (#eefaf0); the
-   1px overlap hides a sub-pixel seam against the footer. */
-.footer-fade-guidelines {
-  height: clamp(200px, 22vw, 360px);
-  margin-bottom: -1px;
-  background: linear-gradient(180deg,
-    #eefaf0 0%, #ecf9f0 10%, #e4f3f0 20%, #d2e5f1 30%,
-    #b7d1f1 40%, #99b9ef 50%, #7ba1ed 60%, #638cea 70%,
-    #537de7 80%, #4c76e6 90%, #4b75e6 100%);
-}
-
 /* Mobile (≤767px): language switcher, logo claim, and the shared site footer
    (every page; the landing overrides it with the sunflower variant). */
 @media (max-width: 767px) {
@@ -937,6 +924,48 @@
   background: var(--sf-dark);
 }
 
+/* "Wer steht hinter Remy?" band: pale blue (#e2ecff, the menu tone) with
+   navy type (#3e4663, the footer) — calmer than the bands around it — and
+   a yellow blob tying it back to the professionals' band above. */
+.sf-story-band {
+  position: relative;
+  overflow: hidden;
+  background: #e2ecff;
+  padding: 190px 0 150px;
+  text-align: left;
+}
+.sf-story-band .sf-story {
+  display: block;
+  position: relative;
+  max-width: none;
+  margin: 0;
+  padding: 0 24px 0 var(--sf-gutter);
+}
+.sf-story-band .sf-story-title {
+  margin: 0 0 24px;
+  font-family: 'Gaegu', 'Gaegu Accents', cursive;
+  font-weight: 700;
+  font-size: 34px;
+  line-height: 1.15;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--sf-dark);
+}
+.sf-story-band .sf-body {
+  font-size: 22px;
+  line-height: 32px;
+  letter-spacing: 0.02em;
+  color: #3e4663;
+}
+.sf-blob--story {
+  top: -36px;
+  right: 34px;
+  width: 132px;
+  height: 124px;
+  background: var(--sf-yellow);
+  border-radius: 46% 54% 58% 42% / 52% 44% 56% 48%;
+}
+
 /* Swiss band: white cross top right, white copy */
 .sf-swiss-inner {
   padding: 77px 38px 98px var(--sf-gutter);
@@ -1285,8 +1314,7 @@
   .sf-pro-band {
     padding: clamp(200px, 17vw, 280px) 0 clamp(150px, 13vw, 220px);
   }
-  .sf-pro,
-  .sf-story {
+  .sf-pro {
     width: var(--sf-col);
     margin-left: auto;
     margin-right: auto;
@@ -1305,16 +1333,33 @@
   .sf-pro-cta:hover {
     background: #45599f;
   }
-  .sf-story {
-    margin-top: clamp(120px, 11vw, 180px);
+  /* Story band, desktop: shared column, copy on the right half */
+  .sf-story-band {
+    padding: clamp(150px, 13vw, 230px) 0 clamp(160px, 14vw, 240px);
   }
-  .sf-story > * {
-    max-width: 760px;
-    margin-left: auto;
+  /* Title left, story right — two columns on the shared axis */
+  .sf-story-band .sf-story {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 760px);
+    column-gap: clamp(48px, 6vw, 120px);
+    align-items: start;
+    width: var(--sf-col);
+    margin: 0 auto;
+    padding: 0;
   }
-  .sf-story-title,
-  .sf-story .sf-body {
-    color: var(--sf-dark);
+  .sf-story-band .sf-story-title {
+    margin: 0;
+    font-size: clamp(36px, 3vw, 52px);
+  }
+  .sf-story-band .sf-body {
+    font-size: clamp(22px, 1.6vw, 26px);
+    line-height: 1.55;
+  }
+  .sf-blob--story {
+    top: clamp(-70px, -4vw, -40px);
+    right: clamp(24px, 7vw, 140px);
+    width: clamp(160px, 15vw, 260px);
+    height: clamp(150px, 14vw, 240px);
   }
   .sf-blob--pro-a {
     left: calc(50% + 30px);

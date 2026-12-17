@@ -177,14 +177,14 @@ const CommunityGuidelinesPage: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen relative z-10" style={{ backgroundColor: '#eefaf0' }}>
+    <div className="min-h-screen relative z-10" style={{ backgroundColor: '#ffffff' }}>
       <SeoHead page="communityGuidelines" />
       {/* Header bar - matching profile page */}
       <div
         className="w-full flex items-start justify-center relative"
         style={{
           height: '200px',
-          background: 'linear-gradient(rgb(230, 238, 255) 0%, rgb(239, 250, 241) 100%, rgb(239, 250, 241) 100%)'
+          background: 'linear-gradient(180deg, #e2ecff 0%, #ffffff 100%)'
         }}
       >
         <div className="max-w-6xl w-full mx-auto px-4 md:px-0 flex justify-between items-center" style={{ marginTop: '30px' }}>
@@ -275,7 +275,7 @@ const CommunityGuidelinesPage: React.FC = () => {
               placeholder="Lead text"
             />
           ) : (
-            <p className="text-gray-700 leading-relaxed mb-8 text-base text-left">
+            <p className="text-gray-700 leading-relaxed mb-8 text-[17px] md:text-[19px] text-left">
               {document?.lead_text}
             </p>
           )
@@ -326,8 +326,18 @@ const CommunityGuidelinesPage: React.FC = () => {
           onLogout={handleSignOut}
         />
       )}
-      {/* Mint background fades into the blue footer */}
-      <div className="footer-fade-guidelines" aria-hidden="true" />
+      {/* White page into the dark footer over a wavy edge, mirroring the
+          footer's wavy bottom edge */}
+      <div className="h-24 md:h-40" aria-hidden="true" />
+      <svg
+        className="block w-full"
+        style={{ height: 'clamp(40px, 5vw, 80px)', marginBottom: '-1px' }}
+        viewBox="0 0 402 56"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <path d="M0 34 C 60 56, 150 58, 200 44 C 214 40, 206 30, 236 28 C 300 24, 360 20, 402 14 L 402 56 L 0 56 Z" fill="#3e4663" />
+      </svg>
       <LandingFooter />
     </div>
   )

@@ -734,7 +734,7 @@ function AuthForm() {
     </section>
 
     {/* Professionals: yellow band with dark blobs */}
-    {(proNote || landing.about.story?.text) && (
+    {proNote && (
       <section className="sf-pro-band">
         <span className="sf-blob sf-blob--pro-a" aria-hidden="true" />
         <span className="sf-blob sf-blob--pro-b" aria-hidden="true" />
@@ -754,17 +754,22 @@ function AuthForm() {
             </div>
           </div>
         )}
-
-        {/* Desktop only: "Wer steht hinter Remy?" */}
-        {landing.about.story?.text && (
-          <div className="sf-story">
-            {landing.about.story.title && <h2 className="sf-story-title">{landing.about.story.title}</h2>}
-            <p className="sf-body">{renderLandingText(landing.about.story.text, 'about-story')}</p>
-          </div>
-        )}
       </section>
     )}
-    <div className="sf-pro-gap" aria-hidden="true" />
+
+    {/* "Wer steht hinter Remy?": its own band — pale blue, navy type,
+        a yellow blob as the accent */}
+    {landing.about.story?.text && (
+      <section className="sf-story-band" aria-labelledby="sf-story-title">
+        <span className="sf-blob sf-blob--story" aria-hidden="true" />
+        <div className="sf-story">
+          {landing.about.story.title && (
+            <h2 id="sf-story-title" className="sf-story-title">{landing.about.story.title}</h2>
+          )}
+          <p className="sf-body">{renderLandingText(landing.about.story.text, 'about-story')}</p>
+        </div>
+      </section>
+    )}
 
     {/* Swiss band: flat blue, white cross, the "für die Schweiz" note */}
     {swissNote && (
