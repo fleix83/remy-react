@@ -25,6 +25,55 @@ export class ModerationService {
     return data || []
   }
 
+  /** Placeholder author of kept post shells (migration 037) — never listed or deletable. */
+  static readonly DELETED_USER_ID = '00000000-0000-4000-8000-00000000de1e'
+
+  /** Calls the `admin-users` edge function; errors carry the function's code. */
+  private async invokeAdminUsers<T>(body: Record<string, unknown>, fallback: string): Promise<T> {
+    const { data, error } = await supabase.functions.invoke('admin-users', { body })
+    if (error) {
+      let code = fallback
+      const ctx = (error as { context?: Response }).context
+      if (ctx && typeof ctx.json === 'function') {
+        try {
+          const payload = await ctx.json()
+          if (payload?.error) code = payload.error
+        } catch { /* non-JSON error body */ }
+      }
+      throw new Error(code)
+    }
+    return data as T
+  }
+
+  /**
+   * Admin only: create a user via the `admin-users` edge function.
+   * With a password the account is confirmed right away; without one the
+   * user gets an e-mail invitation to set their own password. Throws an
+   * Error whose message is the function's error code (e.g. 'email_taken').
+   */
+  async createUser(input: { email: string; username: string; password?: string }): Promise<{ id: string; invited: boolean }> {
+    return this.invokeAdminUsers<{ id: string; invited: boolean }>(
+      { action: 'create', ...input, redirectTo: `${window.location.origin}/reset-password` },
+      'create_failed',
+    )
+  }
+
+  /** Admin only: how much content a user has (for the delete confirmation). */
+  async getUserContentCounts(userId: string): Promise<{ posts: number; comments: number; messages: number }> {
+    const { data, error } = await supabase.rpc('admin_user_content_counts', { target: userId })
+    if (error) throw error
+    return data as { posts: number; comments: number; messages: number }
+  }
+
+  /**
+   * Admin only: delete a user via the `admin-users` edge function. Their posts
+   * are deleted, or kept as empty shells when others commented; their comments
+   * are blanked; messages are deleted (migration 037).
+   */
+  async deleteUser(userId: string): Promise<void> {
+    await this.invokeAdminUsers({ action: 'delete', userId }, 'delete_failed')
+  }
+
   async updateUserRole(userId: string, newRole: 'user' | 'moderator' | 'admin'): Promise<void> {
     const { error } = await supabase
       .rpc('update_user_role', {

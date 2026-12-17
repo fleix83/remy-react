@@ -42,7 +42,38 @@
     "roleChangeError": "Error changing the user role",
     "bannedToast": "User banned",
     "unbannedToast": "User unbanned",
-    "banError": "Error banning/unbanning the user"
+    "banError": "Error banning/unbanning the user",
+    "new": {
+      "create": "New user",
+      "createTitle": "Create a user",
+      "email": "Email",
+      "username": "Username",
+      "password": "Initial password (optional)",
+      "passwordHint": "Leave empty: the user gets an email invitation and sets their own password. With a password the account is active right away.",
+      "role": "Role",
+      "submit": "Create user",
+      "cancel": "Cancel",
+      "created": "User created.",
+      "invited": "Invitation sent.",
+      "roleFailed": "User created, but the role could not be set.",
+      "err_invalid_email": "Please enter a valid email address.",
+      "err_invalid_username": "The username must be 2 to 50 characters long.",
+      "err_weak_password": "The password must be at least 8 characters long.",
+      "err_username_taken": "This username is already taken.",
+      "err_email_taken": "An account already exists for this email address.",
+      "err_forbidden": "Only admins can create users.",
+      "err_create_failed": "The user could not be created."
+    },
+    "remove": {
+      "delete": "Delete user",
+      "deleteConfirm": "Permanently delete {{name}}?\n\nPosts: {{posts}} · Comments: {{comments}} · Messages: {{messages}}\n\nPosts without comments from others are deleted. Posts with comments from others stay as \"Post deleted\" so the comments are kept. Comments are blanked, messages deleted. This cannot be undone.",
+      "deleteConfirmLabel": "Delete permanently",
+      "deleted": "User deleted.",
+      "err_delete_failed": "The user could not be deleted.",
+      "err_cannot_delete_self": "You can't delete your own account here.",
+      "err_cannot_delete_placeholder": "This placeholder account cannot be deleted.",
+      "countsError": "The user's content could not be counted."
+    }
   },
   "categories": {
     "title": "Categories",

@@ -54,7 +54,7 @@ const ConfirmDialog: React.FC = () => {
           visible ? 'translate-y-0 opacity-100 scale-100' : 'translate-y-2 opacity-0 scale-[0.96]'
         }`}
       >
-        <p id="confirm-dialog-message" className="mb-5 text-left text-base font-semibold text-[var(--post-title)]">
+        <p id="confirm-dialog-message" className="mb-5 whitespace-pre-line text-left text-base font-semibold text-[var(--post-title)]">
           {message}
         </p>
 

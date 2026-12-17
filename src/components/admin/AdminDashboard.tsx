@@ -11,8 +11,11 @@ import TherapistsTab from './TherapistsTab'
 import CategoriesTab from './CategoriesTab'
 import CmsTab from './CmsTab'
 import SeoTab from './SeoTab'
+import CreateUserForm from './CreateUserForm'
 import type { User } from '../../types/database.types'
 import { toast } from '../../stores/toast.store'
+import { confirmDialog } from '../../stores/confirm.store'
+import { useAuthStore } from '../../stores/auth.store'
 
 interface ModerationStats {
   totalUsers: number
@@ -44,6 +47,8 @@ const AdminDashboard: React.FC = () => {
   const [users, setUsers] = useState<User[]>([])
   const [loading, setLoading] = useState(true)
   const [activeTab, setActiveTab] = useState<TabId>('overview')
+  const [showCreateUser, setShowCreateUser] = useState(false)
+  const currentUserId = useAuthStore((s) => s.user?.id)
   const moderationService = new ModerationService()
 
   useEffect(() => {
@@ -61,7 +66,8 @@ const AdminDashboard: React.FC = () => {
       ])
       
       setStats(statsData)
-      setUsers(usersData)
+      // The "Gelöschter User" placeholder (migration 037) is not a real account.
+      setUsers(usersData.filter((u) => u.id !== ModerationService.DELETED_USER_ID))
     } catch (error) {
       console.error('Error loading dashboard data:', error)
     } finally {
@@ -92,6 +98,32 @@ const AdminDashboard: React.FC = () => {
     } catch (error) {
       console.error('Error banning/unbanning user:', error)
       toast.error(t('users.banError'))
+    }
+  }
+
+  const handleDeleteUser = async (user: User) => {
+    let counts
+    try {
+      counts = await moderationService.getUserContentCounts(user.id)
+    } catch (error) {
+      console.error('Error counting user content:', error)
+      toast.error(t('users.remove.countsError'))
+      return
+    }
+    const confirmed = await confirmDialog({
+      message: t('users.remove.deleteConfirm', { name: user.username, ...counts }),
+      confirmLabel: t('users.remove.deleteConfirmLabel'),
+      danger: true,
+    })
+    if (!confirmed) return
+    try {
+      await moderationService.deleteUser(user.id)
+      setUsers((prev) => prev.filter((u) => u.id !== user.id))
+      toast.success(t('users.remove.deleted'))
+      loadDashboardData()
+    } catch (error) {
+      const code = error instanceof Error ? error.message : 'delete_failed'
+      toast.error(t(`users.remove.err_${code}`, { defaultValue: t('users.remove.err_delete_failed') }))
     }
   }
 
@@ -189,9 +221,26 @@ const AdminDashboard: React.FC = () => {
         {activeTab === 'users' && (
           <div className="overflow-hidden rounded-lg border border-black/15 bg-white">
             <div className="flex items-center justify-between border-b border-black/15 px-6 py-4">
-              <h2 className="text-base font-bold text-black">{t('users.title')}</h2>
-              <span className="rounded-full bg-black/5 px-2.5 py-0.5 text-xs font-semibold text-black">{users.length}</span>
+              <div className="flex items-center gap-3">
+                <h2 className="text-base font-bold text-black">{t('users.title')}</h2>
+                <span className="rounded-full bg-black/5 px-2.5 py-0.5 text-xs font-semibold text-black">{users.length}</span>
+              </div>
+              {permissions.isAdmin && !showCreateUser && (
+                <button
+                  type="button"
+                  onClick={() => setShowCreateUser(true)}
+                  className="rounded-lg bg-black px-4 py-2 text-sm font-semibold text-white hover:bg-black/80"
+                >
+                  + {t('users.new.create')}
+                </button>
+              )}
             </div>
+            {permissions.isAdmin && showCreateUser && (
+              <CreateUserForm
+                onCreated={() => { setShowCreateUser(false); loadDashboardData() }}
+                onCancel={() => setShowCreateUser(false)}
+              />
+            )}
             <div className="overflow-x-auto">
               <table className="min-w-full">
                 <thead>
@@ -275,6 +324,19 @@ const AdminDashboard: React.FC = () => {
                               <option value="moderator">{t('users.roleModerator')}</option>
                               <option value="admin">{t('users.roleAdmin')}</option>
                             </select>
+                            {user.id !== currentUserId && (
+                              <button
+                                type="button"
+                                onClick={() => handleDeleteUser(user)}
+                                className="ml-auto rounded-lg p-1.5 text-black hover:bg-red-50 hover:text-red-700"
+                                title={t('users.remove.delete')}
+                                aria-label={`${t('users.remove.delete')}: ${user.username}`}
+                              >
+                                <svg className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={1.8} viewBox="0 0 24 24" aria-hidden="true">
+                                  <path strokeLinecap="round" strokeLinejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0" />
+                                </svg>
+                              </button>
+                            )}
                           </div>
                         </td>
                       )}

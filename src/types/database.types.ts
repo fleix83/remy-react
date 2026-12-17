@@ -779,6 +779,10 @@ export type Database = {
         Args: { target_user_id: string; new_role: string }
         Returns: undefined
       }
+      admin_user_content_counts: {
+        Args: { target: string }
+        Returns: Json
+      }
     }
     Enums: {
       access_role: "all" | "user" | "moderator" | "admin"

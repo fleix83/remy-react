@@ -42,7 +42,38 @@
     "roleChangeError": "Errore durante la modifica del ruolo dell'utente",
     "bannedToast": "Utente bloccato",
     "unbannedToast": "Utente sbloccato",
-    "banError": "Errore durante il blocco/sblocco dell'utente"
+    "banError": "Errore durante il blocco/sblocco dell'utente",
+    "new": {
+      "create": "Nuovo utente",
+      "createTitle": "Crea un utente",
+      "email": "E-mail",
+      "username": "Nome utente",
+      "password": "Password iniziale (facoltativa)",
+      "passwordHint": "Lascia vuoto: l'utente riceve un invito via e-mail e sceglie la propria password. Con una password l'account è subito attivo.",
+      "role": "Ruolo",
+      "submit": "Crea utente",
+      "cancel": "Annulla",
+      "created": "Utente creato.",
+      "invited": "Invito inviato.",
+      "roleFailed": "Utente creato, ma non è stato possibile assegnare il ruolo.",
+      "err_invalid_email": "Inserisci un indirizzo e-mail valido.",
+      "err_invalid_username": "Il nome utente deve avere da 2 a 50 caratteri.",
+      "err_weak_password": "La password deve avere almeno 8 caratteri.",
+      "err_username_taken": "Questo nome utente è già in uso.",
+      "err_email_taken": "Esiste già un account per questo indirizzo e-mail.",
+      "err_forbidden": "Solo gli admin possono creare utenti.",
+      "err_create_failed": "Non è stato possibile creare l'utente."
+    },
+    "remove": {
+      "delete": "Elimina utente",
+      "deleteConfirm": "Eliminare definitivamente {{name}}?\n\nContributi: {{posts}} · Commenti: {{comments}} · Messaggi: {{messages}}\n\nI contributi senza commenti di altri vengono eliminati. Quelli con commenti di altri restano come «Contributo eliminato», così i commenti vengono conservati. I commenti vengono svuotati, i messaggi eliminati. L'operazione è irreversibile.",
+      "deleteConfirmLabel": "Elimina definitivamente",
+      "deleted": "Utente eliminato.",
+      "err_delete_failed": "Non è stato possibile eliminare l'utente.",
+      "err_cannot_delete_self": "Non puoi eliminare qui il tuo account.",
+      "err_cannot_delete_placeholder": "Questo account segnaposto non può essere eliminato.",
+      "countsError": "Impossibile contare i contenuti dell'utente."
+    }
   },
   "categories": {
     "title": "Categorie",
