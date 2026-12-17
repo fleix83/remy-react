@@ -2,7 +2,8 @@ import React, { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuthStore } from '../../stores/auth.store'
 import { useTranslation } from 'react-i18next'
-import LandingFooter from '../layout/LandingFooter'
+import AuthScreen, { AuthNotice, AuthBackLink } from './AuthScreen'
+import { authStyles } from './authStyles'
 
 const ResetPassword: React.FC = () => {
   const navigate = useNavigate()
@@ -63,88 +64,52 @@ const ResetPassword: React.FC = () => {
   }
 
   return (
-    <>
-    <div className="min-h-screen flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8" style={{ backgroundColor: '#d5f4da' }}>
-      <div className="max-w-md w-full" style={{ padding: '9px' }}>
-        <div className="text-center mb-8">
-          <p className="font-body text-[18px]" style={{ color: '#144220', marginBottom: '24px' }}>
-            {t('reset.title')}
-          </p>
+    <AuthScreen subtitle={t('reset.title')}>
+      <form onSubmit={handleSubmit} className="flex w-full flex-col items-center" style={{ gap: 16 }}>
+        <div style={authStyles.field}>
+          <label htmlFor="new-password" style={authStyles.label}>{t('reset.newPassword')}</label>
+          <input
+            id="new-password"
+            name="newPassword"
+            type="password"
+            autoComplete="new-password"
+            required
+            minLength={6}
+            className={authStyles.inputClass}
+            style={authStyles.input}
+            placeholder="••••••••"
+            value={newPassword}
+            onChange={(e) => setNewPassword(e.target.value)}
+          />
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div>
-            <label htmlFor="new-password" className="block text-sm font-medium mb-1 text-left" style={{ color: '#144220' }}>
-              {t('reset.newPassword')}
-            </label>
-            <input
-              id="new-password"
-              name="newPassword"
-              type="password"
-              required
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:border-transparent bg-white"
-              placeholder="••••••••"
-              value={newPassword}
-              onChange={(e) => setNewPassword(e.target.value)}
-              minLength={6}
-            />
-          </div>
+        <div style={authStyles.field}>
+          <label htmlFor="confirm-password" style={authStyles.label}>{t('reset.confirmPassword')}</label>
+          <input
+            id="confirm-password"
+            name="confirmPassword"
+            type="password"
+            autoComplete="new-password"
+            required
+            minLength={6}
+            className={authStyles.inputClass}
+            style={authStyles.input}
+            placeholder="••••••••"
+            value={confirmPassword}
+            onChange={(e) => setConfirmPassword(e.target.value)}
+          />
+        </div>
 
-          <div>
-            <label htmlFor="confirm-password" className="block text-sm font-medium mb-1 text-left" style={{ color: '#144220' }}>
-              {t('reset.confirmPassword')}
-            </label>
-            <input
-              id="confirm-password"
-              name="confirmPassword"
-              type="password"
-              required
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:border-transparent bg-white"
-              placeholder="••••••••"
-              value={confirmPassword}
-              onChange={(e) => setConfirmPassword(e.target.value)}
-              minLength={6}
-            />
-          </div>
+        {error && <AuthNotice error>{error}</AuthNotice>}
+        {message && <AuthNotice>{message}</AuthNotice>}
 
-          {error && (
-            <div className="rounded-lg p-4 bg-red-50 border border-red-200 text-red-700">
-              {error}
-            </div>
-          )}
+        <button type="submit" disabled={loading} className="disabled:opacity-50 hover:opacity-90" style={authStyles.submit}>
+          {loading ? t('common:loading') : t('reset.submit')}
+        </button>
 
-          {message && (
-            <div className="rounded-lg p-4 bg-green-50 border border-green-200 text-green-700">
-              {message}
-            </div>
-          )}
-
-          <button
-            type="submit"
-            disabled={loading}
-            className="w-full py-3 text-white font-medium text-lg rounded-lg transition-colors disabled:opacity-50"
-            style={{ backgroundColor: 'var(--primary)' }}
-            onMouseEnter={(e) => !loading && (e.currentTarget.style.opacity = '0.9')}
-            onMouseLeave={(e) => e.currentTarget.style.opacity = '1'}
-          >
-            {loading ? t('common:loading') : t('reset.submit')}
-          </button>
-
-          <div className="text-center mt-4">
-            <button
-              type="button"
-              onClick={() => navigate('/?login=true')}
-              className="font-body text-[16px] underline"
-              style={{ color: 'var(--primary)' }}
-            >
-              {t('backToLogin')}
-            </button>
-          </div>
-        </form>
-      </div>
-    </div>
-    <LandingFooter />
-    </>
+        <AuthBackLink onClick={() => navigate('/?login=true')}>{t('backToLogin')}</AuthBackLink>
+      </form>
+    </AuthScreen>
   )
 }
 
