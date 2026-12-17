@@ -757,11 +757,10 @@ function AuthForm() {
       </section>
     )}
 
-    {/* "Wer steht hinter Remy?": its own band — pale blue, navy type,
-        a yellow blob as the accent */}
+    {/* "Wer steht hinter Remy?": its own band — rose, blue type, large
+        soft yellow blobs behind (CSS pseudo-elements) */}
     {landing.about.story?.text && (
       <section className="sf-story-band" aria-labelledby="sf-story-title">
-        <span className="sf-blob sf-blob--story" aria-hidden="true" />
         <div className="sf-story">
           {landing.about.story.title && (
             <h2 id="sf-story-title" className="sf-story-title">{landing.about.story.title}</h2>
@@ -782,7 +781,17 @@ function AuthForm() {
     )}
 
     {/* Snow photo; the footer follows directly */}
-    <img className="sf-snow" src="/images/dark/snow.jpg" alt="" width={402} height={285} loading="lazy" decoding="async" />
+    <img
+      className="sf-snow"
+      src="/images/dark/snow-900.jpg"
+      srcSet="/images/dark/snow-900.jpg 900w, /images/dark/snow-2000.jpg 2000w"
+      sizes="100vw"
+      alt=""
+      width={2000}
+      height={924}
+      loading="lazy"
+      decoding="async"
+    />
 
     <LandingFooter variant="sunflower" />
   </div>
