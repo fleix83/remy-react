@@ -73,7 +73,8 @@
       "err_cannot_delete_self": "You can't delete your own account here.",
       "err_cannot_delete_placeholder": "This placeholder account cannot be deleted.",
       "countsError": "The user's content could not be counted."
-    }
+    },
+    "colPosts": "Posts"
   },
   "categories": {
     "title": "Categories",

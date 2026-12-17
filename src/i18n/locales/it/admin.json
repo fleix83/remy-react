@@ -73,7 +73,8 @@
       "err_cannot_delete_self": "Non puoi eliminare qui il tuo account.",
       "err_cannot_delete_placeholder": "Questo account segnaposto non può essere eliminato.",
       "countsError": "Impossibile contare i contenuti dell'utente."
-    }
+    },
+    "colPosts": "Contributi"
   },
   "categories": {
     "title": "Categorie",

@@ -73,7 +73,8 @@
       "err_cannot_delete_self": "Du kannst dein eigenes Konto hier nicht löschen.",
       "err_cannot_delete_placeholder": "Dieser Platzhalter kann nicht gelöscht werden.",
       "countsError": "Die Inhalte des Users konnten nicht gezählt werden."
-    }
+    },
+    "colPosts": "Beiträge"
   },
   "categories": {
     "title": "Kategorien",

@@ -73,7 +73,8 @@
       "err_cannot_delete_self": "Tu ne peux pas supprimer ton propre compte ici.",
       "err_cannot_delete_placeholder": "Ce compte générique ne peut pas être supprimé.",
       "countsError": "Impossible de compter les contenus de l'utilisateur."
-    }
+    },
+    "colPosts": "Publications"
   },
   "categories": {
     "title": "Catégories",

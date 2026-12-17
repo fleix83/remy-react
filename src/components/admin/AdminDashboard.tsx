@@ -45,6 +45,7 @@ const AdminDashboard: React.FC = () => {
   const permissions = usePermissions()
   const [stats, setStats] = useState<ModerationStats | null>(null)
   const [users, setUsers] = useState<User[]>([])
+  const [postCounts, setPostCounts] = useState<Map<string, number>>(new Map())
   const [loading, setLoading] = useState(true)
   const [activeTab, setActiveTab] = useState<TabId>('overview')
   const [showCreateUser, setShowCreateUser] = useState(false)
@@ -60,10 +61,15 @@ const AdminDashboard: React.FC = () => {
   const loadDashboardData = async () => {
     try {
       setLoading(true)
-      const [statsData, usersData] = await Promise.all([
+      const [statsData, usersData, counts] = await Promise.all([
         moderationService.getModerationStats(),
-        moderationService.getUsers(50, 0)
+        moderationService.getUsers(50, 0),
+        moderationService.getPostCountsByUser().catch((e) => {
+          console.error('Error loading post counts:', e)
+          return new Map<string, number>()
+        })
       ])
+      setPostCounts(counts)
       
       setStats(statsData)
       // The "Gelöschter User" placeholder (migration 037) is not a real account.
@@ -245,7 +251,8 @@ const AdminDashboard: React.FC = () => {
               <table className="min-w-full">
                 <thead>
                   <tr className="border-b border-black/15 bg-black/[0.03]">
-                    <th className="px-4 py-3 text-left text-xs font-semibold text-black/60 uppercase tracking-wider">{t('users.colUser')}</th>
+                    <th className="w-56 px-4 py-3 text-left text-xs font-semibold text-black/60 uppercase tracking-wider">{t('users.colUser')}</th>
+                    <th className="w-24 px-4 py-3 text-center text-xs font-semibold text-black/60 uppercase tracking-wider">{t('users.colPosts')}</th>
                     <th className="px-4 py-3 text-left text-xs font-semibold text-black/60 uppercase tracking-wider">{t('users.colRole')}</th>
                     <th className="px-4 py-3 text-left text-xs font-semibold text-black/60 uppercase tracking-wider">{t('users.colStatus')}</th>
                     <th className="px-4 py-3 text-left text-xs font-semibold text-black/60 uppercase tracking-wider">{t('users.colRegistered')}</th>
@@ -270,6 +277,9 @@ const AdminDashboard: React.FC = () => {
                             <div className="text-sm text-black/60">ID: {user.id.slice(0, 8)}...</div>
                           </div>
                         </div>
+                      </td>
+                      <td className="px-4 py-4 whitespace-nowrap text-center text-sm font-semibold tabular-nums text-black">
+                        {postCounts.get(user.id) ?? 0}
                       </td>
                       <td className="px-4 py-4 whitespace-nowrap">
                         <span className={`inline-flex px-2 py-1 text-xs font-semibold rounded-full ${

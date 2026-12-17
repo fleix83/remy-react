@@ -14,6 +14,20 @@ export class ModerationService {
     return data || []
   }
 
+  /** Number of submitted (non-draft, active) posts per user id — admin overview. */
+  async getPostCountsByUser(): Promise<Map<string, number>> {
+    const { data, error } = await supabase
+      .from('posts')
+      .select('user_id')
+      .eq('is_active', true)
+      .eq('is_draft', false)
+      .limit(20000)
+    if (error) throw error
+    const counts = new Map<string, number>()
+    for (const row of data ?? []) counts.set(row.user_id, (counts.get(row.user_id) ?? 0) + 1)
+    return counts
+  }
+
   async getUsersByRole(role: 'user' | 'moderator' | 'admin'): Promise<User[]> {
     const { data, error } = await supabase
       .from('users')
