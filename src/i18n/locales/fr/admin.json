@@ -72,7 +72,8 @@
     "inactiveTitle": "Inactif",
     "colorSaveError": "Erreur lors de l'enregistrement de la couleur (migration 022 déjà appliquée ?)",
     "explainerButton": "Modifier l'explication",
-    "namePlaceholderEn": "Nom EN"
+    "namePlaceholderEn": "Nom EN",
+    "explainerEmpty": "Pas encore d'explication. Ajouter"
   },
   "designations": {
     "title": "Professionnel",

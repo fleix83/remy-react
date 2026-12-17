@@ -332,7 +332,7 @@ const TherapistSelector: React.FC<TherapistSelectorProps> = ({
                   </div>
                   {inline && (postCounts?.get(therapist.id) ?? 0) > 0 && (
                     <span
-                      className="order-last ml-auto inline-flex items-center gap-1.5 text-sm font-medium text-black flex-shrink-0"
+                      className="order-last ml-auto inline-flex items-center gap-1.5 text-sm font-medium text-[var(--primary)] flex-shrink-0"
                       title={t('selector.postCount', { count: postCounts!.get(therapist.id) })}
                     >
                       <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={1.8} aria-hidden="true">

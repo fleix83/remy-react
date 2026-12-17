@@ -72,7 +72,8 @@
     "inactiveTitle": "Inaktiv",
     "colorSaveError": "Fehler beim Speichern der Farbe (Migration 022 schon eingespielt?)",
     "explainerButton": "Erklärung bearbeiten",
-    "namePlaceholderEn": "Name EN"
+    "namePlaceholderEn": "Name EN",
+    "explainerEmpty": "Noch keine Erklärung. Hinzufügen"
   },
   "designations": {
     "title": "Fachperson",

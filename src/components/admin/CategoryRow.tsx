@@ -129,6 +129,25 @@ const CategoryRow: React.FC<CategoryRowProps> = ({ category, onUpdate }) => {
           />
         </div>
       </div>
+
+      {/* Explainer text (German) shown in the row; click to edit all 4 languages */}
+      <button
+        type="button"
+        onClick={() => setExplainerOpen(true)}
+        className="block w-full px-2 pb-4 pt-1 text-left hover:bg-black/[0.03]"
+        title={t('categoryRow.explainerButton')}
+      >
+        <div className="ml-12 max-w-4xl">
+          <div className="text-xs font-semibold uppercase text-black/60">{t('categories.colExplainer')}</div>
+          {category.description_de ? (
+            <p className="mt-1 whitespace-pre-line text-sm leading-relaxed text-black">
+              {category.description_de}
+            </p>
+          ) : (
+            <p className="mt-1 text-sm text-black/60 underline">{t('categoryRow.explainerEmpty')}</p>
+          )}
+        </div>
+      </button>
     </div>
 
     <CategoryExplainerModal
