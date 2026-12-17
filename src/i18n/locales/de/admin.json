@@ -62,7 +62,10 @@
       "err_username_taken": "Dieser Username ist schon vergeben.",
       "err_email_taken": "Für diese E-Mail-Adresse gibt es schon ein Konto.",
       "err_forbidden": "Nur Admins können User anlegen.",
-      "err_create_failed": "Der User konnte nicht angelegt werden."
+      "err_create_failed": "Der User konnte nicht angelegt werden.",
+      "therapist": "Therapeut:in (verifiziert)",
+      "therapistHint": "Kein eigener Rollentyp: Das Konto wird als verifizierte:r Therapeut:in markiert (blauer Name mit Häkchen) und kann zusätzlich User, Moderator:in oder Admin sein. Nur ankreuzen, wenn du die Person geprüft hast.",
+      "therapistFailed": "User angelegt, aber die Therapeut:innen-Markierung konnte nicht gesetzt werden."
     },
     "remove": {
       "delete": "User löschen",
@@ -74,7 +77,11 @@
       "err_cannot_delete_placeholder": "Dieser Platzhalter kann nicht gelöscht werden.",
       "countsError": "Die Inhalte des Users konnten nicht gezählt werden."
     },
-    "colPosts": "Beiträge"
+    "colPosts": "Beiträge",
+    "therapistToggleTitle": "Als verifizierte:r Therapeut:in markieren",
+    "therapistMarked": "Als Therapeut:in markiert.",
+    "therapistUnmarked": "Therapeut:innen-Markierung entfernt.",
+    "therapistToggleError": "Die Markierung konnte nicht geändert werden."
   },
   "categories": {
     "title": "Kategorien",

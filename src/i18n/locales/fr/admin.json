@@ -62,7 +62,10 @@
       "err_username_taken": "Ce nom d'utilisateur est déjà pris.",
       "err_email_taken": "Un compte existe déjà pour cette adresse e-mail.",
       "err_forbidden": "Seuls les admins peuvent créer des utilisateurs.",
-      "err_create_failed": "L'utilisateur n'a pas pu être créé."
+      "err_create_failed": "L'utilisateur n'a pas pu être créé.",
+      "therapist": "Thérapeute (vérifié·e)",
+      "therapistHint": "Ce n'est pas un rôle distinct : le compte est marqué comme thérapeute vérifié·e (nom en bleu avec coche) et peut en plus être utilisateur, modérateur ou admin. Ne coche que si tu as vérifié la personne.",
+      "therapistFailed": "Utilisateur créé, mais le marquage thérapeute n'a pas pu être appliqué."
     },
     "remove": {
       "delete": "Supprimer l'utilisateur",
@@ -74,7 +77,11 @@
       "err_cannot_delete_placeholder": "Ce compte générique ne peut pas être supprimé.",
       "countsError": "Impossible de compter les contenus de l'utilisateur."
     },
-    "colPosts": "Publications"
+    "colPosts": "Publications",
+    "therapistToggleTitle": "Marquer comme thérapeute vérifié·e",
+    "therapistMarked": "Marqué·e comme thérapeute.",
+    "therapistUnmarked": "Marquage thérapeute retiré.",
+    "therapistToggleError": "Le marquage n'a pas pu être modifié."
   },
   "categories": {
     "title": "Catégories",

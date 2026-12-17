@@ -20,6 +20,7 @@ const CreateUserForm: React.FC<CreateUserFormProps> = ({ onCreated, onCancel }) 
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
   const [role, setRole] = useState<Role>('user')
+  const [isTherapist, setIsTherapist] = useState(false)
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
@@ -40,6 +41,14 @@ const CreateUserForm: React.FC<CreateUserFormProps> = ({ onCreated, onCancel }) 
           await moderationService.updateUserRole(id, role)
         } catch {
           toast.error(t('users.new.roleFailed'))
+        }
+      }
+      // "Therapeut:in" is not a role but the verified-therapist flag.
+      if (isTherapist) {
+        try {
+          await moderationService.setTherapistVerified(id, true)
+        } catch {
+          toast.error(t('users.new.therapistFailed'))
         }
       }
       toast.success(invited ? t('users.new.invited') : t('users.new.created'))
@@ -76,6 +85,18 @@ const CreateUserForm: React.FC<CreateUserFormProps> = ({ onCreated, onCancel }) 
             <option value="moderator">{t('users.roleModerator')}</option>
             <option value="admin">{t('users.roleAdmin')}</option>
           </select>
+        </label>
+        <label className="flex items-start gap-3 md:col-span-2">
+          <input
+            type="checkbox"
+            checked={isTherapist}
+            onChange={(e) => setIsTherapist(e.target.checked)}
+            className="mt-0.5 h-5 w-5 cursor-pointer rounded border-black/25 accent-black"
+          />
+          <span>
+            <span className="block text-sm font-semibold text-black">{t('users.new.therapist')}</span>
+            <span className="mt-0.5 block text-xs leading-relaxed text-black/60">{t('users.new.therapistHint')}</span>
+          </span>
         </label>
       </div>
 

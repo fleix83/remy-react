@@ -783,6 +783,10 @@ export type Database = {
         Args: { target: string }
         Returns: Json
       }
+      admin_set_therapist_verified: {
+        Args: { target: string; verified: boolean }
+        Returns: undefined
+      }
     }
     Enums: {
       access_role: "all" | "user" | "moderator" | "admin"

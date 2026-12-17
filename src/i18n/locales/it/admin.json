@@ -62,7 +62,10 @@
       "err_username_taken": "Questo nome utente è già in uso.",
       "err_email_taken": "Esiste già un account per questo indirizzo e-mail.",
       "err_forbidden": "Solo gli admin possono creare utenti.",
-      "err_create_failed": "Non è stato possibile creare l'utente."
+      "err_create_failed": "Non è stato possibile creare l'utente.",
+      "therapist": "Terapeuta (verificato/a)",
+      "therapistHint": "Non è un ruolo a sé: l'account viene contrassegnato come terapeuta verificato/a (nome blu con spunta) e può essere anche utente, moderatore o admin. Seleziona solo se hai verificato la persona.",
+      "therapistFailed": "Utente creato, ma non è stato possibile impostare il contrassegno di terapeuta."
     },
     "remove": {
       "delete": "Elimina utente",
@@ -74,7 +77,11 @@
       "err_cannot_delete_placeholder": "Questo account segnaposto non può essere eliminato.",
       "countsError": "Impossibile contare i contenuti dell'utente."
     },
-    "colPosts": "Contributi"
+    "colPosts": "Contributi",
+    "therapistToggleTitle": "Contrassegna come terapeuta verificato/a",
+    "therapistMarked": "Contrassegnato/a come terapeuta.",
+    "therapistUnmarked": "Contrassegno di terapeuta rimosso.",
+    "therapistToggleError": "Non è stato possibile modificare il contrassegno."
   },
   "categories": {
     "title": "Categorie",

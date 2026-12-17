@@ -62,7 +62,10 @@
       "err_username_taken": "This username is already taken.",
       "err_email_taken": "An account already exists for this email address.",
       "err_forbidden": "Only admins can create users.",
-      "err_create_failed": "The user could not be created."
+      "err_create_failed": "The user could not be created.",
+      "therapist": "Therapist (verified)",
+      "therapistHint": "Not a separate role: the account is marked as a verified therapist (blue name with checkmark) and can also be a user, moderator or admin. Only tick this if you have checked the person.",
+      "therapistFailed": "User created, but the therapist mark could not be set."
     },
     "remove": {
       "delete": "Delete user",
@@ -74,7 +77,11 @@
       "err_cannot_delete_placeholder": "This placeholder account cannot be deleted.",
       "countsError": "The user's content could not be counted."
     },
-    "colPosts": "Posts"
+    "colPosts": "Posts",
+    "therapistToggleTitle": "Mark as verified therapist",
+    "therapistMarked": "Marked as therapist.",
+    "therapistUnmarked": "Therapist mark removed.",
+    "therapistToggleError": "The mark could not be changed."
   },
   "categories": {
     "title": "Categories",

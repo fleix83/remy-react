@@ -72,6 +72,12 @@ export class ModerationService {
     )
   }
 
+  /** Admin only: mark / unmark an account as verified therapist (migration 038). */
+  async setTherapistVerified(userId: string, verified: boolean): Promise<void> {
+    const { error } = await supabase.rpc('admin_set_therapist_verified', { target: userId, verified })
+    if (error) throw error
+  }
+
   /** Admin only: how much content a user has (for the delete confirmation). */
   async getUserContentCounts(userId: string): Promise<{ posts: number; comments: number; messages: number }> {
     const { data, error } = await supabase.rpc('admin_user_content_counts', { target: userId })

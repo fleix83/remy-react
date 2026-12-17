@@ -107,6 +107,20 @@ const AdminDashboard: React.FC = () => {
     }
   }
 
+  const handleTherapistToggle = async (user: User) => {
+    const verified = !user.therapist_verified_at
+    try {
+      await moderationService.setTherapistVerified(user.id, verified)
+      setUsers((prev) => prev.map((u) => (
+        u.id === user.id ? { ...u, therapist_verified_at: verified ? new Date().toISOString() : null } : u
+      )))
+      toast.success(verified ? t('users.therapistMarked') : t('users.therapistUnmarked'))
+    } catch (error) {
+      console.error('Error toggling therapist verification:', error)
+      toast.error(t('users.therapistToggleError'))
+    }
+  }
+
   const handleDeleteUser = async (user: User) => {
     let counts
     try {
@@ -334,6 +348,18 @@ const AdminDashboard: React.FC = () => {
                               <option value="moderator">{t('users.roleModerator')}</option>
                               <option value="admin">{t('users.roleAdmin')}</option>
                             </select>
+                            <label
+                              className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-2 py-1 text-xs font-semibold text-black hover:bg-black/5"
+                              title={t('users.therapistToggleTitle')}
+                            >
+                              <input
+                                type="checkbox"
+                                checked={!!user.therapist_verified_at}
+                                onChange={() => handleTherapistToggle(user)}
+                                className="h-4 w-4 cursor-pointer rounded border-black/25 accent-black"
+                              />
+                              {t('users.roleTherapist')}
+                            </label>
                             {user.id !== currentUserId && (
                               <button
                                 type="button"
