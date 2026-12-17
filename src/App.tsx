@@ -40,6 +40,54 @@ export const HIN_PERSONAL_EMAIL_RE = /^[a-z]+(-[a-z]+)*(\.[a-z]+(-[a-z]+)*)+@hin
 
 
 
+/* TEST: soft gradient transitions between the landing's colour bands
+   instead of hard edges. Set to false to go back to hard edges. */
+const SOFT_TRANSITIONS = true
+
+// Smootherstep easing: no visible start/end of the colour change.
+const ease = (x: number) => x * x * x * (x * (x * 6 - 15) + 10)
+const mix = (a: string, b: string, k: number) =>
+  `color-mix(in oklab, ${b} ${(k * 100).toFixed(1)}%, ${a})`
+
+/**
+ * A soft, optionally tilted transition band between two colour sections.
+ * The gradient runs at `tilt` degrees off horizontal; its colour change is
+ * placed so the top edge stays pure `from` and the bottom edge pure `to`
+ * across the full width (needs tan(tilt) < height / width — the band is tall
+ * enough for the small tilts used here). Stops follow smootherstep. `bright`
+ * routes contrasting pairs (blue ↔ yellow / rose) through light tints of
+ * both colours instead of a grey midpoint.
+ */
+const blend = (
+  from: string,
+  to: string,
+  opts: { tilt?: number; bright?: boolean; className?: string } = {},
+) => {
+  if (!SOFT_TRANSITIONS) return null
+  const tilt = opts.tilt ?? 0
+  const rad = (Math.abs(tilt) * Math.PI) / 180
+  const start = `(100vw * ${Math.sin(rad).toFixed(4)})`
+  const end = `(var(--blend-h) * ${Math.cos(rad).toFixed(4)})`
+  // light tint of the target colour (a blend of both would go grey)
+  const light = `color-mix(in oklab, ${to} 35%, #ffffff)`
+  const colorAt = (p: number) => {
+    if (!opts.bright) return mix(from, to, ease(p))
+    return p <= 0.5 ? mix(from, light, ease(p * 2)) : mix(light, to, ease((p - 0.5) * 2))
+  }
+  const N = 16
+  const stops = Array.from({ length: N + 1 }, (_, i) => {
+    const p = i / N
+    return `${colorAt(p)} calc(${start} + (${end} - ${start}) * ${p.toFixed(4)})`
+  })
+  return (
+    <div
+      className={opts.className ? `sf-blend ${opts.className}` : 'sf-blend'}
+      aria-hidden="true"
+      style={{ backgroundImage: `linear-gradient(${180 + tilt}deg, ${from} 0, ${stops.join(', ')}, ${to} 100%)` }}
+    />
+  )
+}
+
 function App() {
   const [showCreatePostDialog, setShowCreatePostDialog] = useState(false)
   const { user, userProfile, loading, completeOnboarding, checkUsernameAvailable } = useAuthStore()
@@ -301,7 +349,7 @@ function AuthForm() {
   const swissNote = landing.about.notes?.[0]
 
   return (
-    <div className="landing-page" style={rootStyle}>
+    <div className={SOFT_TRANSITIONS ? 'landing-page sf-soft' : 'landing-page'} style={rootStyle}>
       <SeoHead page="landing" path="/" />
       <OrgJsonLd />
       {/* Language switcher — lets anonymous visitors override browser detection.
@@ -700,12 +748,14 @@ function AuthForm() {
         lighter blue band with the intro; the promises + register CTA follow
         on the dark blue, then the yellow professionals' band, the Swiss band
         and the footer. */}
-    {welcomeScreen && (
+    {welcomeScreen && !SOFT_TRANSITIONS && (
       <svg className="sf-wave" viewBox="0 0 402 56" preserveAspectRatio="none" aria-hidden="true">
         <path d="M0 34 C 60 56, 150 58, 200 44 C 214 40, 206 30, 236 28 C 300 24, 360 20, 402 14 L 402 56 L 0 56 Z" />
       </svg>
     )}
     </div>
+
+    {welcomeScreen && blend('#5068c8', '#5482ff', { tilt: -4, className: 'sf-blend--hero' })}
 
     <section className="sf-intro-band" aria-label={landing.about.title || undefined}>
       <span className="sf-blob sf-blob--intro" aria-hidden="true" />
@@ -715,6 +765,8 @@ function AuthForm() {
         ))}
       </div>
     </section>
+
+    {blend('#5482ff', '#5068c8', { tilt: 6 })}
 
     {/* Promises + register CTA on the dark blue */}
     <section className="sf-about">
@@ -732,6 +784,8 @@ function AuthForm() {
         </div>
       )}
     </section>
+
+    {blend('#5068c8', '#ffe799', { tilt: -7, bright: true })}
 
     {/* Professionals: yellow band with dark blobs */}
     {proNote && (
@@ -757,6 +811,21 @@ function AuthForm() {
       </section>
     )}
 
+    {blend('#ffe799', '#5482ff', { tilt: 5, bright: true })}
+
+    {/* Swiss band: flat blue, white cross, the "für die Schweiz" note */}
+    {swissNote && (
+      <section className="sf-swiss">
+        <div className="sf-swiss-inner">
+          <img className="sf-kreuz" src="/images/sunflower/kreuz.svg" alt="" width={80} height={80} loading="lazy" decoding="async" />
+          <p className="sf-body">{renderLandingText(swissNote, 'about-swiss')}</p>
+        </div>
+      </section>
+    )}
+
+
+    {blend('#5482ff', '#f8c7c5', { tilt: -6, bright: true })}
+
     {/* "Wer steht hinter Remy?": its own band — rose, blue type, large
         soft yellow blobs behind (CSS pseudo-elements) */}
     {landing.about.story?.text && (
@@ -770,17 +839,10 @@ function AuthForm() {
       </section>
     )}
 
-    {/* Swiss band: flat blue, white cross, the "für die Schweiz" note */}
-    {swissNote && (
-      <section className="sf-swiss">
-        <div className="sf-swiss-inner">
-          <img className="sf-kreuz" src="/images/sunflower/kreuz.svg" alt="" width={80} height={80} loading="lazy" decoding="async" />
-          <p className="sf-body">{renderLandingText(swissNote, 'about-swiss')}</p>
-        </div>
-      </section>
-    )}
 
-    {/* Snow photo; the footer follows directly */}
+    {/* Snow photo; the footer follows directly. With soft transitions the
+        rose of the story band fades into the top of the photo. */}
+    <div className={SOFT_TRANSITIONS ? 'sf-snow-wrap sf-snow-wrap--blend' : 'sf-snow-wrap'}>
     <img
       className="sf-snow"
       src="/images/dark/snow-900.jpg"
@@ -792,6 +854,7 @@ function AuthForm() {
       loading="lazy"
       decoding="async"
     />
+    </div>
 
     <LandingFooter variant="sunflower" />
   </div>
