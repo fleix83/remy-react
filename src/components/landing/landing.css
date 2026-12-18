@@ -198,6 +198,12 @@
   border-radius: 12px;
   background: var(--rl-tint);
 }
+.rl-features li:nth-child(2) {
+  background: #fff4d1;
+}
+.rl-features li:nth-child(3) {
+  background: #ffcbcb;
+}
 .rl-features svg {
   display: block;
   width: 30px;
