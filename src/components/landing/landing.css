@@ -457,6 +457,18 @@
 .rl-footer a:hover {
   opacity: 0.7;
 }
+/* Desktop: the footer is a panel as wide as the main column */
+@media (min-width: 768px) {
+  .rl-footer {
+    width: var(--rl-col);
+    margin: 0 auto 24px;
+    padding: 56px 56px 60px;
+    border-radius: 12px;
+  }
+  .rl-footer-inner {
+    width: auto;
+  }
+}
 @media (max-width: 767px) {
   .rl-footer {
     padding: 48px 0 56px;
