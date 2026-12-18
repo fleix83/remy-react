@@ -301,16 +301,20 @@ function LandingPage() {
       )}
 
       <footer className="rl-footer">
-        <span className="rl-logo">
-          <span className="rl-wordmark">REMY</span>
-          <span className="rl-claim">{t('brandClaim')}</span>
-        </span>
-        <p>{about.paragraphs[2]}</p>
-        <nav>
-          <a href={footer.aboutHref}>{footer.aboutLabel}</a>
-          <a href={footer.impressumHref}>{footer.impressumLabel}</a>
-          <a href={footer.datenschutzHref}>{footer.datenschutzLabel}</a>
-        </nav>
+        <div className="rl-footer-inner">
+          <div className="rl-footer-brand">
+            <span className="rl-logo">
+              <span className="rl-wordmark">REMY</span>
+              <span className="rl-claim">{t('brandClaim')}</span>
+            </span>
+            <p>{about.paragraphs[2]}</p>
+          </div>
+          <nav>
+            <a href={footer.aboutHref}>{footer.aboutLabel}</a>
+            <a href={footer.impressumHref}>{footer.impressumLabel}</a>
+            <a href={footer.datenschutzHref}>{footer.datenschutzLabel}</a>
+          </nav>
+        </div>
       </footer>
     </div>
   )

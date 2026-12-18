@@ -415,29 +415,38 @@
   }
 }
 
-/* Footer: navbar logo, claim and links, centred on the forum's light blue */
+/* Footer: navbar logo + claim on the left, links in a column beside them */
 .rl-footer {
-  padding: 72px 24px 80px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 20px;
+  padding: 64px 0 72px;
   background: var(--rl-tint);
   color: var(--rl-ink);
   font-size: 16px;
-  text-align: center;
+}
+.rl-footer-inner {
+  width: var(--rl-col);
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 32px 96px;
+}
+.rl-footer-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
 }
 .rl-footer p {
   max-width: 34ch;
   font-weight: 600;
   line-height: 1.4;
-  text-wrap: balance;
 }
 .rl-footer nav {
+  padding-top: 14px;
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px 28px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
 }
 .rl-footer a {
   color: inherit;
@@ -447,4 +456,12 @@
 }
 .rl-footer a:hover {
   opacity: 0.7;
+}
+@media (max-width: 767px) {
+  .rl-footer {
+    padding: 48px 0 56px;
+  }
+  .rl-footer nav {
+    padding-top: 0;
+  }
 }
