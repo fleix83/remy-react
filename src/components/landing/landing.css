@@ -414,3 +414,22 @@
     display: none;
   }
 }
+
+/* Footer on the landing: the shared footer in the forum's light blue, with
+   the blue logo, no wavy edge and no "Made by" strip. */
+.rl .landing-footer.landing-footer--sunflower {
+  background: var(--rl-tint) !important;
+}
+.rl .landing-footer.landing-footer--sunflower::after,
+.rl .sf-madeby {
+  display: none;
+}
+.rl .landing-footer--sunflower .landing-footer-logo {
+  filter: none !important;
+}
+.rl .landing-footer--sunflower .landing-footer-claim {
+  color: var(--rl-ink) !important;
+}
+.rl .landing-footer--sunflower .landing-footer-links {
+  color: var(--rl-blue) !important;
+}
