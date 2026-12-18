@@ -2,10 +2,9 @@ import { useState, Fragment } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { useAuthStore } from '../../stores/auth.store'
-import { useLandingContent } from '../../hooks/useSiteContent'
+import { useLandingContent, useFooterContent } from '../../hooks/useSiteContent'
 import { renderLandingText } from '../../utils/renderRemy'
 import LanguageSwitcher from '../ui/LanguageSwitcher'
-import LandingFooter from '../layout/LandingFooter'
 import SeoHead from '../seo/SeoHead'
 import OrgJsonLd from '../seo/OrgJsonLd'
 import './landing.css'
@@ -57,6 +56,7 @@ function LandingPage() {
 
   const { login, register } = useAuthStore()
   const { content: landing } = useLandingContent()
+  const { content: footer } = useFooterContent()
   const { t } = useTranslation()
   const { t: tAuth } = useTranslation('auth')
 
@@ -300,7 +300,18 @@ function LandingPage() {
         </main>
       )}
 
-      <LandingFooter variant="sunflower" />
+      <footer className="rl-footer">
+        <span className="rl-logo">
+          <span className="rl-wordmark">REMY</span>
+          <span className="rl-claim">{t('brandClaim')}</span>
+        </span>
+        <p>{about.paragraphs[2]}</p>
+        <nav>
+          <a href={footer.aboutHref}>{footer.aboutLabel}</a>
+          <a href={footer.impressumHref}>{footer.impressumLabel}</a>
+          <a href={footer.datenschutzHref}>{footer.datenschutzLabel}</a>
+        </nav>
+      </footer>
     </div>
   )
 }
