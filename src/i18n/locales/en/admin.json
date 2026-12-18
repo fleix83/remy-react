@@ -81,7 +81,23 @@
     "therapistToggleTitle": "Mark as verified therapist",
     "therapistMarked": "Marked as therapist.",
     "therapistUnmarked": "Therapist mark removed.",
-    "therapistToggleError": "The mark could not be changed."
+    "therapistToggleError": "The mark could not be changed.",
+    "email": {
+      "action": "Change email",
+      "title": "Change login email of {{name}}",
+      "current": "Current:",
+      "unknown": "unknown",
+      "hint": "Emergency use only: when someone has lost access to their old address and can no longer log in. The new address applies immediately; no confirmation is sent. Check first that the request really comes from the account owner. They can then set a new password via “Forgot password”.",
+      "newPlaceholder": "New email address",
+      "save": "Set email",
+      "confirm": "Change the login email of {{name}} to {{email}}?",
+      "confirmLabel": "Change",
+      "therapistWarning": "If the new address isn't a personal HIN address, the therapist verification is removed. You can set it again afterwards.",
+      "changed": "Email address changed.",
+      "err_invalid_email": "Invalid email address.",
+      "err_email_taken": "This email address is already in use.",
+      "err_email_failed": "Couldn't change the email."
+    }
   },
   "categories": {
     "title": "Categories",

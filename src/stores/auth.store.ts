@@ -19,6 +19,9 @@ interface AuthState {
   updateProfile: (updates: Partial<UserProfile>) => Promise<void>
   resetPassword: (email: string) => Promise<void>
   updatePassword: (newPassword: string) => Promise<void>
+  verifyCurrentPassword: (password: string) => Promise<void>
+  changeEmail: (newEmail: string, currentPassword: string) => Promise<void>
+  changePassword: (currentPassword: string, newPassword: string) => Promise<void>
   loadUserProfile: () => Promise<void>
   completeOnboarding: (username: string) => Promise<void>
   checkUsernameAvailable: (username: string) => Promise<boolean>
@@ -203,6 +206,54 @@ export const useAuthStore = create<AuthState>((set, get) => ({
     })
 
     if (error) throw error
+  },
+
+  /**
+   * Re-checks the signed-in user's password before a sensitive account change
+   * (an open session alone must not be enough to move the account elsewhere).
+   * Throws Error('wrong_password') on a mismatch.
+   */
+  verifyCurrentPassword: async (password: string) => {
+    const email = get().user?.email
+    if (!email) throw new Error('not_authenticated')
+    const { error } = await supabase.auth.signInWithPassword({ email, password })
+    if (error) {
+      throw new Error(/invalid login credentials/i.test(error.message) ? 'wrong_password' : error.message)
+    }
+  },
+
+  /**
+   * Changes the login e-mail. Supabase sends a confirmation link to the new
+   * address; the change only takes effect once it is clicked. With
+   * "Secure email change" turned off (see docs/email.md) the old address does
+   * not have to confirm, so users who lost access to it can still switch.
+   */
+  changeEmail: async (newEmail: string, currentPassword: string) => {
+    const current = get().user?.email?.toLowerCase()
+    const next = newEmail.trim().toLowerCase()
+    if (next === current) throw new Error('same_email')
+    await get().verifyCurrentPassword(currentPassword)
+    const { data, error } = await supabase.auth.updateUser(
+      { email: next },
+      { emailRedirectTo: `${import.meta.env.VITE_SITE_URL || window.location.origin}/auth/callback` },
+    )
+    if (error) {
+      if (/already.*(registered|exists)|email_exists/i.test(error.message)) throw new Error('email_taken')
+      if (/security purposes|rate limit/i.test(error.message)) throw new Error('rate_limited')
+      throw error
+    }
+    if (data.user) set({ user: data.user })
+  },
+
+  /** Changes the password after re-checking the current one. */
+  changePassword: async (currentPassword: string, newPassword: string) => {
+    await get().verifyCurrentPassword(currentPassword)
+    const { error } = await supabase.auth.updateUser({ password: newPassword })
+    if (error) {
+      if (/different from the old/i.test(error.message)) throw new Error('same_password')
+      if (/weak|at least/i.test(error.message)) throw new Error('weak_password')
+      throw error
+    }
   },
 
   completeOnboarding: async (username: string) => {

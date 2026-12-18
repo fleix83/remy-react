@@ -128,5 +128,32 @@
     "rejected": "Deine Anfrage wurde abgelehnt.",
     "contactModeration": "Bei Fragen melde dich bitte bei der Moderation.",
     "viewProfile": "Therapeutenprofil ansehen"
+  },
+  "account": {
+    "title": "Login-Daten",
+    "email": "E-Mail-Adresse",
+    "changeEmail": "E-Mail ändern",
+    "newEmail": "Neue E-Mail-Adresse",
+    "currentPassword": "Aktuelles Passwort",
+    "sendConfirmation": "Bestätigungslink senden",
+    "emailHint": "Wir schicken einen Bestätigungslink an die neue Adresse. Erst wenn du ihn anklickst, gilt die neue Adresse für den Login.",
+    "emailSent": "Bestätigungslink an {{email}} gesendet. Bitte prüfe auch den Spam-Ordner.",
+    "emailPending": "Bestätigung ausstehend für {{email}}",
+    "therapistWarning": "Hinweis: Wechselst du auf eine Adresse, die keine persönliche HIN-Adresse ist, wird deine Verifizierung als Therapeut:in aufgehoben.",
+    "password": "Passwort",
+    "changePassword": "Passwort ändern",
+    "newPassword": "Neues Passwort",
+    "confirmPassword": "Neues Passwort wiederholen",
+    "passwordRule": "Mindestens 8 Zeichen.",
+    "savePassword": "Passwort speichern",
+    "passwordChanged": "Dein Passwort wurde geändert.",
+    "err_wrong_password": "Das aktuelle Passwort stimmt nicht.",
+    "err_same_email": "Das ist bereits deine E-Mail-Adresse.",
+    "err_email_taken": "Diese E-Mail-Adresse wird bereits verwendet.",
+    "err_rate_limited": "Bitte warte einen Moment und versuche es dann erneut.",
+    "err_mismatch": "Die neuen Passwörter stimmen nicht überein.",
+    "err_same_password": "Das neue Passwort muss sich vom bisherigen unterscheiden.",
+    "err_weak_password": "Das Passwort ist zu schwach. Bitte wähle ein längeres Passwort.",
+    "err_generic": "Das hat nicht geklappt. Bitte versuche es erneut."
   }
 }

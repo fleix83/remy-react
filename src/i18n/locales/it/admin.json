@@ -81,7 +81,23 @@
     "therapistToggleTitle": "Contrassegna come terapeuta verificato/a",
     "therapistMarked": "Contrassegnato/a come terapeuta.",
     "therapistUnmarked": "Contrassegno di terapeuta rimosso.",
-    "therapistToggleError": "Non è stato possibile modificare il contrassegno."
+    "therapistToggleError": "Non è stato possibile modificare il contrassegno.",
+    "email": {
+      "action": "Modifica e-mail",
+      "title": "Modifica l'e-mail di accesso di {{name}}",
+      "current": "Attuale:",
+      "unknown": "sconosciuto",
+      "hint": "Solo in caso di emergenza: se qualcuno non ha più accesso al vecchio indirizzo e non riesce più ad accedere. Il nuovo indirizzo vale subito, non viene inviata alcuna conferma. Verifica prima che la richiesta provenga davvero dalla persona. Potrà poi impostare una nuova password tramite «Password dimenticata».",
+      "newPlaceholder": "Nuovo indirizzo e-mail",
+      "save": "Imposta e-mail",
+      "confirm": "Cambiare l'e-mail di accesso di {{name}} in {{email}}?",
+      "confirmLabel": "Modifica",
+      "therapistWarning": "Se il nuovo indirizzo non è un indirizzo HIN personale, la verifica come terapeuta verrà revocata. Potrai reimpostarla in seguito.",
+      "changed": "Indirizzo e-mail modificato.",
+      "err_invalid_email": "Indirizzo e-mail non valido.",
+      "err_email_taken": "Questo indirizzo e-mail è già in uso.",
+      "err_email_failed": "Impossibile modificare l'e-mail."
+    }
   },
   "categories": {
     "title": "Categorie",

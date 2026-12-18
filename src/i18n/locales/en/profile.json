@@ -128,5 +128,32 @@
     "rejected": "Your request was declined.",
     "contactModeration": "If you have questions, please contact the moderation team.",
     "viewProfile": "View therapist profile"
+  },
+  "account": {
+    "title": "Login details",
+    "email": "Email address",
+    "changeEmail": "Change email",
+    "newEmail": "New email address",
+    "currentPassword": "Current password",
+    "sendConfirmation": "Send confirmation link",
+    "emailHint": "We'll send a confirmation link to the new address. It only becomes your login once you click it.",
+    "emailSent": "Confirmation link sent to {{email}}. Please also check your spam folder.",
+    "emailPending": "Confirmation pending for {{email}}",
+    "therapistWarning": "Note: if you switch to an address that isn't a personal HIN address, your therapist verification will be removed.",
+    "password": "Password",
+    "changePassword": "Change password",
+    "newPassword": "New password",
+    "confirmPassword": "Repeat new password",
+    "passwordRule": "At least 8 characters.",
+    "savePassword": "Save password",
+    "passwordChanged": "Your password has been changed.",
+    "err_wrong_password": "The current password is incorrect.",
+    "err_same_email": "That's already your email address.",
+    "err_email_taken": "This email address is already in use.",
+    "err_rate_limited": "Please wait a moment and try again.",
+    "err_mismatch": "The new passwords don't match.",
+    "err_same_password": "The new password must differ from the current one.",
+    "err_weak_password": "The password is too weak. Please choose a longer one.",
+    "err_generic": "That didn't work. Please try again."
   }
 }
