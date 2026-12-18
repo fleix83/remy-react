@@ -81,7 +81,23 @@
     "therapistToggleTitle": "Marquer comme thérapeute vérifié·e",
     "therapistMarked": "Marqué·e comme thérapeute.",
     "therapistUnmarked": "Marquage thérapeute retiré.",
-    "therapistToggleError": "Le marquage n'a pas pu être modifié."
+    "therapistToggleError": "Le marquage n'a pas pu être modifié.",
+    "email": {
+      "action": "Modifier l'e-mail",
+      "title": "Modifier l'e-mail de connexion de {{name}}",
+      "current": "Actuel :",
+      "unknown": "inconnu",
+      "hint": "Uniquement en cas d'urgence : si quelqu'un n'a plus accès à son ancienne adresse et ne peut plus se connecter. La nouvelle adresse est valable immédiatement, aucune confirmation n'est envoyée. Vérifie d'abord que la demande vient bien de la personne. Elle pourra ensuite définir un nouveau mot de passe via « Mot de passe oublié ».",
+      "newPlaceholder": "Nouvelle adresse e-mail",
+      "save": "Définir l'e-mail",
+      "confirm": "Changer l'e-mail de connexion de {{name}} en {{email}} ?",
+      "confirmLabel": "Modifier",
+      "therapistWarning": "Si la nouvelle adresse n'est pas une adresse HIN personnelle, la vérification de thérapeute sera retirée. Tu pourras la rétablir ensuite.",
+      "changed": "Adresse e-mail modifiée.",
+      "err_invalid_email": "Adresse e-mail invalide.",
+      "err_email_taken": "Cette adresse e-mail est déjà utilisée.",
+      "err_email_failed": "Impossible de modifier l'e-mail."
+    }
   },
   "categories": {
     "title": "Catégories",

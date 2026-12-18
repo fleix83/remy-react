@@ -46,3 +46,20 @@ Standard-Site-URL.
   `https://staging.remyforum.ch/**` und `https://remyforum.ch/**` eintragen.
 - Im Repo (`supabase/config.toml`, nur lokal relevant) stehen bisher nur
   `remyforum.ch`, `www.remyforum.ch` und `localhost`.
+
+## E-Mail-Adresse ändern (seit 2026-12-18)
+
+- User ändern ihre Adresse in den Profil-Einstellungen unter «Login-Daten».
+  Zuerst wird das aktuelle Passwort geprüft, dann schickt Supabase einen
+  Bestätigungslink an die **neue** Adresse.
+- Damit nur die neue Adresse bestätigen muss, im Dashboard ausschalten:
+  Authentication → Providers → Email → **Secure email change**. Ist es an,
+  geht der Link an beide Adressen und wer die alte nicht mehr hat, bleibt
+  hängen. (`supabase/config.toml`: `double_confirm_changes = false`, gilt nur
+  lokal.)
+- Notfall (alte Adresse weg und ausgeloggt): Admin → Users → Brief-Symbol.
+  Setzt die neue Adresse sofort als bestätigt, ohne Mail. Danach setzt die
+  Person über «Passwort vergessen» ein neues Passwort.
+- Wechsel auf eine Nicht-HIN-Adresse hebt die Therapeuten-Verifizierung auf
+  (Trigger `on_auth_user_email_changed`), auch bei von Hand verifizierten
+  Accounts. Die Admin-Checkbox kann sie wieder setzen.

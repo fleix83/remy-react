@@ -128,5 +128,32 @@
     "rejected": "Ta demande a été refusée.",
     "contactModeration": "Pour toute question, contacte la modération.",
     "viewProfile": "Voir le profil de thérapeute"
+  },
+  "account": {
+    "title": "Données de connexion",
+    "email": "Adresse e-mail",
+    "changeEmail": "Modifier l'e-mail",
+    "newEmail": "Nouvelle adresse e-mail",
+    "currentPassword": "Mot de passe actuel",
+    "sendConfirmation": "Envoyer le lien de confirmation",
+    "emailHint": "Nous envoyons un lien de confirmation à la nouvelle adresse. Elle ne sera valable pour la connexion qu'après avoir cliqué dessus.",
+    "emailSent": "Lien de confirmation envoyé à {{email}}. Vérifie aussi le dossier spam.",
+    "emailPending": "Confirmation en attente pour {{email}}",
+    "therapistWarning": "Remarque : si tu passes à une adresse qui n'est pas une adresse HIN personnelle, ta vérification en tant que thérapeute sera retirée.",
+    "password": "Mot de passe",
+    "changePassword": "Modifier le mot de passe",
+    "newPassword": "Nouveau mot de passe",
+    "confirmPassword": "Répéter le nouveau mot de passe",
+    "passwordRule": "Au moins 8 caractères.",
+    "savePassword": "Enregistrer le mot de passe",
+    "passwordChanged": "Ton mot de passe a été modifié.",
+    "err_wrong_password": "Le mot de passe actuel est incorrect.",
+    "err_same_email": "C'est déjà ton adresse e-mail.",
+    "err_email_taken": "Cette adresse e-mail est déjà utilisée.",
+    "err_rate_limited": "Merci de patienter un instant, puis réessaie.",
+    "err_mismatch": "Les nouveaux mots de passe ne correspondent pas.",
+    "err_same_password": "Le nouveau mot de passe doit être différent de l'ancien.",
+    "err_weak_password": "Le mot de passe est trop faible. Choisis un mot de passe plus long.",
+    "err_generic": "Cela n'a pas fonctionné. Réessaie."
   }
 }

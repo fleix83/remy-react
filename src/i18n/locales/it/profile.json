@@ -128,5 +128,32 @@
     "rejected": "La tua richiesta è stata rifiutata.",
     "contactModeration": "Per domande, contatta la moderazione.",
     "viewProfile": "Vedi il profilo terapeuta"
+  },
+  "account": {
+    "title": "Dati di accesso",
+    "email": "Indirizzo e-mail",
+    "changeEmail": "Modifica e-mail",
+    "newEmail": "Nuovo indirizzo e-mail",
+    "currentPassword": "Password attuale",
+    "sendConfirmation": "Invia link di conferma",
+    "emailHint": "Inviamo un link di conferma al nuovo indirizzo. Sarà valido per l'accesso solo dopo averlo cliccato.",
+    "emailSent": "Link di conferma inviato a {{email}}. Controlla anche la cartella spam.",
+    "emailPending": "Conferma in sospeso per {{email}}",
+    "therapistWarning": "Nota: se passi a un indirizzo che non è un indirizzo HIN personale, la tua verifica come terapeuta verrà revocata.",
+    "password": "Password",
+    "changePassword": "Modifica password",
+    "newPassword": "Nuova password",
+    "confirmPassword": "Ripeti la nuova password",
+    "passwordRule": "Almeno 8 caratteri.",
+    "savePassword": "Salva password",
+    "passwordChanged": "La tua password è stata modificata.",
+    "err_wrong_password": "La password attuale non è corretta.",
+    "err_same_email": "Questo è già il tuo indirizzo e-mail.",
+    "err_email_taken": "Questo indirizzo e-mail è già in uso.",
+    "err_rate_limited": "Attendi un momento e riprova.",
+    "err_mismatch": "Le nuove password non coincidono.",
+    "err_same_password": "La nuova password deve essere diversa da quella attuale.",
+    "err_weak_password": "La password è troppo debole. Scegline una più lunga.",
+    "err_generic": "Non ha funzionato. Riprova."
   }
 }

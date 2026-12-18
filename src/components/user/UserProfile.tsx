@@ -6,6 +6,7 @@ import UserAvatar from './UserAvatar'
 import ProfileHeader from './ProfileHeader'
 import ProfileSettings from './ProfileSettings'
 import BlockedUsers from './BlockedUsers'
+import AccountSettings from './AccountSettings'
 import UserContent from './UserContent'
 import TherapistProfileCard from './TherapistProfileCard'
 import AvatarService from '../../services/avatar.service'
@@ -102,6 +103,7 @@ const UserProfile: React.FC = () => {
         {showSettings && (
           <div className="mt-6 space-y-6">
             <ProfileSettings isEditing={true} onEditingChange={() => setShowSettings(false)} />
+            <AccountSettings />
             <BlockedUsers />
           </div>
         )}

@@ -12,6 +12,7 @@ import CategoriesTab from './CategoriesTab'
 import CmsTab from './CmsTab'
 import SeoTab from './SeoTab'
 import CreateUserForm from './CreateUserForm'
+import AdminEmailForm from './AdminEmailForm'
 import type { User } from '../../types/database.types'
 import { toast } from '../../stores/toast.store'
 import { confirmDialog } from '../../stores/confirm.store'
@@ -49,6 +50,7 @@ const AdminDashboard: React.FC = () => {
   const [loading, setLoading] = useState(true)
   const [activeTab, setActiveTab] = useState<TabId>('overview')
   const [showCreateUser, setShowCreateUser] = useState(false)
+  const [emailEditUserId, setEmailEditUserId] = useState<string | null>(null)
   const currentUserId = useAuthStore((s) => s.user?.id)
   const moderationService = new ModerationService()
 
@@ -277,7 +279,8 @@ const AdminDashboard: React.FC = () => {
                 </thead>
                 <tbody className="divide-y divide-black/10">
                   {users.map((user) => (
-                    <tr key={user.id} className="bg-white hover:bg-black/[0.03]">
+                    <React.Fragment key={user.id}>
+                    <tr className="bg-white hover:bg-black/[0.03]">
                       <td className="px-4 py-4 whitespace-nowrap text-left">
                         <div className="flex items-center">
                           <div className="mr-3">
@@ -360,11 +363,23 @@ const AdminDashboard: React.FC = () => {
                               />
                               {t('users.roleTherapist')}
                             </label>
+                            <button
+                              type="button"
+                              onClick={() => setEmailEditUserId(emailEditUserId === user.id ? null : user.id)}
+                              className={`${user.id === currentUserId ? 'ml-auto ' : ''}rounded-lg p-1.5 text-black hover:bg-black/5`}
+                              title={t('users.email.action')}
+                              aria-label={`${t('users.email.action')}: ${user.username}`}
+                              aria-expanded={emailEditUserId === user.id}
+                            >
+                              <svg className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={1.8} viewBox="0 0 24 24" aria-hidden="true">
+                                <path strokeLinecap="round" strokeLinejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+                              </svg>
+                            </button>
                             {user.id !== currentUserId && (
                               <button
                                 type="button"
                                 onClick={() => handleDeleteUser(user)}
-                                className="ml-auto rounded-lg p-1.5 text-black hover:bg-red-50 hover:text-red-700"
+                                className="rounded-lg p-1.5 text-black hover:bg-red-50 hover:text-red-700"
                                 title={t('users.remove.delete')}
                                 aria-label={`${t('users.remove.delete')}: ${user.username}`}
                               >
@@ -377,6 +392,22 @@ const AdminDashboard: React.FC = () => {
                         </td>
                       )}
                     </tr>
+                    {permissions.isAdmin && emailEditUserId === user.id && (
+                      <tr className="bg-black/[0.03]">
+                        <td colSpan={6}>
+                          <AdminEmailForm
+                            userId={user.id}
+                            username={user.username}
+                            isTherapist={!!user.therapist_verified_at}
+                            onDone={(changed) => {
+                              setEmailEditUserId(null)
+                              if (changed) loadDashboardData()
+                            }}
+                          />
+                        </td>
+                      </tr>
+                    )}
+                    </React.Fragment>
                   ))}
                 </tbody>
               </table>

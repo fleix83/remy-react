@@ -94,6 +94,19 @@ export class ModerationService {
     await this.invokeAdminUsers({ action: 'delete', userId }, 'delete_failed')
   }
 
+  /** Admin only: current login e-mail of an account (and a pending new one). */
+  async getUserEmail(userId: string): Promise<{ email: string | null; newEmail: string | null }> {
+    return this.invokeAdminUsers({ action: 'get_email', userId }, 'email_failed')
+  }
+
+  /**
+   * Admin only: set a new login e-mail directly (confirmed, no mail sent).
+   * For users who lost access to their mailbox and cannot log in.
+   */
+  async setUserEmail(userId: string, email: string): Promise<void> {
+    await this.invokeAdminUsers({ action: 'set_email', userId, email }, 'email_failed')
+  }
+
   async updateUserRole(userId: string, newRole: 'user' | 'moderator' | 'admin'): Promise<void> {
     const { error } = await supabase
       .rpc('update_user_role', {

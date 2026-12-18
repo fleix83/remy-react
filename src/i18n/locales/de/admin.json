@@ -81,7 +81,23 @@
     "therapistToggleTitle": "Als verifizierte:r Therapeut:in markieren",
     "therapistMarked": "Als Therapeut:in markiert.",
     "therapistUnmarked": "Therapeut:innen-Markierung entfernt.",
-    "therapistToggleError": "Die Markierung konnte nicht geändert werden."
+    "therapistToggleError": "Die Markierung konnte nicht geändert werden.",
+    "email": {
+      "action": "E-Mail ändern",
+      "title": "Login-E-Mail von {{name}} ändern",
+      "current": "Aktuell:",
+      "unknown": "unbekannt",
+      "hint": "Nur für den Notfall: wenn jemand keinen Zugriff mehr auf die alte Adresse hat und sich nicht mehr einloggen kann. Die neue Adresse gilt sofort, es wird keine Bestätigung verschickt. Prüfe vorher, dass die Anfrage wirklich von der Person stammt. Danach kann sie über «Passwort vergessen» ein neues Passwort setzen.",
+      "newPlaceholder": "Neue E-Mail-Adresse",
+      "save": "E-Mail setzen",
+      "confirm": "Login-E-Mail von {{name}} auf {{email}} ändern?",
+      "confirmLabel": "Ändern",
+      "therapistWarning": "Ist die neue Adresse keine persönliche HIN-Adresse, wird die Therapeuten-Verifizierung aufgehoben. Du kannst sie danach wieder setzen.",
+      "changed": "E-Mail-Adresse geändert.",
+      "err_invalid_email": "Ungültige E-Mail-Adresse.",
+      "err_email_taken": "Diese E-Mail-Adresse wird bereits verwendet.",
+      "err_email_failed": "E-Mail konnte nicht geändert werden."
+    }
   },
   "categories": {
     "title": "Kategorien",

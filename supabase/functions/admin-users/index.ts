@@ -18,6 +18,15 @@
 // "Beitrag gelöscht" shells when others commented, comments blanked,
 // messages/blocks deleted, profile removed), then the auth user is deleted.
 // Admins cannot delete themselves or the "Gelöschter User" placeholder.
+//
+// action 'get_email' — { userId }: returns the account's current login e-mail
+// (public.users has no e-mail column), for the admin's change-email form.
+//
+// action 'set_email' — { userId, email }: recovery for users who lost access
+// to their mailbox AND are logged out. Sets the new address directly as
+// confirmed (no mail is sent); the admin is responsible for checking that the
+// request really comes from the account owner. The on_auth_user_email_changed
+// trigger still revokes therapist verification for non-HIN addresses.
 
 import { createClient } from 'npm:@supabase/supabase-js@2'
 
@@ -91,6 +100,27 @@ Deno.serve(async (req) => {
       return json({ error: 'delete_failed', message: authError.message }, 500)
     }
     return json({ deleted: userId, summary })
+  }
+
+  if (body.action === 'get_email' || body.action === 'set_email') {
+    const userId = typeof body.userId === 'string' ? body.userId : ''
+    if (!UUID_RE.test(userId) || userId === PLACEHOLDER_ID) return json({ error: 'invalid_user' }, 400)
+
+    if (body.action === 'get_email') {
+      const { data, error } = await admin.auth.admin.getUserById(userId)
+      if (error || !data?.user) return json({ error: 'invalid_user' }, 404)
+      return json({ email: data.user.email ?? null, newEmail: data.user.new_email ?? null })
+    }
+
+    const email = typeof body.email === 'string' ? body.email.trim().toLowerCase() : ''
+    if (!EMAIL_RE.test(email)) return json({ error: 'invalid_email' }, 400)
+    const { error } = await admin.auth.admin.updateUserById(userId, { email, email_confirm: true })
+    if (error) {
+      const code = /already.*(registered|exists)|email_exists/i.test(error.message) ? 'email_taken' : 'email_failed'
+      console.error('admin-users set_email:', error.message)
+      return json({ error: code, message: error.message }, code === 'email_taken' ? 409 : 500)
+    }
+    return json({ id: userId, email })
   }
 
   if (body.action !== undefined && body.action !== 'create') {
