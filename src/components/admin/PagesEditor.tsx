@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { DocumentsService } from '../../services/documents.service'
-import type { Document, DocumentSection } from '../../types/database.types'
-import { CmsField, CmsSection, CmsSaveBar } from './CmsField'
+import type { Document, DocumentExample, DocumentSection } from '../../types/database.types'
+import { CmsField, CmsSection, CmsSaveBar, cmsInputClass } from './CmsField'
 import { draftsEqual } from '../../utils/draftsEqual'
 
 const documentsService = new DocumentsService()
@@ -13,6 +13,15 @@ const PAGE_SLUGS: ReadonlyArray<readonly [string, string]> = [
   ['datenschutz', 'Datenschutz'],
   ['about', 'Über Remy'],
   ['therapists', 'Therapeut:innen'],
+  ['community-guidelines', 'Community-Richtlinien'],
+]
+
+/** Pages whose sections carry good / bad examples (shown on the public page). */
+const SLUGS_WITH_EXAMPLES = new Set(['community-guidelines'])
+
+const EXAMPLE_GROUPS: ReadonlyArray<readonly [DocumentExample['type'], string, string]> = [
+  ['positive', 'Positive Beispiele', 'Positives Beispiel'],
+  ['negative', 'Negative Beispiele', 'Negatives Beispiel'],
 ]
 
 interface PageDraft {
@@ -86,6 +95,14 @@ const PageEditorBody: React.FC<{ slug: string }> = ({ slug }) => {
   const setSection = (index: number, patch: Partial<DocumentSection>) =>
     setDraft((d) => d && { ...d, sections: d.sections.map((s, i) => (i === index ? { ...s, ...patch } : s)) })
 
+  const setExamples = (index: number, update: (examples: DocumentExample[]) => DocumentExample[]) =>
+    setDraft((d) => d && {
+      ...d,
+      sections: d.sections.map((s, i) => (i === index ? { ...s, examples: update(s.examples ?? []) } : s)),
+    })
+
+  const withExamples = SLUGS_WITH_EXAMPLES.has(slug)
+
   const addSection = () =>
     setDraft((d) => d && {
       ...d,
@@ -113,11 +130,13 @@ const PageEditorBody: React.FC<{ slug: string }> = ({ slug }) => {
     setIsSaving(true)
     setError(null)
     try {
-      await documentsService.updateDocument(doc.id, {
+      const result = await documentsService.updateDocument(doc.id, {
         title: draft.title,
         lead_text: draft.lead_text || null,
         sections: draft.sections,
       })
+      // The service reports a failed write as null instead of throwing.
+      if (!result) throw new Error('Speichern fehlgeschlagen. Bitte versuche es erneut.')
       queryClient.invalidateQueries({ queryKey: ['document', slug] })
       setSaved(true)
     } catch (e) {
@@ -138,6 +157,43 @@ const PageEditorBody: React.FC<{ slug: string }> = ({ slug }) => {
         <CmsSection key={i} title={`Abschnitt ${i + 1}`}>
           <CmsField label="Überschrift" value={section.title} onChange={(v) => setSection(i, { title: v })} />
           <CmsField label="Text" value={section.content} onChange={(v) => setSection(i, { content: v })} multiline rows={8} />
+          {withExamples && EXAMPLE_GROUPS.map(([type, groupLabel, itemLabel]) => (
+            <div key={type} className="text-left">
+              <span className="mb-2 block text-xs font-semibold uppercase tracking-wide text-black/60">{groupLabel}</span>
+              <div className="space-y-2">
+                {(section.examples ?? []).map((example, ei) =>
+                  example.type !== type ? null : (
+                    <div key={ei} className="flex items-start gap-2">
+                      <textarea
+                        value={example.text}
+                        rows={1}
+                        aria-label={`${itemLabel}, Abschnitt ${i + 1}`}
+                        onChange={(e) =>
+                          setExamples(i, (list) => list.map((x, xi) => (xi === ei ? { ...x, text: e.target.value } : x)))
+                        }
+                        className={`${cmsInputClass} resize-y [field-sizing:content]`}
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setExamples(i, (list) => list.filter((_, xi) => xi !== ei))}
+                        aria-label={`${itemLabel} entfernen`}
+                        className="shrink-0 rounded-md border border-black/25 px-3 py-3 text-sm font-semibold text-black hover:border-black"
+                      >
+                        Entfernen
+                      </button>
+                    </div>
+                  )
+                )}
+              </div>
+              <button
+                type="button"
+                onClick={() => setExamples(i, (list) => [...list, { type, text: '' }])}
+                className="mt-2 text-sm font-semibold text-black/60 underline underline-offset-4 hover:text-black"
+              >
+                + {itemLabel} hinzufügen
+              </button>
+            </div>
+          ))}
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"

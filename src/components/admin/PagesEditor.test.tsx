@@ -86,6 +86,39 @@ describe('PagesEditor', () => {
       ],
     }))
   })
+
+  it('edits the community guidelines including their examples', async () => {
+    getDocumentBySlug.mockImplementation(async (slug: string) =>
+      slug === 'community-guidelines'
+        ? {
+            ...DOC, id: 'doc-g', slug, title: 'Richtlinien',
+            sections: [{
+              number: 1, title: 'Respekt', content: 'Text',
+              examples: [{ type: 'positive', text: 'Gut so' }, { type: 'negative', text: 'So nicht' }],
+            }],
+          }
+        : DOC
+    )
+    updateDocument.mockResolvedValue(DOC)
+    renderEditor()
+    await userEvent.click(await screen.findByRole('button', { name: 'Community-Richtlinien' }))
+    const positive = await screen.findByDisplayValue('Gut so')
+    await userEvent.type(positive, '!')
+    await userEvent.click(screen.getByRole('button', { name: 'Negatives Beispiel entfernen' }))
+    await userEvent.click(screen.getByRole('button', { name: '+ Negatives Beispiel hinzufügen' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Speichern' }))
+    expect(updateDocument).toHaveBeenCalledWith('doc-g', expect.objectContaining({
+      sections: [expect.objectContaining({
+        examples: [{ type: 'positive', text: 'Gut so!' }, { type: 'negative', text: '' }],
+      })],
+    }))
+  })
+
+  it('shows no example fields on plain pages', async () => {
+    renderEditor()
+    await screen.findByDisplayValue('Impressum')
+    expect(screen.queryByText('Positive Beispiele')).toBeNull()
+  })
 })
 
 describe('draftsEqual', () => {
